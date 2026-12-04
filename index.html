@@ -20,100 +20,118 @@
     .sec{padding:48px 0}
     .sec-title{font-size:24px;font-weight:600;text-align:center;margin:0}
     .sec-sub{font-size:12.5px;color:var(--muted);text-align:center;margin:6px 0 0}
-    /* header */
-    .site-header{position:sticky;top:0;z-index:40;background:rgba(10,33,24,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-    .hdr{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 32px;max-width:1920px;margin:0 auto}
-    .brand{display:flex;align-items:center;gap:12px;cursor:pointer;background:none;border:0;padding:0;text-align:right}
-    .brand img{width:56px;height:56px;border-radius:50%;object-fit:contain;background:#fff;padding:2px}
-    .brand b{display:block;font-size:15px;font-weight:600;line-height:1.3}
-    .brand small{display:block;font-size:12px;color:var(--muted);line-height:1.3}
-    .nav{display:flex;gap:4px}
-    .nav a,.nav button{background:none;border:0;cursor:pointer;font-size:14px;padding:0 8px;height:44px;color:var(--muted);display:inline-flex;align-items:center}
-    .nav .on{color:var(--gold)}
-    .burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--alt);cursor:pointer;align-items:center;justify-content:center}
-    @media(max-width:767px){
-      .hdr{padding:12px 16px}
-      .brand img{width:40px;height:40px}.brand b{font-size:14px}
-      .burger{display:inline-flex}
-      .nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 16px}
-      .nav.open{display:flex}
-      .nav a,.nav button{height:44px;width:100%;border-bottom:1px solid var(--line)}
-    }
-    /* hero */
-    .hero{position:relative;padding:32px 0 48px;text-align:center;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 60 60'%3E%3Cpath d='M30 4l6 14 14-6-6 14 14 6-14 6 6 14-14-6-6 14-6-14-14 6 6-14-14-6 14-6-6-14 14 6z' fill='none' stroke='%23d9b45e' stroke-opacity='.09'/%3E%3C/svg%3E")}
-    .arch{position:relative;margin:0 auto;width:232px;height:300px;border:1px solid rgba(217,180,94,.55);border-bottom:0;border-radius:116px 116px 0 0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(217,180,94,.06),transparent 85%)}
-    .arch:before{content:"";position:absolute;top:-4px;left:50%;width:7px;height:7px;margin-left:-3px;background:var(--gold);border-radius:50%}
-    .arch .logo{width:164px;height:164px;border-radius:50%;background:#fff;padding:5px;object-fit:contain;box-shadow:0 0 0 1px rgba(217,180,94,.6)}
-    .badge{display:inline-flex;align-items:center;gap:8px;margin-top:16px;border:1px solid rgba(217,180,94,.5);border-radius:999px;background:var(--alt);padding:6px 16px;font-size:12px;color:var(--gold)}
-    .badge i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block}
-    .hero h1{margin:24px 0 0;font-size:30px;font-weight:600;line-height:1.5}
+    /* header: شعار في المنتصف وأزرار تنقل على شكل أقراص */
+    .site-header{position:relative;z-index:40;background:linear-gradient(180deg,#06170f,#0a2118);border-bottom:2px solid var(--gold)}
+    .hdr{display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 16px 12px;max-width:1100px;margin:0 auto}
+    .brand{display:flex;align-items:center;gap:14px;cursor:pointer;background:none;border:0;padding:0;text-align:right}
+    .brand img{width:64px;height:64px;border-radius:50%;object-fit:contain;background:#fff;padding:3px;box-shadow:0 0 0 2px var(--gold)}
+    .brand b{display:block;font-size:19px;font-weight:800;line-height:1.35;color:var(--gold)}
+    .brand small{display:block;font-size:12.5px;color:var(--muted);line-height:1.3}
+    .nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+    .nav a,.nav button{background:rgba(244,238,220,.06);border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:13.5px;padding:0 18px;height:36px;color:var(--cream);display:inline-flex;align-items:center;font-weight:600}
+    .nav .on{background:var(--gold);color:#0a2118;border-color:var(--gold)}
+    .burger{display:none}
+    @media(max-width:560px){.brand b{font-size:15px}.brand img{width:48px;height:48px}.nav a,.nav button{padding:0 12px;font-size:12.5px;height:34px}}
+    .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+    .sec{padding:56px 0}
+    .sec-title{font-size:28px;font-weight:800;margin:0 0 6px;color:var(--gold)}
+    .sec-sub{font-size:14px;color:var(--muted);margin:0 0 28px;line-height:1.9}
+    .sec.cream{background:#f6f0de;color:#10301f}
+    .sec.cream .sec-title{color:#0d3a26}.sec.cream .sec-sub{color:#4b5a4f}
+    /* hero: عمودان، نص على اليمين وإطار صور على اليسار */
+    .hero{position:relative;padding:48px 0 64px;background:radial-gradient(900px 400px at 85% 0%,rgba(217,180,94,.16),transparent 60%),linear-gradient(135deg,#0a2118 0%,#0f3323 100%)}
+    .badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(217,180,94,.5);border-radius:8px;background:rgba(217,180,94,.1);padding:7px 14px;font-size:12.5px;color:var(--gold);line-height:1.7}
+    .badge i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block;flex:0 0 6px}
+    .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+    .btn{height:48px;padding:0 28px;border-radius:10px;font-size:15px;cursor:pointer;border:1px solid var(--gold);background:transparent;color:var(--gold);font-weight:700}
+    .btn.gold{background:var(--gold);color:#0a2118}
+    /* شريط العداد الذهبي */
+    .cdband{background:var(--gold);color:#0a2118}
+    .cdband .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:18px;padding-bottom:18px;flex-wrap:wrap}
+    .cdband h3{margin:0;font-size:18px;font-weight:800}
+    .cdband .dl{font-size:12.5px;opacity:.8;margin-top:2px}
+    .cdband .st{display:inline-block;font-size:12px;font-weight:700;background:#0a2118;color:var(--gold);border-radius:999px;padding:3px 12px;margin-bottom:6px}
+    .cd-grid{display:flex;gap:10px;direction:rtl}
+    .cd-box{min-width:68px;text-align:center;background:#0a2118;color:var(--gold);border-radius:10px;padding:8px 6px}
+    .cd-box b{display:block;font-family:ui-monospace,Menlo,monospace;font-size:24px;line-height:1.2}
+    .cd-box small{font-size:11px;color:var(--cream)}
+    @media(max-width:760px){.cdband .wrap{justify-content:center;text-align:center}}
+    /* أرقام */
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .stat{background:#fff;border:1px solid #e3d9b8;border-radius:16px;padding:18px 10px;text-align:center}
+    .stat b{display:block;font-size:30px;font-weight:800;color:#0d3a26;line-height:1.3}
+    .stat span{font-size:13px;color:#4b5a4f}
+    @media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}
+    /* المستويات: شبكة بطاقات ملونة */
+    .lv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    @media(max-width:900px){.lv-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:560px){.lv-grid{grid-template-columns:1fr}}
+    .lv{--c1:#0f3a28;--c2:#0a2118;position:relative;display:flex;flex-direction:column;text-align:right;border-radius:18px;padding:20px 18px 16px;background:linear-gradient(155deg,var(--c1),var(--c2));border:1px solid rgba(217,180,94,.35);color:var(--cream);overflow:hidden;cursor:default}
+    .lv .no{position:absolute;left:12px;top:-8px;font-size:92px;font-weight:800;line-height:1;color:rgba(255,255,255,.08)}
+    .lv .nm{font-size:19px;font-weight:800;color:var(--gold)}
+    .lv .yr{display:inline-block;align-self:flex-start;margin-top:8px;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.12);border-radius:999px;padding:3px 12px}
+    .lv .ds{margin-top:12px;font-size:13.5px;line-height:1.9;color:var(--muted);flex:1}
+    .lv .ex{margin-top:12px;font-size:12px;font-weight:700;color:#0a2118;background:var(--gold);align-self:flex-start;border-radius:6px;padding:2px 10px}
+    .lv.top{grid-column:1/-1;background:linear-gradient(135deg,#d9b45e,#a9812b);color:#0a2118;border-color:#f3d98e}
+    .lv.top .nm{color:#0a2118;font-size:23px}.lv.top .ds{color:#2b2410}.lv.top .yr{background:rgba(10,33,24,.15)}.lv.top .ex{background:#0a2118;color:var(--gold)}.lv.top .no{color:rgba(10,33,24,.12)}
+    .lv:nth-child(2){--c1:#145a3b;--c2:#0b3a26}.lv:nth-child(3){--c1:#1b5e5a;--c2:#0c3a3a}.lv:nth-child(4){--c1:#1f5a2e;--c2:#0e3a1e}
+    .lv:nth-child(5){--c1:#2b5a1b;--c2:#1a3a0e}.lv:nth-child(6){--c1:#3a5a1b;--c2:#243a0e}.lv:nth-child(7){--c1:#4a5a1b;--c2:#303a0e}
+    .lv:nth-child(8){--c1:#5a551b;--c2:#3a350e}.lv:nth-child(9){--c1:#5a4a1b;--c2:#3a300e}.lv:nth-child(10){--c1:#5a3b1b;--c2:#3a230e}
+    /* جدول الاختبارات */
+    .tbl{width:100%;border-collapse:separate;border-spacing:0;border:1px solid #e3d9b8;border-radius:14px;overflow:hidden;background:#fff;font-size:14px;color:#10301f}
+    .tbl th{background:#0d3a26;color:var(--gold);padding:12px 14px;text-align:right;font-weight:700}
+    .tbl td{padding:12px 14px;border-top:1px solid #eee4c4;line-height:1.8}
+    .tbl td:first-child{font-weight:800;color:#0d3a26;white-space:nowrap}
+    /* التكريم */
+    .awards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    @media(max-width:760px){.awards{grid-template-columns:1fr}}
+    .aw{border:1px solid rgba(217,180,94,.4);border-radius:18px;padding:22px 18px;background:rgba(255,255,255,.04);text-align:center}
+    .aw .ic{width:52px;height:52px;margin:0 auto 10px;border-radius:50%;background:rgba(217,180,94,.15);color:var(--gold);display:flex;align-items:center;justify-content:center}
+    .aw b{display:block;font-size:26px;color:var(--gold);font-weight:800}
+    .aw span{display:block;font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.8}
+    /* صور داخل التصميم */
+    .photo-bg{position:relative;background-size:cover;background-position:center;isolation:isolate}
+    .photo-bg:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,28,19,.93),rgba(10,40,28,.86) 50%,rgba(7,28,19,.94));z-index:-1}
+    #levels{background-image:url(gallery/s04.jpg)}
+    .cta{background-image:url(gallery/s08.jpg)}
+    .hero .wrap{text-align:center}
+    .hero h1{margin:18px auto 22px;max-width:860px;font-size:34px;font-weight:800;line-height:1.5}
     .hero h1 span{display:block;color:var(--gold)}
-    .hero p{margin:12px auto 0;max-width:330px;color:var(--muted);font-size:15px;line-height:1.8}
-    .btn{display:block;width:100%;height:46px;border-radius:8px;font-size:15px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--cream)}
-    .btn.gold{background:var(--gold);color:#0a2118;border-color:var(--gold);font-weight:600}
-    .btns{display:grid;gap:12px;max-width:384px;margin:28px auto 0}
-    /* countdown */
-    .cd-card{border:1px solid var(--line);border-radius:14px;padding:24px 16px;text-align:center;background:rgba(14,42,32,.5)}
-    .cd-card .ico{color:var(--gold);display:flex;justify-content:center}
-    .cd-card h3{margin:8px 0 0;font-size:16px;font-weight:600}
-    .cd-card .dl{font-size:12px;color:var(--muted);margin-top:4px}
-    .cd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px;direction:rtl}
-    .cd-box{border:1px solid var(--line);border-radius:8px;padding:8px 0;background:var(--alt)}
-    .cd-box b{display:block;font-family:ui-monospace,Menlo,monospace;font-size:20px;color:var(--gold)}
-    .cd-box small{font-size:11px;color:var(--muted)}
-    .divider{display:flex;align-items:center;gap:16px;color:var(--gold);max-width:384px;margin:0 auto;padding:24px 16px}
-    .divider:before,.divider:after{content:"";flex:1;height:1px;background:var(--line)}
-    /* org */
-    .kicker{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gold);font-size:12.5px}
-    .kicker:before,.kicker:after{content:"";width:32px;height:1px;background:var(--gold);opacity:.7}
-    .lbl{text-align:center;font-size:12px;color:var(--gold);margin:20px 0 8px}
-    .org{position:relative;border:1px solid var(--line);border-radius:14px;padding:24px 16px;text-align:center;background:rgba(10,33,24,.55)}
-    .org .st{position:absolute;top:10px;color:var(--gold);font-size:11px}.org .st.r{right:12px}.org .st.l{left:12px}
-    .org img{width:84px;height:84px;border-radius:50%;background:#fff;padding:3px;object-fit:contain}
-    .org small{display:block;font-size:12px;color:var(--gold);margin-top:12px}
-    .org b{display:block;font-size:14px;font-weight:500;margin-top:4px}
-    /* timeline */
-    .tl{list-style:none;margin:32px 0 0;padding:0;position:relative}
-    .tl:before{content:"";position:absolute;right:15px;top:16px;bottom:16px;width:1px;background:var(--line)}
-    .tl-item{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;position:relative}
-    .tl-num{flex:0 0 32px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--muted);margin-top:14px}
-    .tl-item:first-child .tl-num{background:var(--gold);color:#0a2118;border-color:var(--gold)}
-    .tl-card{flex:1;text-align:right;border:1px solid var(--line);border-radius:12px;background:rgba(14,42,32,.7);padding:14px;cursor:pointer;display:block;transition:border-color .15s}
-    .tl-card:hover,.tl-card.picked{border-color:var(--gold)}
-    .tl-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-    .tl-title{font-size:16px;font-weight:600}
-    .pill{border:1px solid rgba(217,180,94,.55);border-radius:999px;padding:2px 10px;font-size:11.5px;color:var(--gold);white-space:nowrap}
-    .tl-desc{display:block;margin-top:8px;font-size:12.5px;line-height:1.9;color:var(--muted)}
-    .tl-exam{display:inline-block;margin-top:8px;font-size:11.5px;color:var(--gold);opacity:.9}
-    .opacity-40{opacity:.4}
-    /* exams */
-    .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
-    .box{border:1px solid var(--line);border-radius:12px;padding:16px 10px;text-align:center;background:var(--bg)}
-    .box.hl{border-color:rgba(217,180,94,.7)}
-    .box b{display:block;font-size:20px;color:var(--gold);font-weight:500}
-    .box span{display:block;font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.7}
-    /* prizes */
-    .big{position:relative;overflow:hidden;border:1px solid rgba(217,180,94,.45);border-radius:14px;padding:22px 18px;margin-top:24px;background:linear-gradient(90deg,rgba(217,180,94,.22),rgba(217,180,94,0) 45%),var(--alt)}
-    .big .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-    .big .t{font-size:14px;color:var(--cream)}
-    .icon-box{width:44px;height:44px;border:1px solid rgba(217,180,94,.5);border-radius:10px;background:rgba(217,180,94,.1);color:var(--gold);display:flex;align-items:center;justify-content:center;flex:0 0 44px}
-    .big .v{font-size:40px;color:var(--gold);text-align:center;margin:8px 0 0;line-height:1.3}
-    .big .s{text-align:center;font-size:15px}
-    .row{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px;background:rgba(14,42,32,.7)}
-    .row .l{font-size:15px;font-weight:500}.row .r{text-align:left}
-    .row .r b{display:block;font-size:20px;color:var(--gold);font-weight:500}
-    .row .r small{font-size:12px;color:var(--muted)}
-    /* conditions */
-    .cond{list-style:none;margin:28px 0 0;padding:6px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(10,33,24,.55)}
-    .cond-row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.9;color:var(--cream)}
-    .cond-row:last-child{border-bottom:0}
-    .cond-n{color:var(--gold);flex:0 0 22px;font-size:12px;opacity:.9}
-    .note{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.9;color:var(--muted);background:rgba(10,33,24,.55)}
-    .note strong{color:var(--cream)}
+    .hero .lead{margin:16px auto 0;max-width:640px;color:var(--muted);font-size:15.5px;line-height:2}
+    .years{margin:22px auto 0;font-size:30px;font-weight:800;color:var(--gold);text-shadow:0 2px 14px rgba(217,180,94,.35)}
+    .years:before,.years:after{content:"\2726";font-size:16px;margin:0 12px;opacity:.8;vertical-align:middle}
+    .slider{position:relative;max-width:900px;margin:0 auto;aspect-ratio:16/8;min-height:240px;border:2px solid var(--gold);border-radius:20px;overflow:hidden;background:#06170f;touch-action:pan-y;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+    .slide{position:absolute;inset:0;opacity:0;transition:opacity .7s;display:flex;align-items:center;justify-content:center;pointer-events:none}
+    .slide.on{opacity:1;pointer-events:auto}
+    .slide .bg{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(22px) brightness(.55)}
+    .slide img{position:relative;display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+    .sl-btn{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);background:rgba(6,23,15,.65);color:var(--gold);font-size:26px;line-height:1;cursor:pointer;z-index:3}
+    .sl-btn.prev{right:10px}.sl-btn.next{left:10px}
+    .dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:3;flex-wrap:wrap;padding:0 50px}
+    .dots button{width:9px;height:9px;border-radius:50%;border:0;background:rgba(244,238,220,.45);padding:0;cursor:pointer}
+    .dots button.on{background:var(--gold);width:22px;border-radius:5px}
+    @media(max-width:600px){.hero h1{font-size:24px}.years{font-size:23px}.slider{aspect-ratio:4/3.2}.sl-btn{width:34px;height:34px;font-size:22px}}
+    .aw.top{background:linear-gradient(135deg,#d9b45e,#a9812b);border-color:#f3d98e}
+    .aw.top .ic{background:rgba(10,33,24,.18);color:#0a2118}
+    .aw.top b{color:#0a2118}.aw.top span{color:#2b2410;font-size:14.5px}
+    .aw span strong{color:var(--cream)}.aw.top span strong{color:#0a2118}
+    mark.hl{background:#0a2118;color:var(--gold);font-weight:800;border-radius:6px;padding:1px 8px}
+    .awards{grid-template-columns:1.25fr 1fr 1fr}
+    @media(max-width:760px){.awards{grid-template-columns:1fr}}
+    .tag{display:inline-block;font-size:13px;color:var(--gold);letter-spacing:.2px;margin-bottom:12px}
+    /* الشروط: بطاقتان في الصف */
+    .cond{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;counter-reset:c}
+    @media(max-width:760px){.cond{grid-template-columns:1fr}}
+    .cond-row{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #e3d9b8;border-radius:14px;padding:14px;font-size:13.5px;line-height:1.95;color:#1b2d22}
+    .cond-n{flex:0 0 34px;height:34px;border-radius:10px;background:#0d3a26;color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+    .note{margin-top:16px;border-right:4px solid var(--gold);border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.9;color:#3b4a3f;background:rgba(217,180,94,.18)}
+    .formwrap .note,#view-register .note{color:var(--cream);background:rgba(217,180,94,.1)}
+    .cta{text-align:center;padding:48px 18px;background:linear-gradient(135deg,#0a2118,#0f3323)}
+    .cta h2{margin:0;font-size:26px;color:var(--gold);font-weight:800}
+    .cta p{color:var(--muted);margin:8px 0 18px;font-size:14px}
     /* footer */
-    .foot{border-top:1px solid var(--line);padding:32px 16px;text-align:center;font-size:12.5px;color:var(--muted);line-height:2}
+    .foot{border-top:2px solid var(--gold);padding:28px 16px;text-align:center;font-size:12.5px;color:var(--muted);line-height:2;background:#06170f}
     .foot .copy{border-top:1px solid var(--line);margin-top:12px;padding-top:12px;font-size:12px;opacity:.8}
-    .foot-bar{padding:24px 32px;font-size:12px;color:rgba(244,238,220,.55);border-top:1px solid var(--line)}
     /* sub pages */
     .subbar{border-bottom:1px solid var(--line)}
     .subbar .in{max-width:448px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;gap:12px}
@@ -172,23 +190,31 @@
   <div id="view-home">
     <section class="hero">
       <div class="wrap">
-        <div class="arch"><img class="logo" src="logo.png" alt="" onerror="this.style.display='none'" /></div>
         <span class="badge"><i></i>تعلن لجنة الزكاة بمحلة سبك عن بدء فعاليات المسابقة السنوية ١٤٤٧ هـ - ٢٠٢٧ م</span>
-        <h1>لحفظة كتاب الله<span>من أبناء محلة سبك</span></h1>
-        <p>تسعة مستويات بحسب السن ومقدار الحفظ، وتكريم للمتميزين ورحلة عمرة لأول المستوى المتميز.</p>
-        <div class="btns">
+        <h1>المسابقة السنوية لحفظ القرآن الكريم <span>الخاصة بلجنة الزكاة بمحلة سبك</span></h1>
+        <div class="slider" id="slider" aria-roledescription="carousel">
+          <div class="slides" id="slides"></div>
+          <button type="button" class="sl-btn prev" id="sl-prev" aria-label="السابق">&#8250;</button>
+          <button type="button" class="sl-btn next" id="sl-next" aria-label="التالي">&#8249;</button>
+          <div class="dots" id="sl-dots"></div>
+        </div>
+        <!-- OWNER-STATED: رقم ٢٠ ذكره صاحب المشروع، وسيُعدَّل لو تغيّر. العبارة اقتراح -->
+        <div class="years" id="years-line">٢٠ عامًا في خدمة القرآن وأهله</div>
+        <p class="lead">تسعة مستويات بحسب السن ومقدار الحفظ، وتكريم للمتميزين، ورحلة عمرة لأول المستوى المتميز. سجّل بالرقم القومي وسيظهر لك المستوى المناسب تلقائياً.</p>
+        <div class="btns" style="justify-content:center">
           <button type="button" class="btn gold" onclick="showView('register')">سجّل الآن</button>
           <button type="button" class="btn" onclick="showView('inquiry')">استعلم بالكود</button>
         </div>
       </div>
     </section>
 
-    <section class="wrap-sm" style="padding-bottom:0">
-      <div class="cd-card">
-        <div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg></div>
-        <span id="countdown-status-badge" class="badge" style="margin-top:8px">فترة التسجيل: ٤ / ١٢ / ٢٠٢٦ م حتى ٣١ / ١٢ / ٢٠٢٦ م</span>
-        <h3 id="countdown-heading">العدّاد التنازلي لنهاية فترة التسجيل</h3>
-        <div class="dl" id="countdown-subtext">ينتهي التسجيل بنهاية يوم الخميس ٣١ ديسمبر ٢٠٢٦ م</div>
+    <section class="cdband">
+      <div class="wrap">
+        <div>
+          <span id="countdown-status-badge" class="st">فترة التسجيل: ٤ / ١٢ / ٢٠٢٦ م حتى ٣١ / ١٢ / ٢٠٢٦ م</span>
+          <h3 id="countdown-heading">العدّاد التنازلي لنهاية فترة التسجيل</h3>
+          <div class="dl" id="countdown-subtext">ينتهي التسجيل بنهاية يوم الخميس ٣١ ديسمبر ٢٠٢٦ م</div>
+        </div>
         <div class="cd-grid">
           <div class="cd-box"><b id="cd-days">--</b><small>يوم</small></div>
           <div class="cd-box"><b id="cd-hours">--</b><small>ساعة</small></div>
@@ -197,122 +223,82 @@
         </div>
       </div>
     </section>
-    <div class="divider"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></div>
 
-    <section class="sec alt">
-      <div class="wrap">
-        <div class="kicker">تنظيم</div>
-        <div class="lbl">الجهة المنظمة</div>
-        <div class="org"><span class="st r">★</span><span class="st l">★</span>
-          <img src="logo.png" alt="" onerror="this.style.display='none'" />
-          <small>لجنة الزكاة بمحلة سبك</small>
-          <b>المشهرة برقم (٤٦٨) لسنة ١٩٨٨</b>
-        </div>
-      </div>
+    <section class="sec cream" style="padding:36px 0">
+      <div class="wrap"><div class="stats">
+        <div class="stat"><b>٩</b><span>مستويات</span></div>
+        <div class="stat"><b>٧٠٪</b><span>تكريم المستويات من الأول حتى الثامن</span></div>
+        <div class="stat"><b>عمرة</b><span>المركز الأول فقط في المتميز (٨٥٪ فأكثر)</span></div>
+        <div class="stat"><b>١٢ فبراير</b><span>حفل التكريم ٢٠٢٧</span></div>
+      </div></div>
     </section>
 
-    <section id="levels" class="sec">
+    <section id="levels" class="sec photo-bg">
       <div class="wrap">
         <h2 class="sec-title">مستويات المسابقة</h2>
         <p class="sec-sub">السن بحسب سنة الميلاد المبيّنة لكل مستوى. يظهر لك المستوى المناسب لسنة ميلادك تلقائياً عند إدخال الرقم القومي في الاستمارة.</p>
-        <ul class="tl">
-        <li class="tl-item"><span class="tl-num">★</span>
-          <button type="button" class="level-card tl-card" onclick="pickLevel(1)">
-            <span class="tl-head"><span class="tl-title">المستوى المتميز</span><span class="pill">مواليد ٢٠٠٤ م</span></span>
-            <span class="tl-desc">حفظ القرآن الكريم كاملاً مع إتقان أحكام التجويد نظرياً وعملياً، وإتقان كتابة سورة بالرسم العثماني من المصحف الشريف تُحدَّد في الاختبار التحريري.</span>
-            <span class="tl-exam">شفوي وتحريري</span>
-          </button></li>
-        <li class="tl-item"><span class="tl-num">١</span>
-          <button type="button" class="level-card tl-card" onclick="pickLevel(2)">
-            <span class="tl-head"><span class="tl-title">المستوى الأول</span><span class="pill">مواليد ٢٠٠٦ م</span></span>
-            <span class="tl-desc">حفظ القرآن الكريم كاملاً مع إتقان أحكام التجويد.</span>
-            <span class="tl-exam">شفوي وتحريري</span>
-          </button></li>
-        <li class="tl-item"><span class="tl-num">٢</span>
-          <button type="button" class="level-card tl-card" onclick="pickLevel(3)">
-            <span class="tl-head"><span class="tl-title">المستوى الثاني</span><span class="pill">مواليد ٢٠٠٨ م</span></span>
-            <span class="tl-desc">حفظ خمسة وعشرين جزءاً من القرآن الكريم (حتى سورة المائدة).</span>
-            <span class="tl-exam">شفوي فقط</span>
-          </button></li>
-        <li class="tl-item"><span class="tl-num">٣</span>
-          <button type="button" class="level-card tl-card" onclick="pickLevel(4)">
-            <span class="tl-head"><span class="tl-title">المستوى الثالث</span><span class="pill">مواليد ٢٠١٠ م</span></span>
-            <span class="tl-desc">حفظ عشرين جزءاً من القرآن الكريم (حتى سورة الأنفال).</span>
-            <span class="tl-exam">شفوي فقط</span>
-          </button></li>
-        <li class="tl-item"><span class="tl-num">٤</span>
-          <button type="button" class="level-card tl-card" onclick="pickLevel(5)">
-            <span class="tl-head"><span class="tl-title">المستوى الرابع</span><span class="pill">مواليد ٢٠١٢ م</span></span>
-            <span class="tl-desc">حفظ نصف القرآن الكريم (حتى سورة الكهف).</span>
-            <span class="tl-exam">شفوي فقط</span>
-          </button></li>
-        <li class="tl-item"><span class="tl-num">٥</span>
-          <button type="button" class="level-card tl-card" onclick="pickLevel(6)">
-            <span class="tl-head"><span class="tl-title">المستوى الخامس</span><span class="pill">مواليد ٢٠١٤ م</span></span>
-            <span class="tl-desc">حفظ عشرة أجزاء من القرآن الكريم (حتى سورة العنكبوت).</span>
-            <span class="tl-exam">شفوي فقط</span>
-          </button></li>
-        <li class="tl-item"><span class="tl-num">٦</span>
-          <button type="button" class="level-card tl-card" onclick="pickLevel(7)">
-            <span class="tl-head"><span class="tl-title">المستوى السادس</span><span class="pill">مواليد ٢٠١٥ م</span></span>
-            <span class="tl-desc">حفظ ربع القرآن الكريم (حتى سورة يس).</span>
-            <span class="tl-exam">شفوي فقط</span>
-          </button></li>
-        <li class="tl-item"><span class="tl-num">٧</span>
-          <button type="button" class="level-card tl-card" onclick="pickLevel(8)">
-            <span class="tl-head"><span class="tl-title">المستوى السابع</span><span class="pill">مواليد ٢٠١٦ م</span></span>
-            <span class="tl-desc">حفظ خمسة أجزاء من القرآن الكريم (حتى سورة الأحقاف).</span>
-            <span class="tl-exam">شفوي فقط</span>
-          </button></li>
-        <li class="tl-item"><span class="tl-num">٨</span>
-          <button type="button" class="level-card tl-card" onclick="pickLevel(9)">
-            <span class="tl-head"><span class="tl-title">المستوى الثامن</span><span class="pill">مواليد ٢٠١٧ م</span></span>
-            <span class="tl-desc">حفظ ثلاثة أجزاء من القرآن الكريم (حتى سورة المجادلة).</span>
-            <span class="tl-exam">شفوي فقط</span>
-          </button></li>
-        </ul>
+        <div class="lv-grid">
+      <div class="lv top"><span class="no">★</span><span class="nm">المستوى المتميز</span><span class="yr">مواليد ٢٠٠٤ م</span><span class="ds">حفظ القرآن الكريم كاملاً مع إتقان أحكام التجويد نظرياً وعملياً، وإتقان كتابة سورة بالرسم العثماني من المصحف الشريف تُحدَّد في الاختبار التحريري.</span><span class="ds" style="flex:0;margin-top:6px;font-weight:700">التكريم في هذا المستوى للأول فقط برحلة عمرة، بشرط ٨٥٪ فأكثر.</span><span class="ex">شفوي وتحريري</span></div>
+      <div class="lv"><span class="no">١</span><span class="nm">المستوى الأول</span><span class="yr">مواليد ٢٠٠٦ م</span><span class="ds">حفظ القرآن الكريم كاملاً مع إتقان أحكام التجويد.</span><span class="ex">شفوي وتحريري</span></div>
+      <div class="lv"><span class="no">٢</span><span class="nm">المستوى الثاني</span><span class="yr">مواليد ٢٠٠٨ م</span><span class="ds">حفظ خمسة وعشرين جزءاً من القرآن الكريم (حتى سورة المائدة).</span><span class="ex">شفوي فقط</span></div>
+      <div class="lv"><span class="no">٣</span><span class="nm">المستوى الثالث</span><span class="yr">مواليد ٢٠١٠ م</span><span class="ds">حفظ عشرين جزءاً من القرآن الكريم (حتى سورة الأنفال).</span><span class="ex">شفوي فقط</span></div>
+      <div class="lv"><span class="no">٤</span><span class="nm">المستوى الرابع</span><span class="yr">مواليد ٢٠١٢ م</span><span class="ds">حفظ نصف القرآن الكريم (حتى سورة الكهف).</span><span class="ex">شفوي فقط</span></div>
+      <div class="lv"><span class="no">٥</span><span class="nm">المستوى الخامس</span><span class="yr">مواليد ٢٠١٤ م</span><span class="ds">حفظ عشرة أجزاء من القرآن الكريم (حتى سورة العنكبوت).</span><span class="ex">شفوي فقط</span></div>
+      <div class="lv"><span class="no">٦</span><span class="nm">المستوى السادس</span><span class="yr">مواليد ٢٠١٥ م</span><span class="ds">حفظ ربع القرآن الكريم (حتى سورة يس).</span><span class="ex">شفوي فقط</span></div>
+      <div class="lv"><span class="no">٧</span><span class="nm">المستوى السابع</span><span class="yr">مواليد ٢٠١٦ م</span><span class="ds">حفظ خمسة أجزاء من القرآن الكريم (حتى سورة الأحقاف).</span><span class="ex">شفوي فقط</span></div>
+      <div class="lv"><span class="no">٨</span><span class="nm">المستوى الثامن</span><span class="yr">مواليد ٢٠١٧ م</span><span class="ds">حفظ ثلاثة أجزاء من القرآن الكريم (حتى سورة المجادلة).</span><span class="ex">شفوي فقط</span></div>
+        </div>
       </div>
     </section>
 
-    <section class="sec alt">
+    <section class="sec cream">
       <div class="wrap">
-        <h2 class="sec-title">مواعيد الاختبارات</h2>
+        <h2 class="sec-title">نظام الاختبارات</h2>
         <p class="sec-sub">يتم تحديد موعد لكل متسابق عن طريق الاستعلام بالكود من الموقع بعد انتهاء فترة التقديم.</p>
-        <div class="two">
-          <div class="box hl"><b>شفوي + تحريري</b><span>المستوى المتميز والمستوى الأول<br/>سورة الرسم العثماني للمتميز تُحدد في الامتحان التحريري</span></div>
-          <div class="box"><b>شفوي فقط</b><span>من المستوى الثاني<br/>حتى المستوى الثامن</span></div>
-        </div>
+        <table class="tbl">
+          <thead><tr><th>نوع الاختبار</th><th>المستويات</th><th>ملاحظة</th></tr></thead>
+          <tbody>
+            <tr><td>شفوي + تحريري</td><td>المستوى المتميز والمستوى الأول</td><td>سورة الرسم العثماني للمتميز تُحدد في الاختبار التحريري</td></tr>
+            <tr><td>شفوي فقط</td><td>من المستوى الثاني حتى المستوى الثامن</td><td>يُحدد الموعد عبر الاستعلام بالكود</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
     <section class="sec">
       <div class="wrap">
         <h2 class="sec-title">التكريم والجوائز</h2>
-        <div class="big">
-          <div class="top"><span class="t">تكريم الحاصلين على</span><span class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span></div>
-          <div class="v">٧٠٪ فأكثر</div>
-          <div class="s">من المستوى الأول حتى المستوى الثامن</div>
+        <p class="sec-sub">تكريم يليق بحفظة كتاب الله.</p>
+        <div class="awards">
+          <div class="aw top"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6"/></svg></div><b>رحلة عمرة</b><span><mark class="hl">المركز الأول فقط</mark> في المستوى المتميز، بشرط <strong>٨٥٪ فأكثر</strong></span></div>
+          <div class="aw"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg></div><b>٧٠٪ فأكثر</b><span>تكريم الحاصلين عليها في المستويات من الأول حتى الثامن</span></div>
+          <div class="aw"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><b>الجمعة ١٢ فبراير ٢٠٢٧</b><span>حفل توزيع الجوائز بعد صلاة العشاء والتراويح</span></div>
         </div>
-        <div class="row"><span class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><span class="l">المستوى المتميز</span><span class="r"><b>رحلة عمرة</b><small>لأول المستوى، بتقييم ٨٥٪ فأعلى</small></span></div>
-        <div class="row"><span class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span><span class="l">توزيع الجوائز</span><span class="r"><b>الجمعة ١٢ فبراير ٢٠٢٧</b><small>بعد صلاة العشاء والتراويح</small></span></div>
       </div>
     </section>
 
-    <section class="sec alt">
+    <section class="sec cream">
       <div class="wrap">
         <h2 class="sec-title">شروط الاشتراك</h2>
+        <p class="sec-sub">اقرأ الشروط جيداً قبل التسجيل.</p>
         <ul class="cond">
-          <li class="cond-row"><span class="cond-n">٠١</span><span>أن يكون المتقدم من أبناء <strong>قرية محلة سبك</strong>.</span></li>
-          <li class="cond-row"><span class="cond-n">٠٢</span><span>يتم التقديم إلكترونياً عبر الموقع المرفق مع الإعلان حتى نهاية يوم الخميس الموافق <strong>٣١ ديسمبر ٢٠٢٦ م</strong>.</span></li>
-          <li class="cond-row"><span class="cond-n">٠٣</span><span>عقب انتهاء فترة التقديم، تُستلم استمارة الاختبار إلكترونياً وتُطبع وتُحضَر يوم الاختبار المحدد مرفقاً بها <strong>صورة شهادة ميلاد مميكنة (كمبيوتر)</strong>.</span></li>
-          <li class="cond-row"><span class="cond-n">٠٤</span><span>يُكرَّم الحاصلون على نسبة <strong>٧٠٪ فأكثر</strong> من المستوى الأول حتى المستوى الثامن.</span></li>
-          <li class="cond-row"><span class="cond-n">٠٥</span><span>يُكرَّم <strong>الأول فقط</strong> في المستوى المتميز برحلة عمرة، بشرط حصوله على تقييم لا يقل عن <strong>٨٥٪</strong>.</span></li>
-          <li class="cond-row"><span class="cond-n">٠٦</span><span>من تم تكريمهم (الناجحون والأوائل) في جميع المستويات في المسابقات السنوية التي تُقام في شهر رمضان التابعة للجنة الزكاة، بدءاً من <strong>عام ٢٠٢١ م وحتى العام الماضي</strong>، لا يحق لهم التقدم في المستوى ذاته أو في مستوى أدنى منه.</span></li>
-          <li class="cond-row"><span class="cond-n">٠٧</span><span>يُستبعد من التقدم في أي مستوى من سبق تكريمه برحلة عمرة في السنوات السابقة.</span></li>
-          <li class="cond-row"><span class="cond-n">٠٨</span><span>يُقام حفل توزيع جوائز المسابقة يوم <strong>الجمعة الموافق ١٢ فبراير ٢٠٢٧ م</strong> بعد صلاتي العشاء والتراويح.</span></li>
-          </ul>
+<li class="cond-row"><span class="cond-n">٠١</span><span>أن يكون المتقدم من أبناء <strong>قرية محلة سبك</strong>.</span></li>
+<li class="cond-row"><span class="cond-n">٠٢</span><span>يتم التقديم إلكترونياً عبر الموقع المرفق مع الإعلان حتى نهاية يوم الخميس الموافق <strong>٣١ ديسمبر ٢٠٢٦ م</strong>.</span></li>
+<li class="cond-row"><span class="cond-n">٠٣</span><span>عقب انتهاء فترة التقديم، تُستلم استمارة الاختبار إلكترونياً وتُطبع وتُحضَر يوم الاختبار المحدد مرفقاً بها <strong>صورة شهادة ميلاد مميكنة (كمبيوتر)</strong>.</span></li>
+<li class="cond-row"><span class="cond-n">٠٤</span><span>يُكرَّم الحاصلون على نسبة <strong>٧٠٪ فأكثر</strong> من المستوى الأول حتى المستوى الثامن.</span></li>
+<li class="cond-row"><span class="cond-n">٠٥</span><span>يُكرَّم <strong>الأول فقط</strong> في المستوى المتميز برحلة عمرة، بشرط حصوله على تقييم لا يقل عن <strong>٨٥٪</strong>.</span></li>
+<li class="cond-row"><span class="cond-n">٠٦</span><span>من تم تكريمهم (الناجحون والأوائل) في جميع المستويات في المسابقات السنوية التي تُقام في شهر رمضان التابعة للجنة الزكاة، بدءاً من <strong>عام ٢٠٢١ م وحتى العام الماضي</strong>، لا يحق لهم التقدم في المستوى ذاته أو في مستوى أدنى منه.</span></li>
+<li class="cond-row"><span class="cond-n">٠٧</span><span>يُستبعد من التقدم في أي مستوى من سبق تكريمه برحلة عمرة في السنوات السابقة.</span></li>
+<li class="cond-row"><span class="cond-n">٠٨</span><span>يُقام حفل توزيع جوائز المسابقة يوم <strong>الجمعة الموافق ١٢ فبراير ٢٠٢٧ م</strong> بعد صلاتي العشاء والتراويح.</span></li>
+        </ul>
         <p class="note">📌 موعد الاختبارات: يُحدَّد موعد الاختبار لكل متسابق عبر الاستعلام بالكود على الموقع الإلكتروني عقب انتهاء فترة التقديم.</p>
       </div>
+    </section>
+
+    <section class="cta photo-bg">
+      <h2>التسجيل مفتوح لأبناء محلة سبك</h2>
+      <p>ابدأ الآن واحتفظ بالكود الذي ستحصل عليه للاستعلام عن الموعد والنتيجة.</p>
+      <button type="button" class="btn gold" onclick="showView('register')">سجّل في المسابقة</button>
     </section>
   </div>
 
@@ -1097,23 +1083,33 @@
       if (h === 'register' || h === 'inquiry') showView(h);
       else if (h === 'levels') showView('home', 'levels');
     });
-    /* اختيار المستوى من الكرت: يفتح الاستمارة، ويتطلب رقماً قومياً صالحاً أولاً (القائمة تُبنى بواسطة handleNationalIdChange الأصلية) */
-    function pickLevel(n) {
-      showView('register');
-      const nidEl = document.getElementById('nationalId');
-      const sel = document.getElementById('level');
-      if (sel.options.length < 2) {
-        showToast('ادخل الرقم القومي أولًا (١٤ رقماً) ثم اختر المستوى', true);
-        setTimeout(() => nidEl.focus({ preventScroll: true }), 300);
-        return;
-      }
-      const names = ['المستوى المتميز','المستوى الأول','المستوى الثاني','المستوى الثالث','المستوى الرابع','المستوى الخامس','المستوى السادس','المستوى السابع','المستوى الثامن'];
-      const target = Array.from(sel.options).find(o => o.value && o.value.startsWith(names[n - 1]));
-      if (!target) { showToast('هذا المستوى لا يناسب سنك حسب الرقم القومي', true); return; }
-      sel.value = target.value;
-      if (typeof onLevelSelectionChange === 'function') onLevelSelectionChange();
-      document.querySelectorAll('.level-card').forEach((c, i) => c.classList.toggle('picked', i === n - 1));
-    }
+  </script>
+<script>
+    /* سلايدر الصور: تشغيل تلقائي، أسهم، نقاط، وسحب باللمس (للعرض فقط) */
+    (function(){
+      var N=12,box=document.getElementById('slides'),dots=document.getElementById('sl-dots');if(!box)return;
+      var alts=['تسليم الجوائز','طالبات في حفل التكريم','حاضرون في الحفل','جمهور الحفل مساءً','طالبات في الحفل','تسليم شهادة','تسليم كتاب','أطفال في الحفل','حضور الحفل','حضور الحفل','صورة جماعية','حفل المسابقة'];
+      var slides=[],cur=0,timer;
+      for(var i=1;i<=N;i++)(function(i){
+        var u='gallery/s'+(i<10?'0':'')+i+'.jpg',im=new Image();
+        im.onload=function(){var d=document.createElement('div');d.className='slide';
+          var bg=document.createElement('div');bg.className='bg';bg.style.backgroundImage='url('+u+')';
+          im.alt=alts[i-1];im.draggable=false;d.appendChild(bg);d.appendChild(im);d._i=i;
+          slides.push(d);slides.sort(function(a,b){return a._i-b._i});
+          slides.forEach(function(x){box.appendChild(x)});build();};
+        im.src=u;})(i);
+      function build(){dots.innerHTML='';slides.forEach(function(s,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','صورة '+(k+1));b.onclick=function(){go(k,true)};dots.appendChild(b)});go(Math.min(cur,slides.length-1));if(!timer)play();}
+      function go(k,user){if(!slides.length)return;cur=(k+slides.length)%slides.length;
+        slides.forEach(function(s,j){s.classList.toggle('on',j===cur)});
+        var ds=dots.children;for(var j=0;j<ds.length;j++)ds[j].classList.toggle('on',j===cur);if(user)play();}
+      function play(){clearInterval(timer);timer=setInterval(function(){go(cur+1)},4500)}
+      document.getElementById('sl-next').onclick=function(){go(cur-1,true)};
+      document.getElementById('sl-prev').onclick=function(){go(cur+1,true)};
+      var sl=document.getElementById('slider'),x0=null;
+      sl.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+      sl.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40)go(cur+(dx<0?1:-1),true)});
+      sl.addEventListener('mouseenter',function(){clearInterval(timer)});sl.addEventListener('mouseleave',play);
+    })();
   </script>
 </body>
 </html>
