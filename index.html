@@ -155,13 +155,38 @@
     #selected-age-note{color:var(--gold)!important}
     #nid-birth-info.text-emerald-800{color:var(--gold)!important}
     #nid-birth-info.text-red-700{color:#ff9b9b!important}
-    #success-card{background:var(--alt)!important;border-color:var(--gold)!important}
-    #success-card .text-gray-900,#success-card .text-gray-600{color:var(--cream)!important}
-    #success-card .bg-emerald-50{background:var(--inp)!important}
-    #success-card .text-emerald-900,#success-card .text-emerald-700{color:var(--gold)!important}
-    #success-card .bg-amber-50{background:rgba(217,180,94,.08)!important;color:var(--cream)!important}
-    #success-card .bg-amber-50 *{color:var(--cream)}
+    /* بطاقة استلام الكود: ألوان أوضح وتباين أعلى */
+    #success-card{background:linear-gradient(180deg,#0f3a28,#0a2118)!important;border:3px solid var(--gold)!important;border-radius:20px!important;box-shadow:0 0 0 6px rgba(217,180,94,.18),0 18px 44px rgba(0,0,0,.55)!important;padding:26px 18px!important}
+    #success-card>div:first-child{background:#1fa971!important;color:#fff!important;font-size:15px!important;font-weight:800!important;padding:6px 18px!important;box-shadow:0 4px 14px rgba(31,169,113,.45)}
+    #success-card .text-gray-900{color:#fff!important;font-size:24px!important}
+    #success-card .text-emerald-700{color:var(--gold)!important;font-size:15px!important}
+    #success-card .bg-emerald-50{background:linear-gradient(135deg,#f3d98e,#d9b45e 55%,#b98d2e)!important;border:3px dashed #0a2118!important;box-shadow:0 8px 24px rgba(217,180,94,.35)}
+    #success-card .bg-emerald-50 .text-gray-600{color:#0a2118!important;font-size:13px!important;font-weight:800!important}
+    #success-card #res-code{color:#0a2118!important;font-size:34px!important;letter-spacing:3px;direction:ltr;font-family:ui-monospace,Menlo,monospace;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+    @media(max-width:480px){#success-card #res-code{font-size:26px!important;letter-spacing:1px}}
+    #success-card .text-gray-600{color:var(--cream)!important}
+    #success-card .bg-amber-50{background:rgba(217,180,94,.16)!important;border-color:var(--gold)!important;color:#fff!important}
+    #success-card .bg-amber-50 *{color:#fff!important}
+    #success-card button.bg-gray-800{background:var(--gold)!important;color:#0a2118!important}
+    #success-card .bg-green-600{background:#1fa971!important;color:#fff!important}
+    #success-card .bg-emerald-50.hover\:bg-emerald-100,#success-card button.bg-emerald-50{background:transparent!important;border:1px solid var(--gold)!important;color:var(--gold)!important}
     #section-inquiry .text-emerald-800{color:var(--gold)!important}
+    /* بطاقة نتيجة الاستعلام: ألوان أوضح وتباين أعلى */
+    #inquiry-result>.bg-emerald-50{background:linear-gradient(180deg,#0f3a28,#0a2118)!important;border:3px solid var(--gold)!important;border-radius:20px!important;box-shadow:0 0 0 6px rgba(217,180,94,.16),0 18px 44px rgba(0,0,0,.55)!important;padding:22px 18px!important}
+    #inquiry-result>.bg-emerald-50>div:first-child{flex-wrap:wrap;gap:8px;border-color:rgba(217,180,94,.45)!important}
+    #inquiry-result .text-emerald-950{color:#fff!important;font-size:21px!important;font-weight:800!important;line-height:1.6}
+    #inquiry-result .bg-emerald-700{background:linear-gradient(135deg,#f3d98e,#d9b45e 55%,#b98d2e)!important;color:#0a2118!important;font-size:14px!important;font-weight:800!important;letter-spacing:1.5px;padding:6px 14px!important;box-shadow:0 6px 18px rgba(217,180,94,.3)}
+    #inquiry-result .text-emerald-800{display:inline-block;background:rgba(217,180,94,.16)!important;border:1px solid rgba(217,180,94,.55)!important;color:#ffe6a8!important;font-size:14.5px!important;font-weight:800!important;padding:7px 14px!important;border-radius:10px!important;line-height:1.8}
+    #inquiry-result .bg-white{background:#0c2b20!important;border:1px solid rgba(217,180,94,.45)!important}
+    #inquiry-result .border-emerald-200{border-color:rgba(217,180,94,.45)!important}
+    #inquiry-result .text-gray-500{color:#f0c96b!important;font-size:13px!important;font-weight:800!important;opacity:1;margin-bottom:8px!important;line-height:1.7}
+    #inquiry-result .text-gray-900{color:#fff!important;font-size:14.5px!important;line-height:1.9}
+    #inquiry-result .text-amber-700{color:#ffd77a!important;font-size:15px!important;text-shadow:0 0 12px rgba(217,180,94,.35)}
+    #inquiry-result .border-emerald-300{border-color:rgba(217,180,94,.55)!important}
+    #inquiry-result .text-emerald-900{color:var(--cream)!important;font-size:12.5px!important;line-height:1.9}
+    #inquiry-result a.emerald-grad{background:var(--gold)!important;color:#0a2118!important;border-radius:8px!important;box-shadow:0 6px 18px rgba(217,180,94,.3)!important}
+    #inquiry-result .bg-amber-100\/80{background:rgba(217,180,94,.14)!important;border-color:var(--gold)!important;color:#ffe6a8!important;font-size:13px!important;font-weight:700!important;line-height:1.95}
+    #inquiry-result .bg-red-50{background:rgba(190,60,60,.18)!important;border:2px solid #e06a6a!important;color:#ffd9d9!important;font-size:14px!important;line-height:1.9}
     #toast{z-index:60}
   </style>
 </head>
@@ -199,7 +224,7 @@
           <div class="dots" id="sl-dots"></div>
         </div>
         <!-- OWNER-STATED: رقم ٢٠ ذكره صاحب المشروع، وسيُعدَّل لو تغيّر. العبارة اقتراح -->
-        <div class="years" id="years-line">أكثر من ٢٠ عامًا في خدمة القرآن وأهله</div>
+        <div class="years" id="years-line">٢٠ عامًا في خدمة القرآن وأهله</div>
         <p class="lead">تسعة مستويات بحسب السن ومقدار الحفظ، وتكريم للمتميزين، ورحلة عمرة لأول المستوى المتميز. سجّل بالرقم القومي وسيظهر لك المستوى المناسب تلقائياً.</p>
       </div>
     </section>
@@ -225,7 +250,7 @@
         <div class="stat"><b>٩</b><span>مستويات</span></div>
         <div class="stat"><b>٧٠٪</b><span>تكريم المستويات من الأول حتى الثامن</span></div>
         <div class="stat"><b>عمرة</b><span>المركز الأول فقط في المتميز (٨٥٪ فأكثر)</span></div>
-        <div class="stat"><b>١٩ فبراير</b><span>حفل التكريم ٢٠٢٧</span></div>
+        <div class="stat"><b>١٢ فبراير</b><span>حفل التكريم ٢٠٢٧</span></div>
       </div></div>
     </section>
 
@@ -236,13 +261,13 @@
         <div class="lv-grid">
       <div class="lv top"><span class="no">★</span><span class="nm">المستوى المتميز</span><span class="yr">مواليد ٢٠٠٤ م</span><span class="ds">حفظ القرآن الكريم كاملاً مع إتقان أحكام التجويد نظرياً وعملياً، وإتقان كتابة سورة بالرسم العثماني من المصحف الشريف تُحدَّد في الاختبار التحريري.</span><span class="ds" style="flex:0;margin-top:6px;font-weight:700">التكريم في هذا المستوى للأول فقط برحلة عمرة، بشرط ٨٥٪ فأكثر.</span><span class="ex">شفوي وتحريري</span></div>
       <div class="lv"><span class="no">١</span><span class="nm">المستوى الأول</span><span class="yr">مواليد ٢٠٠٦ م</span><span class="ds">حفظ القرآن الكريم كاملاً مع إتقان أحكام التجويد.</span><span class="ex">شفوي وتحريري</span></div>
-      <div class="lv"><span class="no">٢</span><span class="nm">المستوى الثاني</span><span class="yr">مواليد ٢٠٠٨ م</span><span class="ds">حفظ خمسة وعشرين جزءاً من القرآن الكريم (حتى نهاية سورة المائدة).</span><span class="ex">شفوي فقط</span></div>
-      <div class="lv"><span class="no">٣</span><span class="nm">المستوى الثالث</span><span class="yr">مواليد ٢٠١٠ م</span><span class="ds">حفظ عشرين جزءاً من القرآن الكريم (حتى نهاية نهاية سورة يونس).</span><span class="ex">شفوي فقط</span></div>
-      <div class="lv"><span class="no">٤</span><span class="nm">المستوى الرابع</span><span class="yr">مواليد ٢٠١٢ م</span><span class="ds">حفظ نصف القرآن الكريم (حتى نهاية سورة الكهف).</span><span class="ex">شفوي فقط</span></div>
-      <div class="lv"><span class="no">٥</span><span class="nm">المستوى الخامس</span><span class="yr">مواليد ٢٠١٤ م</span><span class="ds">حفظ عشرة أجزاء من القرآن الكريم (حتى نهاية سورة الروم).</span><span class="ex">شفوي فقط</span></div>
-      <div class="lv"><span class="no">٦</span><span class="nm">المستوى السادس</span><span class="yr">مواليد ٢٠١٥ م</span><span class="ds">حفظ ربع القرآن الكريم (حتى نهاية سورة يس).</span><span class="ex">شفوي فقط</span></div>
-      <div class="lv"><span class="no">٧</span><span class="nm">المستوى السابع</span><span class="yr">مواليد ٢٠١٦ م</span><span class="ds">حفظ خمسة أجزاء من القرآن الكريم (حتى نهاية سورة الأحقاف).</span><span class="ex">شفوي فقط</span></div>
-      <div class="lv"><span class="no">٨</span><span class="nm">المستوى الثامن</span><span class="yr">مواليد ٢٠١٧ م</span><span class="ds">حفظ ثلاثة أجزاء من القرآن الكريم (حتى نهاية سورة المجادلة).</span><span class="ex">شفوي فقط</span></div>
+      <div class="lv"><span class="no">٢</span><span class="nm">المستوى الثاني</span><span class="yr">مواليد ٢٠٠٨ م</span><span class="ds">حفظ خمسة وعشرين جزءاً من القرآن الكريم (حتى سورة المائدة).</span><span class="ex">شفوي فقط</span></div>
+      <div class="lv"><span class="no">٣</span><span class="nm">المستوى الثالث</span><span class="yr">مواليد ٢٠١٠ م</span><span class="ds">حفظ عشرين جزءاً من القرآن الكريم (حتى سورة الأنفال).</span><span class="ex">شفوي فقط</span></div>
+      <div class="lv"><span class="no">٤</span><span class="nm">المستوى الرابع</span><span class="yr">مواليد ٢٠١٢ م</span><span class="ds">حفظ نصف القرآن الكريم (حتى سورة الكهف).</span><span class="ex">شفوي فقط</span></div>
+      <div class="lv"><span class="no">٥</span><span class="nm">المستوى الخامس</span><span class="yr">مواليد ٢٠١٤ م</span><span class="ds">حفظ عشرة أجزاء من القرآن الكريم (حتى سورة العنكبوت).</span><span class="ex">شفوي فقط</span></div>
+      <div class="lv"><span class="no">٦</span><span class="nm">المستوى السادس</span><span class="yr">مواليد ٢٠١٥ م</span><span class="ds">حفظ ربع القرآن الكريم (حتى سورة يس).</span><span class="ex">شفوي فقط</span></div>
+      <div class="lv"><span class="no">٧</span><span class="nm">المستوى السابع</span><span class="yr">مواليد ٢٠١٦ م</span><span class="ds">حفظ خمسة أجزاء من القرآن الكريم (حتى سورة الأحقاف).</span><span class="ex">شفوي فقط</span></div>
+      <div class="lv"><span class="no">٨</span><span class="nm">المستوى الثامن</span><span class="yr">مواليد ٢٠١٧ م</span><span class="ds">حفظ ثلاثة أجزاء من القرآن الكريم (حتى سورة المجادلة).</span><span class="ex">شفوي فقط</span></div>
         </div>
       </div>
     </section>
@@ -285,7 +310,7 @@
 <li class="cond-row"><span class="cond-n">٠٥</span><span>يُكرَّم <strong>الأول فقط</strong> في المستوى المتميز برحلة عمرة، بشرط حصوله على تقييم لا يقل عن <strong>٨٥٪</strong>.</span></li>
 <li class="cond-row"><span class="cond-n">٠٦</span><span>من تم تكريمهم (الناجحون والأوائل) في جميع المستويات في المسابقات السنوية التي تُقام في شهر رمضان التابعة للجنة الزكاة، بدءاً من <strong>عام ٢٠٢١ م وحتى العام الماضي</strong>، لا يحق لهم التقدم في المستوى ذاته أو في مستوى أدنى منه.</span></li>
 <li class="cond-row"><span class="cond-n">٠٧</span><span>يُستبعد من التقدم في أي مستوى من سبق تكريمه برحلة عمرة في السنوات السابقة.</span></li>
-<li class="cond-row"><span class="cond-n">٠٨</span><span>يُقام حفل توزيع جوائز المسابقة يوم <strong>الجمعة الموافق ١٩ فبراير ٢٠٢٧ م</strong> بعد صلاتي العشاء والتراويح.</span></li>
+<li class="cond-row"><span class="cond-n">٠٨</span><span>يُقام حفل توزيع جوائز المسابقة يوم <strong>الجمعة الموافق ١٢ فبراير ٢٠٢٧ م</strong> بعد صلاتي العشاء والتراويح.</span></li>
         </ul>
         <p class="note">📌 موعد الاختبارات: يُحدَّد موعد الاختبار لكل متسابق عبر الاستعلام بالكود على الموقع الإلكتروني عقب انتهاء فترة التقديم.</p>
       </div>
