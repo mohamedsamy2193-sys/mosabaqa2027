@@ -3,361 +3,335 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>المسابقة السنوية لحفظ القرآن الكريم - لجنة الزكاة بمحلة سبك ٢٠٢٧ م</title>
+  <title>مسابقة لجنة الزكاة في حفظ القرآن الكريم - محلة سبك ١٤٤٧ هـ - ٢٠٢٧ م</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body {
-      font-family: 'Cairo', sans-serif;
-      background-color: #eaf6ef;
-      background-image:
-        radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.14), transparent 60%),
-        radial-gradient(circle at 85% 25%, rgba(245, 158, 11, 0.08), transparent 45%);
-      color: #1e293b;
-      overflow-x: hidden;
+    :root{--bg:#0a2118;--alt:#0e2a20;--inp:#123226;--line:rgba(244,238,220,.16);--gold:#d9b45e;--cream:#f4eedc;--muted:rgba(244,238,220,.68)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    [hidden]{display:none!important}
+    body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--cream);margin:0}
+    a{color:inherit;text-decoration:none}
+    button{font-family:inherit;color:inherit}
+    .wrap{max-width:576px;margin:0 auto;padding:0 16px}
+    .wrap-sm{max-width:384px;margin:0 auto;padding:0 16px}
+    .alt{background:var(--alt)}
+    .sec{padding:48px 0}
+    .sec-title{font-size:24px;font-weight:600;text-align:center;margin:0}
+    .sec-sub{font-size:12.5px;color:var(--muted);text-align:center;margin:6px 0 0}
+    /* header */
+    .site-header{position:sticky;top:0;z-index:40;background:rgba(10,33,24,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+    .hdr{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 32px;max-width:1920px;margin:0 auto}
+    .brand{display:flex;align-items:center;gap:12px;cursor:pointer;background:none;border:0;padding:0;text-align:right}
+    .brand img{width:56px;height:56px;border-radius:50%;object-fit:contain;background:#fff;padding:2px}
+    .brand b{display:block;font-size:15px;font-weight:600;line-height:1.3}
+    .brand small{display:block;font-size:12px;color:var(--muted);line-height:1.3}
+    .nav{display:flex;gap:4px}
+    .nav a,.nav button{background:none;border:0;cursor:pointer;font-size:14px;padding:0 8px;height:44px;color:var(--muted);display:inline-flex;align-items:center}
+    .nav .on{color:var(--gold)}
+    .burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--alt);cursor:pointer;align-items:center;justify-content:center}
+    @media(max-width:767px){
+      .hdr{padding:12px 16px}
+      .brand img{width:40px;height:40px}.brand b{font-size:14px}
+      .burger{display:inline-flex}
+      .nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 16px}
+      .nav.open{display:flex}
+      .nav a,.nav button{height:44px;width:100%;border-bottom:1px solid var(--line)}
     }
-
-    .emerald-grad {
-      background: linear-gradient(135deg, #064e3b 0%, #047857 100%);
-    }
-
-    /* حركات الصفحة والنصوص والتصميم */
-    @keyframes fadeUpSmooth {
-      0% {
-        opacity: 0;
-        transform: translateY(16px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes softPulseGlow {
-      0%, 100% {
-        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.22);
-      }
-      50% {
-        box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
-      }
-    }
-
-    @keyframes gentleFloat {
-      0%, 100% {
-        transform: translateY(0);
-      }
-      50% {
-        transform: translateY(-4px);
-      }
-    }
-
-    .anim-fade-up {
-      animation: fadeUpSmooth 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .anim-delay-1 { animation-delay: 0.08s; }
-    .anim-delay-2 { animation-delay: 0.16s; }
-    .anim-delay-3 { animation-delay: 0.24s; }
-
-    .anim-pulse-badge {
-      animation: softPulseGlow 2.6s ease-in-out infinite;
-    }
-
-    .anim-float {
-      animation: gentleFloat 3.6s ease-in-out infinite;
-    }
-
-    .level-card {
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
-    }
-    .level-card:hover {
-      transform: translateY(-3px);
-      border-color: #34d399;
-      box-shadow: 0 10px 22px -8px rgba(6, 78, 59, 0.18);
-    }
-
-    .notice-card {
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-    .notice-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 18px -6px rgba(6, 78, 59, 0.14);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .anim-fade-up,
-      .anim-pulse-badge,
-      .anim-float,
-      .level-card,
-      .notice-card {
-        animation: none !important;
-        transition: none !important;
-      }
-    }
+    /* hero */
+    .hero{position:relative;padding:32px 0 48px;text-align:center;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 60 60'%3E%3Cpath d='M30 4l6 14 14-6-6 14 14 6-14 6 6 14-14-6-6 14-6-14-14 6 6-14-14-6 14-6-6-14 14 6z' fill='none' stroke='%23d9b45e' stroke-opacity='.09'/%3E%3C/svg%3E")}
+    .arch{position:relative;margin:0 auto;width:232px;height:300px;border:1px solid rgba(217,180,94,.55);border-bottom:0;border-radius:116px 116px 0 0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(217,180,94,.06),transparent 85%)}
+    .arch:before{content:"";position:absolute;top:-4px;left:50%;width:7px;height:7px;margin-left:-3px;background:var(--gold);border-radius:50%}
+    .arch .logo{width:164px;height:164px;border-radius:50%;background:#fff;padding:5px;object-fit:contain;box-shadow:0 0 0 1px rgba(217,180,94,.6)}
+    .badge{display:inline-flex;align-items:center;gap:8px;margin-top:16px;border:1px solid rgba(217,180,94,.5);border-radius:999px;background:var(--alt);padding:6px 16px;font-size:12px;color:var(--gold)}
+    .badge i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block}
+    .hero h1{margin:24px 0 0;font-size:30px;font-weight:600;line-height:1.5}
+    .hero h1 span{display:block;color:var(--gold)}
+    .hero p{margin:12px auto 0;max-width:330px;color:var(--muted);font-size:15px;line-height:1.8}
+    .btn{display:block;width:100%;height:46px;border-radius:8px;font-size:15px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--cream)}
+    .btn.gold{background:var(--gold);color:#0a2118;border-color:var(--gold);font-weight:600}
+    .btns{display:grid;gap:12px;max-width:384px;margin:28px auto 0}
+    /* countdown */
+    .cd-card{border:1px solid var(--line);border-radius:14px;padding:24px 16px;text-align:center;background:rgba(14,42,32,.5)}
+    .cd-card .ico{color:var(--gold);display:flex;justify-content:center}
+    .cd-card h3{margin:8px 0 0;font-size:16px;font-weight:600}
+    .cd-card .dl{font-size:12px;color:var(--muted);margin-top:4px}
+    .cd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px;direction:rtl}
+    .cd-box{border:1px solid var(--line);border-radius:8px;padding:8px 0;background:var(--alt)}
+    .cd-box b{display:block;font-family:ui-monospace,Menlo,monospace;font-size:20px;color:var(--gold)}
+    .cd-box small{font-size:11px;color:var(--muted)}
+    .divider{display:flex;align-items:center;gap:16px;color:var(--gold);max-width:384px;margin:0 auto;padding:24px 16px}
+    .divider:before,.divider:after{content:"";flex:1;height:1px;background:var(--line)}
+    /* org */
+    .kicker{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gold);font-size:12.5px}
+    .kicker:before,.kicker:after{content:"";width:32px;height:1px;background:var(--gold);opacity:.7}
+    .lbl{text-align:center;font-size:12px;color:var(--gold);margin:20px 0 8px}
+    .org{position:relative;border:1px solid var(--line);border-radius:14px;padding:24px 16px;text-align:center;background:rgba(10,33,24,.55)}
+    .org .st{position:absolute;top:10px;color:var(--gold);font-size:11px}.org .st.r{right:12px}.org .st.l{left:12px}
+    .org img{width:84px;height:84px;border-radius:50%;background:#fff;padding:3px;object-fit:contain}
+    .org small{display:block;font-size:12px;color:var(--gold);margin-top:12px}
+    .org b{display:block;font-size:14px;font-weight:500;margin-top:4px}
+    /* timeline */
+    .tl{list-style:none;margin:32px 0 0;padding:0;position:relative}
+    .tl:before{content:"";position:absolute;right:15px;top:16px;bottom:16px;width:1px;background:var(--line)}
+    .tl-item{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;position:relative}
+    .tl-num{flex:0 0 32px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--muted);margin-top:14px}
+    .tl-item:first-child .tl-num{background:var(--gold);color:#0a2118;border-color:var(--gold)}
+    .tl-card{flex:1;text-align:right;border:1px solid var(--line);border-radius:12px;background:rgba(14,42,32,.7);padding:14px;cursor:pointer;display:block;transition:border-color .15s}
+    .tl-card:hover,.tl-card.picked{border-color:var(--gold)}
+    .tl-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .tl-title{font-size:16px;font-weight:600}
+    .pill{border:1px solid rgba(217,180,94,.55);border-radius:999px;padding:2px 10px;font-size:11.5px;color:var(--gold);white-space:nowrap}
+    .tl-desc{display:block;margin-top:8px;font-size:12.5px;line-height:1.9;color:var(--muted)}
+    .tl-exam{display:inline-block;margin-top:8px;font-size:11.5px;color:var(--gold);opacity:.9}
+    .opacity-40{opacity:.4}
+    /* exams */
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+    .box{border:1px solid var(--line);border-radius:12px;padding:16px 10px;text-align:center;background:var(--bg)}
+    .box.hl{border-color:rgba(217,180,94,.7)}
+    .box b{display:block;font-size:20px;color:var(--gold);font-weight:500}
+    .box span{display:block;font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.7}
+    /* prizes */
+    .big{position:relative;overflow:hidden;border:1px solid rgba(217,180,94,.45);border-radius:14px;padding:22px 18px;margin-top:24px;background:linear-gradient(90deg,rgba(217,180,94,.22),rgba(217,180,94,0) 45%),var(--alt)}
+    .big .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .big .t{font-size:14px;color:var(--cream)}
+    .icon-box{width:44px;height:44px;border:1px solid rgba(217,180,94,.5);border-radius:10px;background:rgba(217,180,94,.1);color:var(--gold);display:flex;align-items:center;justify-content:center;flex:0 0 44px}
+    .big .v{font-size:40px;color:var(--gold);text-align:center;margin:8px 0 0;line-height:1.3}
+    .big .s{text-align:center;font-size:15px}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px;background:rgba(14,42,32,.7)}
+    .row .l{font-size:15px;font-weight:500}.row .r{text-align:left}
+    .row .r b{display:block;font-size:20px;color:var(--gold);font-weight:500}
+    .row .r small{font-size:12px;color:var(--muted)}
+    /* conditions */
+    .cond{list-style:none;margin:28px 0 0;padding:6px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(10,33,24,.55)}
+    .cond-row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.9;color:var(--cream)}
+    .cond-row:last-child{border-bottom:0}
+    .cond-n{color:var(--gold);flex:0 0 22px;font-size:12px;opacity:.9}
+    .note{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.9;color:var(--muted);background:rgba(10,33,24,.55)}
+    .note strong{color:var(--cream)}
+    /* footer */
+    .foot{border-top:1px solid var(--line);padding:32px 16px;text-align:center;font-size:12.5px;color:var(--muted);line-height:2}
+    .foot .copy{border-top:1px solid var(--line);margin-top:12px;padding-top:12px;font-size:12px;opacity:.8}
+    .foot-bar{padding:24px 32px;font-size:12px;color:rgba(244,238,220,.55);border-top:1px solid var(--line)}
+    /* sub pages */
+    .subbar{border-bottom:1px solid var(--line)}
+    .subbar .in{max-width:448px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;gap:12px}
+    .back{width:34px;height:34px;border:1px solid var(--line);border-radius:8px;background:var(--alt);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:var(--cream)}
+    .subbar b{display:block;font-size:16px;font-weight:600;line-height:1.3}
+    .subbar small{display:block;font-size:12px;color:var(--gold)}
+    .formwrap{max-width:448px;margin:0 auto;padding:24px 16px 56px}
+    /* dark overrides for the untouched form / inquiry markup (CSS only) */
+    .formwrap .bg-white,#section-inquiry>.bg-white{background:transparent!important;border-color:transparent!important;box-shadow:none!important;padding:0!important}
+    .formwrap h2,#section-inquiry h2{color:var(--cream)!important;border-color:var(--line)!important;font-size:18px!important}
+    .formwrap label,.formwrap .text-gray-700,#section-inquiry .text-gray-600{color:var(--cream)!important}
+    .formwrap .text-gray-500,#section-inquiry .text-gray-500{color:var(--muted)!important}
+    #reg-form input:not([type=checkbox]):not([type=file]),#reg-form select,#search-code{background:var(--inp)!important;border:1px solid var(--line)!important;color:var(--cream)!important;border-radius:8px!important}
+    #reg-form input::placeholder,#search-code::placeholder{color:rgba(244,238,220,.38)}
+    #reg-form select option{background:var(--inp);color:var(--cream)}
+    #reg-form input[type=file]{background:var(--inp)!important;border:1px solid var(--line)!important;color:var(--muted)!important;border-radius:8px!important}
+    #reg-form .bg-amber-50{background:rgba(217,180,94,.08)!important;border-color:rgba(217,180,94,.35)!important}
+    #reg-form .bg-red-50\/80{background:rgba(220,90,90,.08)!important;border-color:rgba(220,90,90,.35)!important}
+    #reg-form .text-amber-950,#reg-form .text-red-950{color:var(--cream)!important}
+    #submit-btn,#section-inquiry button.emerald-grad{background:var(--gold)!important;color:#0a2118!important;border-radius:8px!important}
+    #selected-age-note{color:var(--gold)!important}
+    #nid-birth-info.text-emerald-800{color:var(--gold)!important}
+    #nid-birth-info.text-red-700{color:#ff9b9b!important}
+    #success-card{background:var(--alt)!important;border-color:var(--gold)!important}
+    #success-card .text-gray-900,#success-card .text-gray-600{color:var(--cream)!important}
+    #success-card .bg-emerald-50{background:var(--inp)!important}
+    #success-card .text-emerald-900,#success-card .text-emerald-700{color:var(--gold)!important}
+    #success-card .bg-amber-50{background:rgba(217,180,94,.08)!important;color:var(--cream)!important}
+    #success-card .bg-amber-50 *{color:var(--cream)}
+    #section-inquiry .text-emerald-800{color:var(--gold)!important}
+    #toast{z-index:60}
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
-
-  <!-- الترويسة -->
-  <header class="emerald-grad text-white shadow-lg border-b-4 border-amber-500">
-    <div class="max-w-4xl mx-auto px-4 py-6 text-center anim-fade-up">
-      <div class="flex justify-center mb-3">
-        <div class="anim-float w-20 h-20 md:w-24 md:h-24 rounded-full bg-white p-1.5 shadow-md border-2 border-amber-400 overflow-hidden flex items-center justify-center">
-          <img src="logo.png" alt="شعار لجنة الزكاة بمحلة سبك"
-            class="w-full h-full object-contain rounded-full"
-            onerror="this.parentElement.style.display='none';" />
-        </div>
-      </div>
-      <p class="text-amber-300 font-bold text-sm md:text-base mb-1">لجنة الزكاة بمحلة سبك — المشهرة برقم (٤٦٨) لسنة ١٩٨٨</p>
-      <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight leading-snug mb-2">
-        المسابقة السنوية لحفظ القرآن الكريم
-      </h1>
-      <div class="inline-block bg-emerald-950/60 border border-amber-400/50 rounded-full px-4 py-1 text-amber-200 font-bold text-sm md:text-base">
-        تعلن لجنة الزكاة بمحلة سبك عن بدء إجراء فعاليات المسابقة السنوية ١٤٤٧ هـ - ٢٠٢٧ م
-      </div>
+<body>
+  <!-- (إعادة تصميم) الترويسة والنافبار على نمط الصفحة المرجعية -->
+  <header class="site-header">
+    <div class="hdr">
+      <button type="button" class="brand" onclick="showView('home')">
+        <img src="logo.png" alt="شعار لجنة الزكاة بمحلة سبك" onerror="this.style.display='none'" />
+        <span><b>مسابقة لجنة الزكاة في حفظ القرآن الكريم</b><small>محلة سبك · ١٤٤٧ هـ - ٢٠٢٧ م</small></span>
+      </button>
+      <nav class="nav" id="main-nav">
+        <button type="button" data-nav="home" class="on" onclick="showView('home')">الرئيسية</button>
+        <button type="button" data-nav="levels" onclick="showView('home','levels')">المستويات</button>
+        <button type="button" data-nav="register" onclick="showView('register')">تسجيل</button>
+        <button type="button" data-nav="inquiry" onclick="showView('inquiry')">الاستعلام بالكود</button>
+      </nav>
+      <button type="button" class="burger" aria-label="القائمة" onclick="document.getElementById('main-nav').classList.toggle('open')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
     </div>
   </header>
 
-  <!-- شريط التنقل -->
-  <nav class="bg-white/95 backdrop-blur shadow-sm sticky top-0 z-20 border-b border-emerald-100">
-    <div class="max-w-4xl mx-auto px-2 py-2 flex justify-center gap-2">
-      <button type="button" onclick="switchTab('register')" id="tab-register" class="tab-btn flex-1 py-2.5 px-3 rounded-xl font-bold text-sm md:text-base bg-emerald-700 text-white shadow transition active:scale-[0.99]">
-        تسجيل متسابق
-      </button>
-      <button type="button" onclick="switchTab('inquiry')" id="tab-inquiry" class="tab-btn flex-1 py-2.5 px-3 rounded-xl font-bold text-sm md:text-base bg-gray-100 text-gray-700 hover:bg-emerald-50 transition active:scale-[0.99]">
-        الاستعلام بالكود
-      </button>
-    </div>
-  </nav>
+  <main>
+  <!-- ===== الرئيسية ===== -->
+  <div id="view-home">
+    <section class="hero">
+      <div class="wrap">
+        <div class="arch"><img class="logo" src="logo.png" alt="" onerror="this.style.display='none'" /></div>
+        <span class="badge"><i></i>تعلن لجنة الزكاة بمحلة سبك عن بدء فعاليات المسابقة السنوية ١٤٤٧ هـ - ٢٠٢٧ م</span>
+        <h1>لحفظة كتاب الله<span>من أبناء محلة سبك</span></h1>
+        <p>تسعة مستويات بحسب السن ومقدار الحفظ، وتكريم للمتميزين ورحلة عمرة لأول المستوى المتميز.</p>
+        <div class="btns">
+          <button type="button" class="btn gold" onclick="showView('register')">سجّل الآن</button>
+          <button type="button" class="btn" onclick="showView('inquiry')">استعلم بالكود</button>
+        </div>
+      </div>
+    </section>
 
-  <!-- المحتوى الرئيسي -->
-  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6">
+    <section class="wrap-sm" style="padding-bottom:0">
+      <div class="cd-card">
+        <div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg></div>
+        <span id="countdown-status-badge" class="badge" style="margin-top:8px">فترة التسجيل: ٤ / ١٢ / ٢٠٢٦ م حتى ٣١ / ١٢ / ٢٠٢٦ م</span>
+        <h3 id="countdown-heading">العدّاد التنازلي لنهاية فترة التسجيل</h3>
+        <div class="dl" id="countdown-subtext">ينتهي التسجيل بنهاية يوم الخميس ٣١ ديسمبر ٢٠٢٦ م</div>
+        <div class="cd-grid">
+          <div class="cd-box"><b id="cd-days">--</b><small>يوم</small></div>
+          <div class="cd-box"><b id="cd-hours">--</b><small>ساعة</small></div>
+          <div class="cd-box"><b id="cd-minutes">--</b><small>دقيقة</small></div>
+          <div class="cd-box"><b id="cd-seconds">--</b><small>ثانية</small></div>
+        </div>
+      </div>
+    </section>
+    <div class="divider"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></div>
 
-    <!-- 1. قسم التسجيل -->
+    <section class="sec alt">
+      <div class="wrap">
+        <div class="kicker">تنظيم</div>
+        <div class="lbl">الجهة المنظمة</div>
+        <div class="org"><span class="st r">★</span><span class="st l">★</span>
+          <img src="logo.png" alt="" onerror="this.style.display='none'" />
+          <small>لجنة الزكاة بمحلة سبك</small>
+          <b>المشهرة برقم (٤٦٨) لسنة ١٩٨٨</b>
+        </div>
+      </div>
+    </section>
+
+    <section id="levels" class="sec">
+      <div class="wrap">
+        <h2 class="sec-title">مستويات المسابقة</h2>
+        <p class="sec-sub">السن بحسب سنة الميلاد المبيّنة لكل مستوى. يظهر لك المستوى المناسب لسنة ميلادك تلقائياً عند إدخال الرقم القومي في الاستمارة.</p>
+        <ul class="tl">
+        <li class="tl-item"><span class="tl-num">★</span>
+          <button type="button" class="level-card tl-card" onclick="pickLevel(1)">
+            <span class="tl-head"><span class="tl-title">المستوى المتميز</span><span class="pill">مواليد ٢٠٠٤ م</span></span>
+            <span class="tl-desc">حفظ القرآن الكريم كاملاً مع إتقان أحكام التجويد نظرياً وعملياً، وإتقان كتابة سورة بالرسم العثماني من المصحف الشريف تُحدَّد في الاختبار التحريري.</span>
+            <span class="tl-exam">شفوي وتحريري</span>
+          </button></li>
+        <li class="tl-item"><span class="tl-num">١</span>
+          <button type="button" class="level-card tl-card" onclick="pickLevel(2)">
+            <span class="tl-head"><span class="tl-title">المستوى الأول</span><span class="pill">مواليد ٢٠٠٦ م</span></span>
+            <span class="tl-desc">حفظ القرآن الكريم كاملاً مع إتقان أحكام التجويد.</span>
+            <span class="tl-exam">شفوي وتحريري</span>
+          </button></li>
+        <li class="tl-item"><span class="tl-num">٢</span>
+          <button type="button" class="level-card tl-card" onclick="pickLevel(3)">
+            <span class="tl-head"><span class="tl-title">المستوى الثاني</span><span class="pill">مواليد ٢٠٠٨ م</span></span>
+            <span class="tl-desc">حفظ خمسة وعشرين جزءاً من القرآن الكريم (حتى سورة المائدة).</span>
+            <span class="tl-exam">شفوي فقط</span>
+          </button></li>
+        <li class="tl-item"><span class="tl-num">٣</span>
+          <button type="button" class="level-card tl-card" onclick="pickLevel(4)">
+            <span class="tl-head"><span class="tl-title">المستوى الثالث</span><span class="pill">مواليد ٢٠١٠ م</span></span>
+            <span class="tl-desc">حفظ عشرين جزءاً من القرآن الكريم (حتى سورة الأنفال).</span>
+            <span class="tl-exam">شفوي فقط</span>
+          </button></li>
+        <li class="tl-item"><span class="tl-num">٤</span>
+          <button type="button" class="level-card tl-card" onclick="pickLevel(5)">
+            <span class="tl-head"><span class="tl-title">المستوى الرابع</span><span class="pill">مواليد ٢٠١٢ م</span></span>
+            <span class="tl-desc">حفظ نصف القرآن الكريم (حتى سورة الكهف).</span>
+            <span class="tl-exam">شفوي فقط</span>
+          </button></li>
+        <li class="tl-item"><span class="tl-num">٥</span>
+          <button type="button" class="level-card tl-card" onclick="pickLevel(6)">
+            <span class="tl-head"><span class="tl-title">المستوى الخامس</span><span class="pill">مواليد ٢٠١٤ م</span></span>
+            <span class="tl-desc">حفظ عشرة أجزاء من القرآن الكريم (حتى سورة العنكبوت).</span>
+            <span class="tl-exam">شفوي فقط</span>
+          </button></li>
+        <li class="tl-item"><span class="tl-num">٦</span>
+          <button type="button" class="level-card tl-card" onclick="pickLevel(7)">
+            <span class="tl-head"><span class="tl-title">المستوى السادس</span><span class="pill">مواليد ٢٠١٥ م</span></span>
+            <span class="tl-desc">حفظ ربع القرآن الكريم (حتى سورة يس).</span>
+            <span class="tl-exam">شفوي فقط</span>
+          </button></li>
+        <li class="tl-item"><span class="tl-num">٧</span>
+          <button type="button" class="level-card tl-card" onclick="pickLevel(8)">
+            <span class="tl-head"><span class="tl-title">المستوى السابع</span><span class="pill">مواليد ٢٠١٦ م</span></span>
+            <span class="tl-desc">حفظ خمسة أجزاء من القرآن الكريم (حتى سورة الأحقاف).</span>
+            <span class="tl-exam">شفوي فقط</span>
+          </button></li>
+        <li class="tl-item"><span class="tl-num">٨</span>
+          <button type="button" class="level-card tl-card" onclick="pickLevel(9)">
+            <span class="tl-head"><span class="tl-title">المستوى الثامن</span><span class="pill">مواليد ٢٠١٧ م</span></span>
+            <span class="tl-desc">حفظ ثلاثة أجزاء من القرآن الكريم (حتى سورة المجادلة).</span>
+            <span class="tl-exam">شفوي فقط</span>
+          </button></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec alt">
+      <div class="wrap">
+        <h2 class="sec-title">مواعيد الاختبارات</h2>
+        <p class="sec-sub">يتم تحديد موعد لكل متسابق عن طريق الاستعلام بالكود من الموقع بعد انتهاء فترة التقديم.</p>
+        <div class="two">
+          <div class="box hl"><b>شفوي + تحريري</b><span>المستوى المتميز والمستوى الأول<br/>سورة الرسم العثماني للمتميز تُحدد في الامتحان التحريري</span></div>
+          <div class="box"><b>شفوي فقط</b><span>من المستوى الثاني<br/>حتى المستوى الثامن</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <h2 class="sec-title">التكريم والجوائز</h2>
+        <div class="big">
+          <div class="top"><span class="t">تكريم الحاصلين على</span><span class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span></div>
+          <div class="v">٧٠٪ فأكثر</div>
+          <div class="s">من المستوى الأول حتى المستوى الثامن</div>
+        </div>
+        <div class="row"><span class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><span class="l">المستوى المتميز</span><span class="r"><b>رحلة عمرة</b><small>لأول المستوى، بتقييم ٨٥٪ فأعلى</small></span></div>
+        <div class="row"><span class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span><span class="l">توزيع الجوائز</span><span class="r"><b>الجمعة ١٢ فبراير ٢٠٢٧</b><small>بعد صلاة العشاء والتراويح</small></span></div>
+      </div>
+    </section>
+
+    <section class="sec alt">
+      <div class="wrap">
+        <h2 class="sec-title">شروط الاشتراك</h2>
+        <ul class="cond">
+          <li class="cond-row"><span class="cond-n">٠١</span><span>أن يكون المتقدم من أبناء <strong>قرية محلة سبك</strong>.</span></li>
+          <li class="cond-row"><span class="cond-n">٠٢</span><span>يتم التقديم إلكترونياً عبر الموقع المرفق مع الإعلان حتى نهاية يوم الخميس الموافق <strong>٣١ ديسمبر ٢٠٢٦ م</strong>.</span></li>
+          <li class="cond-row"><span class="cond-n">٠٣</span><span>عقب انتهاء فترة التقديم، تُستلم استمارة الاختبار إلكترونياً وتُطبع وتُحضَر يوم الاختبار المحدد مرفقاً بها <strong>صورة شهادة ميلاد مميكنة (كمبيوتر)</strong>.</span></li>
+          <li class="cond-row"><span class="cond-n">٠٤</span><span>يُكرَّم الحاصلون على نسبة <strong>٧٠٪ فأكثر</strong> من المستوى الأول حتى المستوى الثامن.</span></li>
+          <li class="cond-row"><span class="cond-n">٠٥</span><span>يُكرَّم <strong>الأول فقط</strong> في المستوى المتميز برحلة عمرة، بشرط حصوله على تقييم لا يقل عن <strong>٨٥٪</strong>.</span></li>
+          <li class="cond-row"><span class="cond-n">٠٦</span><span>من تم تكريمهم (الناجحون والأوائل) في جميع المستويات في المسابقات السنوية التي تُقام في شهر رمضان التابعة للجنة الزكاة، بدءاً من <strong>عام ٢٠٢١ م وحتى العام الماضي</strong>، لا يحق لهم التقدم في المستوى ذاته أو في مستوى أدنى منه.</span></li>
+          <li class="cond-row"><span class="cond-n">٠٧</span><span>يُستبعد من التقدم في أي مستوى من سبق تكريمه برحلة عمرة في السنوات السابقة.</span></li>
+          <li class="cond-row"><span class="cond-n">٠٨</span><span>يُقام حفل توزيع جوائز المسابقة يوم <strong>الجمعة الموافق ١٢ فبراير ٢٠٢٧ م</strong> بعد صلاتي العشاء والتراويح.</span></li>
+          </ul>
+        <p class="note">📌 موعد الاختبارات: يُحدَّد موعد الاختبار لكل متسابق عبر الاستعلام بالكود على الموقع الإلكتروني عقب انتهاء فترة التقديم.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== التسجيل ===== -->
+  <div id="view-register" hidden>
+    <div class="subbar"><div class="in">
+      <button type="button" class="back" aria-label="رجوع" onclick="showView('home')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+      <div><b>التسجيل في المسابقة</b><small>١٤٤٧ هـ - ٢٠٢٧ م</small></div>
+    </div></div>
+    <div class="formwrap">
+<div class="note" style="margin:0 0 10px">التقديم متاح لأبناء قرية محلة سبك</div><div class="note" style="margin:0 0 10px">يرجى الاحتفاظ بكود المتسابق بعد التسجيل للاستعلام به عن استمارة المتسابق ومعرفة النتيجة بعد ظهورها</div>
     <section id="section-register" class="space-y-6">
-
-      <!-- بندان ثابتان في صفحة التسجيل -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 anim-fade-up">
-        <div class="notice-card rounded-2xl bg-white border border-emerald-200 shadow-sm p-4 flex items-center gap-3">
-          <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-900 flex items-center justify-center text-lg shrink-0">
-            📢
-          </span>
-          <p class="text-xs sm:text-sm font-extrabold text-emerald-950 leading-relaxed">
-            التقديم متاح لأبناء قرية محلة سبك
-          </p>
-        </div>
-
-        <div class="notice-card rounded-2xl bg-amber-50/90 border border-amber-300 shadow-sm p-4 flex items-center gap-3">
-          <span class="w-10 h-10 rounded-xl bg-amber-100 text-amber-900 flex items-center justify-center text-lg shrink-0">
-            🔑
-          </span>
-          <p class="text-xs sm:text-sm font-extrabold text-amber-950 leading-relaxed">
-            يرجى الاحتفاظ بكود المتسابق بعد التسجيل للاستعلام به عن استمارة المتسابق ومعرفة النتيجة بعد ظهورها
-          </p>
-        </div>
-      </div>
-
-      <!-- الواجهة التمهيدية: 1. الشروط -> 2. المستويات -> 3. العداد -> 4. زر التسجيل في المسابقة -->
-      <div id="intro-view" class="space-y-6">
-
-        <!-- 1. كيفية الاشتراك في المسابقة وشروطها -->
-        <div id="competition-rules" class="anim-fade-up anim-delay-1 bg-white rounded-2xl shadow-md border border-emerald-100 p-5 md:p-6 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-100 pb-3">
-            <div>
-              <h2 class="text-lg md:text-xl font-extrabold text-emerald-900">كيفية الاشتراك في المسابقة وشروطها</h2>
-              <p class="text-xs text-gray-500">يرجى قراءة جميع البنود والشروط قبل بدء التسجيل</p>
-            </div>
-            <span class="bg-amber-100 text-amber-900 text-xs font-extrabold px-3 py-1 rounded-full">
-              ١٤٤٧ هـ - ٢٠٢٧ م
-            </span>
-          </div>
-
-          <ol class="space-y-2 text-xs md:text-sm text-gray-700 leading-relaxed list-decimal pr-5">
-            <li>أن يكون المتقدم من أبناء <strong>قرية محلة سبك</strong>.</li>
-            <li>يتم التقديم إلكترونياً عبر الموقع المرفق مع الإعلان حتى نهاية يوم الخميس الموافق <strong>٣١ ديسمبر ٢٠٢٦ م</strong>.</li>
-            <li>عقب انتهاء فترة التقديم، تُستلم استمارة الاختبار إلكترونياً وتُطبع وتُحضَر يوم الاختبار المحدد مرفقاً بها <strong>صورة شهادة ميلاد مميكنة (كمبيوتر)</strong>.</li>
-            <li>يُكرَّم الحاصلون على نسبة <strong>٧٠٪ فأكثر</strong> من المستوى الأول حتى المستوى الثامن.</li>
-            <li>يُكرَّم <strong>الأول فقط</strong> في المستوى المتميز برحلة عمرة، بشرط حصوله على تقييم لا يقل عن <strong>٨٥٪</strong>.</li>
-            <li>من تم تكريمهم (الناجحون والأوائل) في جميع المستويات في المسابقات السنوية التي تُقام في شهر رمضان التابعة للجنة الزكاة، بدءاً من <strong>عام ٢٠٢١ م وحتى العام الماضي</strong>، لا يحق لهم التقدم في المستوى ذاته أو في مستوى أدنى منه.</li>
-            <li>يُستبعد من التقدم في أي مستوى من سبق تكريمه برحلة عمرة في السنوات السابقة.</li>
-            <li>يُقام حفل توزيع جوائز المسابقة يوم <strong>الجمعة الموافق ١٢ فبراير ٢٠٢٧ م</strong> بعد صلاتي العشاء والتراويح.</li>
-          </ol>
-
-          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs font-bold text-emerald-950">
-            📌 موعد الاختبارات: يُحدَّد موعد الاختبار لكل متسابق عبر الاستعلام بالكود على الموقع الإلكتروني عقب انتهاء فترة التقديم.
-          </div>
-        </div>
-
-        <!-- 2. مستويات المسابقة -->
-        <div id="competition-levels" class="anim-fade-up anim-delay-2 bg-white rounded-2xl shadow-md border border-emerald-100 p-5 md:p-6 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-100 pb-3">
-            <div>
-              <h2 class="text-lg md:text-xl font-extrabold text-emerald-900">مستويات المسابقة ومقرر الحفظ</h2>
-              <p class="text-xs text-gray-500">يتم إظهار المستويات المناسبة لسنة ميلاد المتسابق تلقائياً عند إدخال الرقم القومي في صفحة التسجيل</p>
-            </div>
-            <span class="bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-extrabold px-3 py-1 rounded-full">
-              ٩ مستويات
-            </span>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div class="level-card rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <span class="font-extrabold text-emerald-950 text-sm">المستوى المتميز</span>
-                <div class="flex items-center gap-1.5">
-                  <span class="bg-emerald-800 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">شفوي وتحريري</span>
-                  <span class="bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">مواليد ٢٠٠٤</span>
-                </div>
-              </div>
-              <p class="text-xs text-gray-700 leading-relaxed">حفظ القرآن الكريم كاملاً مع إتقان أحكام التجويد نظرياً وعملياً، وإتقان كتابة سورة بالرسم العثماني من المصحف الشريف تُحدَّد في الاختبار التحريري.</p>
-            </div>
-
-            <div class="level-card rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <span class="font-extrabold text-emerald-950 text-sm">المستوى الأول</span>
-                <div class="flex items-center gap-1.5">
-                  <span class="bg-emerald-800 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">شفوي وتحريري</span>
-                  <span class="bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">مواليد ٢٠٠٦</span>
-                </div>
-              </div>
-              <p class="text-xs text-gray-700 leading-relaxed">حفظ القرآن الكريم كاملاً مع إتقان أحكام التجويد.</p>
-            </div>
-
-            <div class="level-card rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <span class="font-extrabold text-emerald-950 text-sm">المستوى الثاني</span>
-                <div class="flex items-center gap-1.5">
-                  <span class="bg-slate-700 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">شفوي فقط</span>
-                  <span class="bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">مواليد ٢٠٠٨</span>
-                </div>
-              </div>
-              <p class="text-xs text-gray-700 leading-relaxed">حفظ خمسة وعشرين جزءاً من القرآن الكريم (حتى سورة المائدة).</p>
-            </div>
-
-            <div class="level-card rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <span class="font-extrabold text-emerald-950 text-sm">المستوى الثالث</span>
-                <div class="flex items-center gap-1.5">
-                  <span class="bg-slate-700 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">شفوي فقط</span>
-                  <span class="bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">مواليد ٢٠١٠</span>
-                </div>
-              </div>
-              <p class="text-xs text-gray-700 leading-relaxed">حفظ عشرين جزءاً من القرآن الكريم (حتى سورة الأنفال).</p>
-            </div>
-
-            <div class="level-card rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <span class="font-extrabold text-emerald-950 text-sm">المستوى الرابع</span>
-                <div class="flex items-center gap-1.5">
-                  <span class="bg-slate-700 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">شفوي فقط</span>
-                  <span class="bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">مواليد ٢٠١٢</span>
-                </div>
-              </div>
-              <p class="text-xs text-gray-700 leading-relaxed">حفظ نصف القرآن الكريم (حتى سورة الكهف).</p>
-            </div>
-
-            <div class="level-card rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <span class="font-extrabold text-emerald-950 text-sm">المستوى الخامس</span>
-                <div class="flex items-center gap-1.5">
-                  <span class="bg-slate-700 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">شفوي فقط</span>
-                  <span class="bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">مواليد ٢٠١٤</span>
-                </div>
-              </div>
-              <p class="text-xs text-gray-700 leading-relaxed">حفظ عشرة أجزاء من القرآن الكريم (حتى سورة العنكبوت).</p>
-            </div>
-
-            <div class="level-card rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <span class="font-extrabold text-emerald-950 text-sm">المستوى السادس</span>
-                <div class="flex items-center gap-1.5">
-                  <span class="bg-slate-700 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">شفوي فقط</span>
-                  <span class="bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">مواليد ٢٠١٥</span>
-                </div>
-              </div>
-              <p class="text-xs text-gray-700 leading-relaxed">حفظ ربع القرآن الكريم (حتى سورة يس).</p>
-            </div>
-
-            <div class="level-card rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <span class="font-extrabold text-emerald-950 text-sm">المستوى السابع</span>
-                <div class="flex items-center gap-1.5">
-                  <span class="bg-slate-700 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">شفوي فقط</span>
-                  <span class="bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">مواليد ٢٠١٦</span>
-                </div>
-              </div>
-              <p class="text-xs text-gray-700 leading-relaxed">حفظ خمسة أجزاء من القرآن الكريم (حتى سورة الأحقاف).</p>
-            </div>
-
-            <div class="level-card rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5 md:col-span-2">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <span class="font-extrabold text-emerald-950 text-sm">المستوى الثامن</span>
-                <div class="flex items-center gap-1.5">
-                  <span class="bg-slate-700 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">شفوي فقط</span>
-                  <span class="bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">مواليد ٢٠١٧</span>
-                </div>
-              </div>
-              <p class="text-xs text-gray-700 leading-relaxed">حفظ ثلاثة أجزاء من القرآن الكريم (حتى سورة المجادلة).</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3. عدّاد فترة التسجيل (من ٤/١٢/٢٠٢٦ إلى ٣١/١٢/٢٠٢٦) -->
-        <div id="registration-countdown-card" class="anim-fade-up anim-delay-3 bg-white rounded-2xl shadow-md border border-emerald-100 p-5 md:p-6 text-center space-y-4">
-          <div class="space-y-1">
-            <span id="countdown-status-badge" class="anim-pulse-badge inline-block bg-emerald-100 text-emerald-900 text-xs font-extrabold px-3.5 py-1 rounded-full">
-              ⏳ فترة التسجيل: ٤ / ١٢ / ٢٠٢٦ م حتى ٣١ / ١٢ / ٢٠٢٦ م
-            </span>
-            <h2 id="countdown-heading" class="text-lg md:text-xl font-extrabold text-emerald-950 pt-1">
-              العدّاد التنازلي لنهاية فترة التسجيل
-            </h2>
-            <p id="countdown-subtext" class="text-xs text-gray-500">
-              ينتهي التسجيل بنهاية يوم الخميس ٣١ ديسمبر ٢٠٢٦ م
-            </p>
-          </div>
-
-          <div class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-lg mx-auto" dir="ltr">
-            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3 transition hover:border-emerald-400">
-              <div id="cd-days" class="text-2xl sm:text-3xl font-extrabold text-emerald-900">--</div>
-              <div class="text-xs font-bold text-gray-600 mt-0.5">يوم</div>
-            </div>
-            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3 transition hover:border-emerald-400">
-              <div id="cd-hours" class="text-2xl sm:text-3xl font-extrabold text-emerald-900">--</div>
-              <div class="text-xs font-bold text-gray-600 mt-0.5">ساعة</div>
-            </div>
-            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3 transition hover:border-emerald-400">
-              <div id="cd-minutes" class="text-2xl sm:text-3xl font-extrabold text-emerald-900">--</div>
-              <div class="text-xs font-bold text-gray-600 mt-0.5">دقيقة</div>
-            </div>
-            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3 transition hover:border-amber-400">
-              <div id="cd-seconds" class="text-2xl sm:text-3xl font-extrabold text-amber-700">--</div>
-              <div class="text-xs font-bold text-gray-600 mt-0.5">ثانية</div>
-            </div>
-          </div>
-
-          <!-- 4. أيقونة / زر التسجيل في المسابقة -->
-          <div class="pt-2">
-            <button type="button" onclick="openRegistrationPage()" id="start-registration-btn"
-              class="w-full sm:w-auto min-w-[260px] emerald-grad hover:opacity-95 hover:-translate-y-0.5 active:translate-y-0 text-white font-extrabold text-base md:text-lg px-8 py-4 rounded-2xl shadow-lg transition inline-flex items-center justify-center gap-2.5">
-              <span>📝</span>
-              <span>التسجيل في المسابقة</span>
-            </button>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- واجهة استمارة التسجيل (تظهر عند الضغط على أيقونة التسجيل في المسابقة) -->
+      <div id="intro-view" hidden></div>
       <div id="registration-form-view" class="hidden space-y-6 anim-fade-up">
         <div class="bg-white rounded-2xl shadow-md border border-emerald-100 p-5 md:p-7">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-100 pb-3 mb-5">
             <h2 class="text-lg md:text-xl font-extrabold text-emerald-900">
               استمارة تسجيل متسابق جديد (١٤٤٧ هـ - ٢٠٢٧ م) — لجنة الزكاة بمحلة سبك
             </h2>
-            <button type="button" onclick="backToRulesView()"
-              class="text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-900 px-3.5 py-2 rounded-xl border border-emerald-200 transition">
-              ← الرجوع إلى شروط وضوابط المسابقة
-            </button>
           </div>
 
           <form id="reg-form" onsubmit="event.preventDefault(); return false;" class="space-y-4">
@@ -463,7 +437,16 @@
         </div>
       </div>
     </section>
+    </div>
+  </div>
 
+  <!-- ===== الاستعلام ===== -->
+  <div id="view-inquiry" hidden>
+    <div class="subbar"><div class="in">
+      <button type="button" class="back" aria-label="رجوع" onclick="showView('home')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+      <div><b>الاستعلام بالكود</b><small>موعد الاختبار والنتيجة</small></div>
+    </div></div>
+    <div class="formwrap">
     <!-- 2. قسم الاستعلام بالكود فقط -->
     <section id="section-inquiry" class="hidden space-y-6 anim-fade-up">
       <div class="bg-white rounded-2xl shadow-md border border-emerald-100 p-5 md:p-7">
@@ -484,10 +467,32 @@
       </div>
     </section>
 
+
+    </div>
+  </div>
   </main>
+
+  <footer>
+    <div class="foot">
+      لجنة الزكاة بمحلة سبك — المشهرة برقم (٤٦٨) لسنة ١٩٨٨<br/>
+      مسابقة لجنة الزكاة في حفظ القرآن الكريم، محلة سبك، ١٤٤٧ هـ - ٢٠٢٧ م
+      <div class="copy">© ٢٠٢٧ لجنة الزكاة بمحلة سبك</div>
+    </div>
+  </footer>
+
+  <!-- أزرار التبويب الأصلية (مخفية): تُستخدم داخلياً بواسطة switchTab الأصلية -->
+  <div hidden>
+    <button type="button" onclick="switchTab('register')" id="tab-register" class="tab-btn flex-1 py-2.5 px-3 rounded-xl font-bold text-sm md:text-base bg-emerald-700 text-white shadow transition">
+        تسجيل متسابق
+      </button>
+      <button type="button" onclick="switchTab('inquiry')" id="tab-inquiry" class="tab-btn flex-1 py-2.5 px-3 rounded-xl font-bold text-sm md:text-base bg-gray-100 text-gray-700 hover:bg-emerald-50 transition">
+        الاستعلام بالكود
+      </button>
+  </div>
 
   <!-- إشعار منبثق -->
   <div id="toast" class="fixed bottom-4 left-4 right-4 max-w-md mx-auto hidden p-4 rounded-xl shadow-xl text-white font-bold text-sm text-center z-50 transition"></div>
+
 
   <!-- Firebase SDK -->
   <script type="module">
@@ -1061,6 +1066,54 @@
         box.innerHTML = `<div class="bg-red-50 border border-red-200 text-red-800 rounded-xl p-4 text-center font-bold">تعذر الاستعلام: ${err.message}</div>`;
       }
     };
+  </script>
+
+
+
+  <script>
+    /* التنقل بين الصفحات الثلاث داخل نفس الملف، ويستدعي switchTab الأصلية للحفاظ على منطقها */
+    const REG_END_MS_VIEW = new Date("2026-12-31T23:59:59+02:00").getTime(); /* نفس REG_END_MS في سكربت الفايرستور، للعرض فقط */
+    function showView(v, anchor) {
+      if (v === 'register' && Date.now() > REG_END_MS_VIEW) {
+        showToast("انتهت فترة التسجيل المقررة (حتى ٣١/١٢/٢٠٢٦)", true);
+        return;
+      }
+      ['home', 'register', 'inquiry'].forEach(x => document.getElementById('view-' + x).hidden = (x !== v));
+      if (v === 'register') {
+        switchTab('register');
+        document.getElementById('intro-view').classList.add('hidden');
+        document.getElementById('registration-form-view').classList.remove('hidden');
+      }
+      if (v === 'inquiry') switchTab('inquiry');
+      const key = anchor === 'levels' ? 'levels' : v;
+      document.querySelectorAll('#main-nav [data-nav]').forEach(b => b.classList.toggle('on', b.dataset.nav === key));
+      document.getElementById('main-nav').classList.remove('open');
+      const t = anchor && document.getElementById(anchor);
+      if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); else window.scrollTo(0, 0);
+      try { history.replaceState(null, '', '#' + (anchor || v)); } catch (e) {}
+    }
+    window.addEventListener('load', () => {
+      const h = location.hash.replace('#', '');
+      if (h === 'register' || h === 'inquiry') showView(h);
+      else if (h === 'levels') showView('home', 'levels');
+    });
+    /* اختيار المستوى من الكرت: يفتح الاستمارة، ويتطلب رقماً قومياً صالحاً أولاً (القائمة تُبنى بواسطة handleNationalIdChange الأصلية) */
+    function pickLevel(n) {
+      showView('register');
+      const nidEl = document.getElementById('nationalId');
+      const sel = document.getElementById('level');
+      if (sel.options.length < 2) {
+        showToast('ادخل الرقم القومي أولًا (١٤ رقماً) ثم اختر المستوى', true);
+        setTimeout(() => nidEl.focus({ preventScroll: true }), 300);
+        return;
+      }
+      const names = ['المستوى المتميز','المستوى الأول','المستوى الثاني','المستوى الثالث','المستوى الرابع','المستوى الخامس','المستوى السادس','المستوى السابع','المستوى الثامن'];
+      const target = Array.from(sel.options).find(o => o.value && o.value.startsWith(names[n - 1]));
+      if (!target) { showToast('هذا المستوى لا يناسب سنك حسب الرقم القومي', true); return; }
+      sel.value = target.value;
+      if (typeof onLevelSelectionChange === 'function') onLevelSelectionChange();
+      document.querySelectorAll('.level-card').forEach((c, i) => c.classList.toggle('picked', i === n - 1));
+    }
   </script>
 </body>
 </html>
