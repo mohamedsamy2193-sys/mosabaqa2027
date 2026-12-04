@@ -1087,14 +1087,14 @@
 <script>
     /* سلايدر الصور: تشغيل تلقائي، أسهم، نقاط، وسحب باللمس (للعرض فقط) */
     (function(){
-      var N=12,box=document.getElementById('slides'),dots=document.getElementById('sl-dots');if(!box)return;
+      var N=40,box=document.getElementById('slides'),dots=document.getElementById('sl-dots');if(!box)return;
       var alts=['تسليم الجوائز','طالبات في حفل التكريم','حاضرون في الحفل','جمهور الحفل مساءً','طالبات في الحفل','تسليم شهادة','تسليم كتاب','أطفال في الحفل','حضور الحفل','حضور الحفل','صورة جماعية','حفل المسابقة'];
       var slides=[],cur=0,timer;
       for(var i=1;i<=N;i++)(function(i){
         var u='gallery/s'+(i<10?'0':'')+i+'.jpg',im=new Image();
         im.onload=function(){var d=document.createElement('div');d.className='slide';
           var bg=document.createElement('div');bg.className='bg';bg.style.backgroundImage='url('+u+')';
-          im.alt=alts[i-1];im.draggable=false;d.appendChild(bg);d.appendChild(im);d._i=i;
+          im.alt=alts[i-1]||'صورة من حفل المسابقة';im.draggable=false;d.appendChild(bg);d.appendChild(im);d._i=i;
           slides.push(d);slides.sort(function(a,b){return a._i-b._i});
           slides.forEach(function(x){box.appendChild(x)});build();};
         im.src=u;})(i);
