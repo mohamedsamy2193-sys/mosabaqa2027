@@ -3,11 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>المسابقة السنوية لحفظ القرآن الكريم - لجنة الزكاة بمحلة سبك ٢٠٢٧ م / ١٤٤٨ هـ</title>
+  <title>المسابقة السنوية لحفظ القرآن الكريم - لجنة الزكاة بمحلة سبك ٢٠٢٧ م</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Cairo', sans-serif; background-color: #f4f7f5; color: #1e293b; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #eaf6ef;
+      background-image: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.12), transparent 60%);
+      color: #1e293b;
+    }
     .emerald-grad { background: linear-gradient(135deg, #064e3b 0%, #047857 100%); }
   </style>
 </head>
@@ -28,16 +33,16 @@
         المسابقة السنوية لحفظ القرآن الكريم
       </h1>
       <div class="inline-block bg-emerald-950/60 border border-amber-400/50 rounded-full px-4 py-1 text-amber-200 font-bold text-sm md:text-base mb-2">
-        تنظيم لجنة الزكاة بمحلة سبك • عام ١٤٤٨ هـ - ٢٠٢٧ م
+        تعلن لجنة الزكاة بمحلة سبك عن بدء إجراء فعاليات المسابقة السنوية ١٤٤٧ هـ - ٢٠٢٧ م
       </div>
       <p class="text-xs md:text-sm text-emerald-100 mt-1">
-        ⚠️ التسجيل متاح حصرياً لأبناء والمقيمين داخل <span class="font-bold text-amber-300 underline">قرية محلة سبك</span>
+        ⚠️ التقديم متاح لأبناء <span class="font-bold text-amber-300 underline">قرية محلة سبك</span> حتى نهاية يوم الخميس ٣١ ديسمبر ٢٠٢٦ م
       </p>
     </div>
   </header>
 
   <!-- شريط التنقل -->
-  <nav class="bg-white shadow-sm sticky top-0 z-20 border-b border-emerald-100">
+  <nav class="bg-white/95 backdrop-blur shadow-sm sticky top-0 z-20 border-b border-emerald-100">
     <div class="max-w-4xl mx-auto px-2 py-2 flex justify-center gap-2">
       <button type="button" onclick="switchTab('register')" id="tab-register" class="tab-btn flex-1 py-2.5 px-3 rounded-xl font-bold text-sm md:text-base bg-emerald-700 text-white shadow transition">
         تسجيل متسابق
@@ -54,110 +59,279 @@
     <!-- 1. قسم التسجيل -->
     <section id="section-register" class="space-y-6">
 
-      <!-- شروط وضوابط المسابقة -->
-      <div id="competition-rules" class="bg-white rounded-2xl shadow-md border border-emerald-100 p-5 md:p-6 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-100 pb-3">
-          <div>
-            <h2 class="text-lg md:text-xl font-extrabold text-emerald-900">شروط وضوابط المسابقة</h2>
-            <p class="text-xs text-gray-500">يرجى قراءة الشروط وشروط السن لكل مستوى قبل تعبئة الاستمارة</p>
+      <!-- الواجهة التمهيدية: 1. الشروط -> 2. المستويات -> 3. العداد -> 4. زر التسجيل في المسابقة -->
+      <div id="intro-view" class="space-y-6">
+
+        <!-- 1. كيفية الاشتراك في المسابقة وشروطها -->
+        <div id="competition-rules" class="bg-white rounded-2xl shadow-md border border-emerald-100 p-5 md:p-6 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-100 pb-3">
+            <div>
+              <h2 class="text-lg md:text-xl font-extrabold text-emerald-900">كيفية الاشتراك في المسابقة وشروطها</h2>
+              <p class="text-xs text-gray-500">يرجى قراءة جميع البنود والشروط قبل بدء التسجيل</p>
+            </div>
+            <span class="bg-amber-100 text-amber-900 text-xs font-extrabold px-3 py-1 rounded-full">
+              ١٤٤٧ هـ - ٢٠٢٧ م
+            </span>
           </div>
-          <span class="bg-amber-100 text-amber-900 text-xs font-extrabold px-3 py-1 rounded-full">
-            ١٤٤٨ هـ / ٢٠٢٧ م
-          </span>
+
+          <ol class="space-y-2 text-xs md:text-sm text-gray-700 leading-relaxed list-decimal pr-5">
+            <li>أن يكون المتقدم من أبناء <strong>قرية محلة سبك</strong>.</li>
+            <li>يتم التقديم إلكترونياً عبر الموقع المرفق مع الإعلان حتى نهاية يوم الخميس الموافق <strong>٣١ ديسمبر ٢٠٢٦ م</strong>.</li>
+            <li>عقب انتهاء فترة التقديم، تُستلم استمارة الاختبار إلكترونياً وتُطبع وتُحضَر يوم الاختبار المحدد مرفقاً بها <strong>صورة شهادة ميلاد مميكنة (كمبيوتر)</strong>.</li>
+            <li>يُكرَّم الحاصلون على نسبة <strong>٧٠٪ فأكثر</strong> من المستوى الأول حتى المستوى الثامن.</li>
+            <li>يُكرَّم <strong>الأول فقط</strong> في المستوى المتميز برحلة عمرة، بشرط حصوله على تقييم لا يقل عن <strong>٨٥٪</strong>.</li>
+            <li>من تم تكريمهم (الناجحون والأوائل) في جميع المستويات في المسابقات السنوية التي تُقام في شهر رمضان التابعة للجنة الزكاة، بدءاً من <strong>عام ٢٠٢١ م وحتى العام الماضي</strong>، لا يحق لهم التقدم في المستوى ذاته أو في مستوى أدنى منه.</li>
+            <li>يُستبعد من التقدم في أي مستوى من سبق تكريمه برحلة عمرة في السنوات السابقة.</li>
+            <li>يُقام حفل توزيع جوائز المسابقة يوم <strong>الجمعة الموافق ١٢ فبراير ٢٠٢٧ م</strong> بعد صلاتي العشاء والتراويح.</li>
+          </ol>
+
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs font-bold text-emerald-950">
+            📌 موعد الاختبارات: يُحدَّد موعد الاختبار لكل متسابق عبر الاستعلام بالكود على الموقع الإلكتروني عقب انتهاء فترة التقديم.
+          </div>
         </div>
 
-        <ul class="space-y-2 text-xs md:text-sm text-gray-700 leading-relaxed list-disc pr-5">
-          <li><strong>الإقامة:</strong> التسجيل متاح لأبناء والمقيمين داخل <strong>قرية محلة سبك</strong> وفق ضوابط اللجنة.</li>
-          <li><strong>السن حسب المستوى:</strong> الالتزام بشرط السن الموضح بجانب كل مستوى (مواليد ٢٠٠١ م للمتميز، مواليد ٢٠٠٧ م للأول والثاني والثالث، مواليد ٢٠١٢ م للرابع، مواليد ٢٠١٤ م للخامس، مواليد ٢٠١٥ م للسادس، مواليد ٢٠١٦ م للسابع، مواليد ٢٠١٧ م للثامن).</li>
-          <li><strong>صحة البيانات وشهادة الميلاد:</strong> إدخال الاسم رباعياً والرقم القومي (١٤ رقماً) ورقم الهاتف بدقة، مع <strong>إرفاق صورة واضحة لشهادة الميلاد كشرط إجباري</strong> لإتمام التسجيل.</li>
-          <li><strong>استمارة الاختبار والنتائج:</strong> تظهر استمارة الاختبار المطبوعة في صفحة الاستعلام بالكود بعد تحديد اللجنة لموعد الاختبار، والنتائج المعتمدة نهائية.</li>
-          <li><strong>الالتزام بالشروط:</strong> في حالة مخالفة أي شرط من شروط المسابقة أو عدم صحة البيانات المقدمة، يحق للجنة المنظمة استبعاد المتقدم دون الرجوع إليه.</li>
-        </ul>
-      </div>
-
-      <!-- نموذج التسجيل -->
-      <div class="bg-white rounded-2xl shadow-md border border-emerald-100 p-5 md:p-7">
-        <h2 class="text-xl font-extrabold text-emerald-900 border-b border-emerald-100 pb-3 mb-5">
-          استمارة تسجيل متسابق جديد (١٤٤٨ هـ / ٢٠٢٧ م) — لجنة الزكاة بمحلة سبك
-        </h2>
-
-        <form id="reg-form" onsubmit="event.preventDefault(); return false;" class="space-y-4">
-          <div>
-            <label class="block text-sm font-bold text-gray-700 mb-1">اسم المتسابق رباعياً *</label>
-            <input type="text" id="fullName" required placeholder="مثال: محمد أحمد محمود علي"
-              class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100" />
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- 2. مستويات المسابقة -->
+        <div id="competition-levels" class="bg-white rounded-2xl shadow-md border border-emerald-100 p-5 md:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-100 pb-3">
             <div>
-              <label class="block text-sm font-bold text-gray-700 mb-1">الرقم القومي (١٤ رقماً) *</label>
-              <input type="text" id="nationalId" required maxlength="14" minlength="14" pattern="\d{14}" inputmode="numeric"
-                oninput="validateAgeAgainstLevel()" placeholder="أدخل ١٤ رقماً من واقع شهادة الميلاد أو البطاقة"
-                class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100" />
+              <h2 class="text-lg md:text-xl font-extrabold text-emerald-900">مستويات المسابقة ومقرر الحفظ</h2>
+              <p class="text-xs text-gray-500">يتم إظهار المستويات المناسبة لسنة ميلاد المتسابق تلقائياً عند إدخال الرقم القومي في صفحة التسجيل</p>
             </div>
-            <div>
-              <label class="block text-sm font-bold text-gray-700 mb-1">رقم الهاتف / الواتساب *</label>
-              <input type="tel" id="phone" required pattern="01[0125][0-9]{8}" maxlength="11" inputmode="numeric" placeholder="01xxxxxxxxx"
-                class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100" />
-            </div>
+            <span class="bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-extrabold px-3 py-1 rounded-full">
+              ٩ مستويات
+            </span>
           </div>
 
-          <div>
-            <label for="level" class="block text-sm font-bold text-gray-700 mb-1">المستوى المتقدم إليه وشرط السن *</label>
-            <select id="level" onchange="onLevelSelectionChange()" required class="w-full rounded-xl border border-gray-300 px-4 py-3 bg-white focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 font-semibold text-gray-800">
-              <option value="">-- اختر المستوى المناسب --</option>
-              <option value="المستوى المتميز — مواليد ٢٠٠١ م">المستوى المتميز — مواليد ٢٠٠١ م</option>
-              <option value="المستوى الأول ( القرآن الكريم كاملاً مع احكام التجويد والتلاوة ) — مواليد ٢٠٠٧ م">المستوى الأول ( القرآن الكريم كاملاً مع احكام التجويد والتلاوة ) — مواليد ٢٠٠٧ م</option>
-              <option value="المستوى الثاني ( خمسة وعشرون جزءا ) — مواليد ٢٠٠٧ م">المستوى الثاني ( خمسة وعشرون جزءا ) — مواليد ٢٠٠٧ م</option>
-              <option value="المستوى الثالث ( عشرون جزءا ) — مواليد ٢٠٠٧ م">المستوى الثالث ( عشرون جزءا ) — مواليد ٢٠٠٧ م</option>
-              <option value="المستوى الرابع ( خمسة عشر جزءا ) — مواليد ٢٠١٢ م">المستوى الرابع ( خمسة عشر جزءا ) — مواليد ٢٠١٢ م</option>
-              <option value="المستوى الخامس ( عشرة اجزاء ) — مواليد ٢٠١٤ م">المستوى الخامس ( عشرة اجزاء ) — مواليد ٢٠١٤ م</option>
-              <option value="المستوى السادس ( ربع القرآن الكريم ) — مواليد ٢٠١٥ م">المستوى السادس ( ربع القرآن الكريم ) — مواليد ٢٠١٥ م</option>
-              <option value="المستوى السابع ( خمسة اجزاء ) — مواليد ٢٠١٦ م">المستوى السابع ( خمسة اجزاء ) — مواليد ٢٠١٦ م</option>
-              <option value="المستوى الثامن ( ثلاثة اجزاء ) — مواليد ٢٠١٧ م">المستوى الثامن ( ثلاثة اجزاء ) — مواليد ٢٠١٧ م</option>
-            </select>
-            <p id="selected-age-note" class="text-xs font-bold text-emerald-800 mt-1.5 hidden"></p>
-            <div id="age-check-alert" class="hidden mt-2 rounded-xl p-3 text-xs font-bold border leading-relaxed"></div>
-          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="font-extrabold text-emerald-950 text-sm">المستوى المتميز</span>
+                <div class="flex items-center gap-1.5">
+                  <span class="bg-emerald-800 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">شفوي وتحريري</span>
+                  <span class="bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">مواليد ٢٠٠٤</span>
+                </div>
+              </div>
+              <p class="text-xs text-gray-700 leading-relaxed">حفظ القرآن الكريم كاملاً (من سورة الفاتحة حتى سورة الناس) مع إتقان أحكام التجويد نظرياً وعملياً، وإتقان كتابة سورة بالرسم العثماني من المصحف الشريف تُحدَّد في الاختبار التحريري.</p>
+            </div>
 
-          <!-- إرفاق صورة شهادة الميلاد (إجباري - صورة فقط) -->
-          <div>
-            <label for="birthCert" class="block text-sm font-bold text-gray-700 mb-1">
-              صورة شهادة الميلاد <span class="text-red-600">*</span> (إجباري - صورة فقط)
-            </label>
-            <input type="file" id="birthCert" accept="image/*" required
-              class="block w-full text-xs sm:text-sm text-gray-700 file:ml-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-emerald-800 hover:file:bg-emerald-100 border border-gray-300 rounded-xl p-1.5 bg-white focus:outline-none focus:border-emerald-600" />
-            <p class="text-xs text-gray-500 mt-1">
-              مطلوب إرفاق صورة واضحة لشهادة الميلاد لتطابق السن والبيانات، وسيتم ضغطها تلقائياً لتكون بحجم صغير.
+            <div class="rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="font-extrabold text-emerald-950 text-sm">المستوى الأول</span>
+                <div class="flex items-center gap-1.5">
+                  <span class="bg-emerald-800 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">شفوي وتحريري</span>
+                  <span class="bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">مواليد ٢٠٠٦</span>
+                </div>
+              </div>
+              <p class="text-xs text-gray-700 leading-relaxed">حفظ القرآن الكريم كاملاً (من سورة الفاتحة حتى سورة الناس) مع إتقان أحكام التجويد.</p>
+            </div>
+
+            <div class="rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="font-extrabold text-emerald-950 text-sm">المستوى الثاني</span>
+                <div class="flex items-center gap-1.5">
+                  <span class="bg-slate-700 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">شفوي فقط</span>
+                  <span class="bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">مواليد ٢٠٠٨</span>
+                </div>
+              </div>
+              <p class="text-xs text-gray-700 leading-relaxed">حفظ خمسة وعشرين جزءاً من القرآن الكريم (من سورة الفاتحة حتى سورة الأحقاف).</p>
+            </div>
+
+            <div class="rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="font-extrabold text-emerald-950 text-sm">المستوى الثالث</span>
+                <div class="flex items-center gap-1.5">
+                  <span class="bg-slate-700 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">شفوي فقط</span>
+                  <span class="bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">مواليد ٢٠١٠</span>
+                </div>
+              </div>
+              <p class="text-xs text-gray-700 leading-relaxed">حفظ عشرين جزءاً من القرآن الكريم (من سورة الفاتحة حتى سورة العنكبوت).</p>
+            </div>
+
+            <div class="rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="font-extrabold text-emerald-950 text-sm">المستوى الرابع</span>
+                <div class="flex items-center gap-1.5">
+                  <span class="bg-slate-700 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">شفوي فقط</span>
+                  <span class="bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">مواليد ٢٠١٢</span>
+                </div>
+              </div>
+              <p class="text-xs text-gray-700 leading-relaxed">حفظ نصف القرآن الكريم (من سورة الفاتحة حتى سورة الكهف).</p>
+            </div>
+
+            <div class="rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="font-extrabold text-emerald-950 text-sm">المستوى الخامس</span>
+                <div class="flex items-center gap-1.5">
+                  <span class="bg-slate-700 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">شفوي فقط</span>
+                  <span class="bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">مواليد ٢٠١٤</span>
+                </div>
+              </div>
+              <p class="text-xs text-gray-700 leading-relaxed">حفظ عشرة أجزاء من القرآن الكريم (من سورة الفاتحة حتى سورة التوبة).</p>
+            </div>
+
+            <div class="rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="font-extrabold text-emerald-950 text-sm">المستوى السادس</span>
+                <div class="flex items-center gap-1.5">
+                  <span class="bg-slate-700 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">شفوي فقط</span>
+                  <span class="bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">مواليد ٢٠١٥</span>
+                </div>
+              </div>
+              <p class="text-xs text-gray-700 leading-relaxed">حفظ ربع القرآن الكريم (من سورة الفاتحة حتى سورة المائدة).</p>
+            </div>
+
+            <div class="rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="font-extrabold text-emerald-950 text-sm">المستوى السابع</span>
+                <div class="flex items-center gap-1.5">
+                  <span class="bg-slate-700 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">شفوي فقط</span>
+                  <span class="bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">مواليد ٢٠١٦</span>
+                </div>
+              </div>
+              <p class="text-xs text-gray-700 leading-relaxed">حفظ خمسة أجزاء من القرآن الكريم (من سورة الفاتحة حتى سورة النساء).</p>
+            </div>
+
+            <div class="rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5 md:col-span-2">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="font-extrabold text-emerald-950 text-sm">المستوى الثامن</span>
+                <div class="flex items-center gap-1.5">
+                  <span class="bg-slate-700 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">شفوي فقط</span>
+                  <span class="bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">مواليد ٢٠١٧</span>
+                </div>
+              </div>
+              <p class="text-xs text-gray-700 leading-relaxed">حفظ ثلاثة أجزاء من القرآن الكريم (من سورة الفاتحة حتى سورة آل عمران).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. عدّاد فترة التسجيل (من ٤/١٢/٢٠٢٦ إلى ٣١/١٢/٢٠٢٦) -->
+        <div id="registration-countdown-card" class="bg-white rounded-2xl shadow-md border border-emerald-100 p-5 md:p-6 text-center space-y-4">
+          <div class="space-y-1">
+            <span id="countdown-status-badge" class="inline-block bg-emerald-100 text-emerald-900 text-xs font-extrabold px-3.5 py-1 rounded-full">
+              ⏳ فترة التسجيل: ٤ / ١٢ / ٢٠٢٦ م حتى ٣١ / ١٢ / ٢٠٢٦ م
+            </span>
+            <h2 id="countdown-heading" class="text-lg md:text-xl font-extrabold text-emerald-950 pt-1">
+              العدّاد التنازلي لنهاية فترة التسجيل
+            </h2>
+            <p id="countdown-subtext" class="text-xs text-gray-500">
+              ينتهي التسجيل بنهاية يوم الخميس ٣١ ديسمبر ٢٠٢٦ م
             </p>
           </div>
 
-          <!-- الإقرارات -->
-          <div class="space-y-2.5">
-            <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5">
-              <label class="flex items-start gap-3 cursor-pointer">
-                <input type="checkbox" id="residentConfirm" required class="mt-1 w-5 h-5 accent-emerald-700 rounded" />
-                <span class="text-sm font-semibold text-amber-950">
-                  أقر بأن المتسابق من أبناء ومقيمي <strong>قرية محلة سبك</strong> ومطابق لشرط السن الخاص بالمستوى المختار، وأن جميع البيانات وصورة شهادة الميلاد المرفقة صحيحة ومطابقة للأوراق الرسمية.
-                </span>
-              </label>
+          <div class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-lg mx-auto" dir="ltr">
+            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3">
+              <div id="cd-days" class="text-2xl sm:text-3xl font-extrabold text-emerald-900">--</div>
+              <div class="text-xs font-bold text-gray-600 mt-0.5">يوم</div>
             </div>
-
-            <div class="bg-red-50/80 border border-red-200 rounded-xl p-3.5">
-              <label class="flex items-start gap-3 cursor-pointer">
-                <input type="checkbox" id="disqualificationConfirm" required class="mt-1 w-5 h-5 accent-red-700 rounded" />
-                <span class="text-sm font-bold text-red-950">
-                  أقر بأنه في حالة مخالفة أي شرط من شروط المسابقة يحق للجنة المنظمة استبعاد المتقدم دون الرجوع إليه.
-                </span>
-              </label>
+            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3">
+              <div id="cd-hours" class="text-2xl sm:text-3xl font-extrabold text-emerald-900">--</div>
+              <div class="text-xs font-bold text-gray-600 mt-0.5">ساعة</div>
+            </div>
+            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3">
+              <div id="cd-minutes" class="text-2xl sm:text-3xl font-extrabold text-emerald-900">--</div>
+              <div class="text-xs font-bold text-gray-600 mt-0.5">دقيقة</div>
+            </div>
+            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3">
+              <div id="cd-seconds" class="text-2xl sm:text-3xl font-extrabold text-amber-700">--</div>
+              <div class="text-xs font-bold text-gray-600 mt-0.5">ثانية</div>
             </div>
           </div>
 
-          <button type="button" id="submit-btn" onclick="submitRegistration()"
-            class="w-full emerald-grad hover:opacity-95 text-white font-extrabold text-lg py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2">
-            <span>تأكيد التسجيل واستخراج الكود</span>
-          </button>
-        </form>
+          <!-- 4. أيقونة / زر التسجيل في المسابقة -->
+          <div class="pt-2">
+            <button type="button" onclick="openRegistrationPage()" id="start-registration-btn"
+              class="w-full sm:w-auto min-w-[260px] emerald-grad hover:opacity-95 text-white font-extrabold text-base md:text-lg px-8 py-4 rounded-2xl shadow-lg transition inline-flex items-center justify-center gap-2.5">
+              <span>📝</span>
+              <span>التسجيل في المسابقة</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- واجهة استمارة التسجيل (تظهر عند الضغط على أيقونة التسجيل في المسابقة) -->
+      <div id="registration-form-view" class="hidden space-y-6">
+        <div class="bg-white rounded-2xl shadow-md border border-emerald-100 p-5 md:p-7">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-100 pb-3 mb-5">
+            <h2 class="text-lg md:text-xl font-extrabold text-emerald-900">
+              استمارة تسجيل متسابق جديد (١٤٤٧ هـ - ٢٠٢٧ م) — لجنة الزكاة بمحلة سبك
+            </h2>
+            <button type="button" onclick="backToIntroView()"
+              class="text-xs font-bold bg-gray-100 hover:bg-emerald-50 text-gray-700 hover:text-emerald-900 px-3.5 py-2 rounded-xl border border-gray-200 transition">
+              ← الشروط والمستويات والعدّاد
+            </button>
+          </div>
+
+          <form id="reg-form" onsubmit="event.preventDefault(); return false;" class="space-y-4">
+            <div>
+              <label class="block text-sm font-bold text-gray-700 mb-1">اسم المتسابق رباعياً *</label>
+              <input type="text" id="fullName" required placeholder="مثال: محمد أحمد محمود علي"
+                class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100" />
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-bold text-gray-700 mb-1">الرقم القومي (١٤ رقماً) *</label>
+                <input type="text" id="nationalId" required maxlength="14" minlength="14" pattern="\d{14}" inputmode="numeric"
+                  oninput="handleNationalIdChange()" placeholder="أدخل ١٤ رقماً ليظهر المستوى المناسب تلقائياً"
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100" />
+                <p id="nid-birth-info" class="text-xs font-bold text-emerald-800 mt-1.5 hidden"></p>
+              </div>
+              <div>
+                <label class="block text-sm font-bold text-gray-700 mb-1">رقم الهاتف / الواتساب *</label>
+                <input type="tel" id="phone" required pattern="01[0125][0-9]{8}" maxlength="11" inputmode="numeric" placeholder="01xxxxxxxxx"
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100" />
+              </div>
+            </div>
+
+            <div>
+              <label for="level" class="block text-sm font-bold text-gray-700 mb-1">المستوى المتقدم إليه وشرط السن *</label>
+              <select id="level" onchange="onLevelSelectionChange()" required class="w-full rounded-xl border border-gray-300 px-4 py-3 bg-white focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 font-semibold text-gray-800">
+                <option value="">-- أدخل الرقم القومي أولاً لعرض المستويات المناسبة لسنه --</option>
+              </select>
+              <p id="selected-age-note" class="text-xs font-bold text-emerald-800 mt-1.5 hidden"></p>
+              <div id="age-check-alert" class="hidden mt-2 rounded-xl p-3 text-xs font-bold border leading-relaxed"></div>
+            </div>
+
+            <!-- إرفاق صورة شهادة الميلاد (إجباري - صورة فقط) -->
+            <div>
+              <label for="birthCert" class="block text-sm font-bold text-gray-700 mb-1">
+                صورة شهادة ميلاد مميكنة (كمبيوتر) <span class="text-red-600">*</span> (إجباري - صورة فقط)
+              </label>
+              <input type="file" id="birthCert" accept="image/*" required
+                class="block w-full text-xs sm:text-sm text-gray-700 file:ml-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-emerald-800 hover:file:bg-emerald-100 border border-gray-300 rounded-xl p-1.5 bg-white focus:outline-none focus:border-emerald-600" />
+              <p class="text-xs text-gray-500 mt-1">
+                مطلوب إرفاق صورة واضحة لشهادة ميلاد مميكنة (كمبيوتر) لتطابق السن والبيانات، وسيتم ضغطها تلقائياً لتكون بحجم صغير.
+              </p>
+            </div>
+
+            <!-- الإقرارات -->
+            <div class="space-y-2.5">
+              <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5">
+                <label class="flex items-start gap-3 cursor-pointer">
+                  <input type="checkbox" id="residentConfirm" required class="mt-1 w-5 h-5 accent-emerald-700 rounded" />
+                  <span class="text-sm font-semibold text-amber-950">
+                    أقر بأن المتسابق من أبناء <strong>قرية محلة سبك</strong> ومطابق لشرط السن الخاص بالمستوى المختار، ولم يتم تكريمه في المستوى ذاته أو الأدنى منذ عام ٢٠٢١ م ولم يحصل على رحلة عمرة سابقة بالمخالفة لشروط المسابقة، وأن جميع البيانات وصورة شهادة الميلاد المرفقة صحيحة.
+                  </span>
+                </label>
+              </div>
+
+              <div class="bg-red-50/80 border border-red-200 rounded-xl p-3.5">
+                <label class="flex items-start gap-3 cursor-pointer">
+                  <input type="checkbox" id="disqualificationConfirm" required class="mt-1 w-5 h-5 accent-red-700 rounded" />
+                  <span class="text-sm font-bold text-red-950">
+                    أقر بأنه في حالة مخالفة أي شرط من شروط المسابقة يحق للجنة المنظمة استبعاد المتقدم دون الرجوع إليه.
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <button type="button" id="submit-btn" onclick="submitRegistration()"
+              class="w-full emerald-grad hover:opacity-95 text-white font-extrabold text-lg py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+              <span>تأكيد التسجيل واستخراج الكود</span>
+            </button>
+          </form>
+        </div>
       </div>
 
       <!-- بطاقة تأكيد التسجيل -->
@@ -174,7 +348,7 @@
         </div>
 
         <p class="text-xs text-gray-600 bg-amber-50 border border-amber-200 rounded-xl p-3 max-w-md mx-auto">
-          📌 ستظهر استمارة الاختبار للطباعة في قسم <strong>«الاستعلام بالكود»</strong> فور قيام اللجنة بتحديد موعد اختبارك.
+          📌 عقب انتهاء فترة التقديم، تُستلم استمارة الاختبار من قسم <strong>«الاستعلام بالكود»</strong> وتُطبع وتُحضَر يوم الاختبار المحدد مرفقاً بها صورة شهادة ميلاد مميكنة (كمبيوتر).
         </p>
 
         <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
@@ -232,28 +406,67 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
     const COL_NAME = "contestants_2027";
-    const UNSET_SCHEDULE_TEXT = "لم يُحدد بعد — يُرجى المتابعة بالكود";
+    const UNSET_SCHEDULE_TEXT = "يُحدَّد موعد الاختبار لكل متسابق عبر الاستعلام بالكود على الموقع الإلكتروني عقب انتهاء فترة التقديم";
 
-    // ربط كل مستوى بالحد الأقصى لسنة الميلاد (السن أكبر = سنة الميلاد أقل من الحد المقرر)
-    const LEVEL_MAX_BIRTH_YEAR = {
-      "المستوى المتميز — مواليد ٢٠٠١ م": 2001,
-      "المستوى الأول ( القرآن الكريم كاملاً مع احكام التجويد والتلاوة ) — مواليد ٢٠٠٧ م": 2007,
-      "المستوى الثاني ( خمسة وعشرون جزءا ) — مواليد ٢٠٠٧ م": 2007,
-      "المستوى الثالث ( عشرون جزءا ) — مواليد ٢٠٠٧ م": 2007,
-      "المستوى الرابع ( خمسة عشر جزءا ) — مواليد ٢٠١٢ م": 2012,
-      "المستوى الخامس ( عشرة اجزاء ) — مواليد ٢٠١٤ م": 2014,
-      "المستوى السادس ( ربع القرآن الكريم ) — مواليد ٢٠١٥ م": 2015,
-      "المستوى السابع ( خمسة اجزاء ) — مواليد ٢٠١٦ م": 2016,
-      "المستوى الثامن ( ثلاثة اجزاء ) — مواليد ٢٠١٧ م": 2017
-    };
+    // فترة التسجيل: من ٤/١٢/٢٠٢٦ إلى ٣١/١٢/٢٠٢٦ (توقيت مصر +02:00)
+    const REG_START_MS = new Date("2026-12-04T00:00:00+02:00").getTime();
+    const REG_END_MS = new Date("2026-12-31T23:59:59+02:00").getTime();
+
+    // المستويات والحد الأقصى لسنة الميلاد المسموح بها لكل مستوى طبقاً للإعلان
+    const ALL_LEVELS = [
+      {
+        value: "المستوى المتميز — مواليد ٢٠٠٤ (شفوي وتحريري • الفاتحة حتى الناس)",
+        label: "المستوى المتميز — مواليد ٢٠٠٤ (شفوي وتحريري)",
+        maxBirthYear: 2004
+      },
+      {
+        value: "المستوى الأول — مواليد ٢٠٠٦ (شفوي وتحريري • الفاتحة حتى الناس)",
+        label: "المستوى الأول — مواليد ٢٠٠٦ (شفوي وتحريري)",
+        maxBirthYear: 2006
+      },
+      {
+        value: "المستوى الثاني — مواليد ٢٠٠٨ (شفوي فقط • ٢٥ جزءاً حتى الأحقاف)",
+        label: "المستوى الثاني — مواليد ٢٠٠٨ (شفوي فقط)",
+        maxBirthYear: 2008
+      },
+      {
+        value: "المستوى الثالث — مواليد ٢٠١٠ (شفوي فقط • ٢٠ جزءاً حتى العنكبوت)",
+        label: "المستوى الثالث — مواليد ٢٠١٠ (شفوي فقط)",
+        maxBirthYear: 2010
+      },
+      {
+        value: "المستوى الرابع — مواليد ٢٠١٢ (شفوي فقط • نصف القرآن حتى الكهف)",
+        label: "المستوى الرابع — مواليد ٢٠١٢ (شفوي فقط)",
+        maxBirthYear: 2012
+      },
+      {
+        value: "المستوى الخامس — مواليد ٢٠١٤ (شفوي فقط • ١٠ أجزاء حتى التوبة)",
+        label: "المستوى الخامس — مواليد ٢٠١٤ (شفوي فقط)",
+        maxBirthYear: 2014
+      },
+      {
+        value: "المستوى السادس — مواليد ٢٠١٥ (شفوي فقط • ربع القرآن حتى المائدة)",
+        label: "المستوى السادس — مواليد ٢٠١٥ (شفوي فقط)",
+        maxBirthYear: 2015
+      },
+      {
+        value: "المستوى السابع — مواليد ٢٠١٦ (شفوي فقط • ٥ أجزاء حتى النساء)",
+        label: "المستوى السابع — مواليد ٢٠١٦ (شفوي فقط)",
+        maxBirthYear: 2016
+      },
+      {
+        value: "المستوى الثامن — مواليد ٢٠١٧ (شفوي فقط • ٣ أجزاء حتى آل عمران)",
+        label: "المستوى الثامن — مواليد ٢٠١٧ (شفوي فقط)",
+        maxBirthYear: 2017
+      }
+    ];
 
     function normalizeDigitsToAscii(str) {
       const arabicMap = { "٠": "0", "١": "1", "٢": "2", "٣": "3", "٤": "4", "٥": "5", "٦": "6", "٧": "7", "٨": "8", "٩": "9" };
       return String(str || "").replace(/[٠-٩]/g, d => arabicMap[d] || d);
     }
 
-    // استخراج سنة الميلاد من الرقم القومي المصري (١٤ رقماً)
-    function extractBirthYearFromNationalId(rawNid) {
+    function parseEgyptianNationalId(rawNid) {
       const nid = normalizeDigitsToAscii(rawNid).replace(/\D/g, "");
       if (!/^\d{14}$/.test(nid)) return null;
 
@@ -279,7 +492,11 @@
         return null;
       }
 
-      return year;
+      return {
+        year,
+        month: String(mm).padStart(2, "0"),
+        day: String(dd).padStart(2, "0")
+      };
     }
 
     function setAgeAlert(type, message) {
@@ -299,38 +516,84 @@
       box.textContent = message;
     }
 
-    // التحقق من تطابق سنة الميلاد المستخرجة من الرقم القومي مع المستوى المختار
-    // يعود بـ { valid: boolean, message: string }
-    window.validateAgeAgainstLevel = () => {
-      const nidRaw = document.getElementById("nationalId").value;
-      const cleanNid = normalizeDigitsToAscii(nidRaw).replace(/\D/g, "");
-      const levelVal = document.getElementById("level").value;
-      const maxBirthYear = LEVEL_MAX_BIRTH_YEAR[levelVal];
+    window.handleNationalIdChange = () => {
+      const nidInput = document.getElementById("nationalId");
+      const cleanNid = normalizeDigitsToAscii(nidInput.value).replace(/\D/g, "").slice(0, 14);
+      if (nidInput.value !== cleanNid) nidInput.value = cleanNid;
 
-      if (!levelVal || cleanNid.length < 14) {
+      const birthInfoEl = document.getElementById("nid-birth-info");
+      const levelSelect = document.getElementById("level");
+      const previousSelection = levelSelect.value;
+
+      if (cleanNid.length < 14) {
+        birthInfoEl.classList.add("hidden");
+        birthInfoEl.textContent = "";
+        levelSelect.innerHTML = `<option value="">-- أدخل الرقم القومي أولاً لعرض المستويات المناسبة لسنه --</option>`;
+        updateSelectedAgeNote();
+        setAgeAlert("", "");
+        return;
+      }
+
+      const parsed = parseEgyptianNationalId(cleanNid);
+      if (!parsed) {
+        birthInfoEl.classList.remove("hidden");
+        birthInfoEl.className = "text-xs font-bold text-red-700 mt-1.5";
+        birthInfoEl.textContent = "تعذر استخراج تاريخ ميلاد صحيح من الرقم القومي؛ يرجى مراجعة الأرقام.";
+        levelSelect.innerHTML = `<option value="">-- تحقق من صحة الرقم القومي أولاً --</option>`;
+        updateSelectedAgeNote();
+        setAgeAlert("error", "تعذر تحديد المستويات المناسبة لعدم صحة الرقم القومي.");
+        return;
+      }
+
+      birthInfoEl.classList.remove("hidden");
+      birthInfoEl.className = "text-xs font-bold text-emerald-800 mt-1.5";
+      birthInfoEl.textContent = `تاريخ الميلاد المستخرج: ${parsed.day}/${parsed.month}/${parsed.year} م (سنة الميلاد: ${parsed.year})`;
+
+      const eligibleLevels = ALL_LEVELS.filter(lvl => parsed.year >= lvl.maxBirthYear);
+
+      if (!eligibleLevels.length) {
+        levelSelect.innerHTML = `<option value="">-- لا توجد مستويات متاحة لهذه السنة --</option>`;
+        updateSelectedAgeNote();
+        setAgeAlert("error", `عذراً: سنة الميلاد (${parsed.year}) أكبر من الحد المسموح به لجميع مستويات المسابقة.`);
+        return;
+      }
+
+      levelSelect.innerHTML =
+        `<option value="">-- اختر المستوى المناسب لسنة ميلادك (${parsed.year}) --</option>` +
+        eligibleLevels
+          .map(lvl => `<option value="${lvl.value}">${lvl.label}</option>`)
+          .join("");
+
+      if (eligibleLevels.some(lvl => lvl.value === previousSelection)) {
+        levelSelect.value = previousSelection;
+      }
+
+      updateSelectedAgeNote();
+      validateAgeAgainstLevel();
+    };
+
+    window.validateAgeAgainstLevel = () => {
+      const cleanNid = normalizeDigitsToAscii(document.getElementById("nationalId").value).replace(/\D/g, "");
+      const levelVal = document.getElementById("level").value;
+
+      if (cleanNid.length < 14 || !levelVal) {
         setAgeAlert("", "");
         return { valid: true, message: "" };
       }
 
-      const birthYear = extractBirthYearFromNationalId(cleanNid);
-      if (!birthYear) {
-        const msg = "تعذر التحقق من سنة الميلاد في الرقم القومي؛ يرجى مراجعة الرقم القومي (١٤ رقماً).";
+      const parsed = parseEgyptianNationalId(cleanNid);
+      const levelObj = ALL_LEVELS.find(l => l.value === levelVal);
+      if (!parsed || !levelObj) {
+        return { valid: true, message: "" };
+      }
+
+      if (parsed.year < levelObj.maxBirthYear) {
+        const msg = `تعذر التسجيل: من واقع الرقم القومي المتسابق من مواليد (${parsed.year}) وسنه أكبر من الحد المقرر لهذا المستوى (مواليد ${levelObj.maxBirthYear} فأحدث).`;
         setAgeAlert("error", msg);
         return { valid: false, message: msg };
       }
 
-      if (typeof maxBirthYear === "number") {
-        // إذا كانت سنة الميلاد أقل من الحد المقرر (مثلاً مواليد 2005 ومطلوب مواليد 2007) فالمتسابق سنه أكبر من المسموح به للمستوى
-        if (birthYear < maxBirthYear) {
-          const msg = `تعذر التسجيل: من واقع الرقم القومي المتسابق من مواليد (${birthYear}) وسنه أكبر من الحد المقرر لهذا المستوى (مواليد ${maxBirthYear} فأحدث).`;
-          setAgeAlert("error", msg);
-          return { valid: false, message: msg };
-        }
-        setAgeAlert("ok", `✅ تم التحقق من الرقم القومي: المتسابق من مواليد (${birthYear}) ومطابق لشرط السن لهذا المستوى.`);
-        return { valid: true, message: "" };
-      }
-
-      setAgeAlert("", "");
+      setAgeAlert("ok", `✅ المستوى مناسب لسنة الميلاد (${parsed.year}).`);
       return { valid: true, message: "" };
     };
 
@@ -349,9 +612,65 @@
       }
       const parts = val.split("—");
       const agePart = parts.length > 1 ? parts[parts.length - 1].trim() : "";
-      note.textContent = agePart ? `شرط السن المقرر لهذا المستوى: ${agePart}` : "";
+      note.textContent = agePart ? `شرط السن ونظام الاختبار: ${agePart}` : "";
       note.classList.toggle("hidden", !agePart);
     };
+
+    window.openRegistrationPage = () => {
+      const now = Date.now();
+      if (now > REG_END_MS) {
+        showToast("انتهت فترة التسجيل المقررة (حتى ٣١/١٢/٢٠٢٦)", true);
+        return;
+      }
+      switchTab("register");
+      document.getElementById("intro-view").classList.add("hidden");
+      document.getElementById("registration-form-view").classList.remove("hidden");
+      document.getElementById("registration-form-view").scrollIntoView({ behavior: "smooth" });
+    };
+
+    window.backToIntroView = () => {
+      document.getElementById("registration-form-view").classList.add("hidden");
+      document.getElementById("intro-view").classList.remove("hidden");
+      document.getElementById("intro-view").scrollIntoView({ behavior: "smooth" });
+    };
+
+    function updateRegistrationCountdown() {
+      const now = Date.now();
+      const badgeEl = document.getElementById("countdown-status-badge");
+      const headingEl = document.getElementById("countdown-heading");
+      const subtextEl = document.getElementById("countdown-subtext");
+
+      let targetMs = REG_END_MS;
+      if (now < REG_START_MS) {
+        targetMs = REG_START_MS;
+        if (badgeEl) badgeEl.textContent = "🗓️ فترة التقديم: ٤ / ١٢ / ٢٠٢٦ م حتى ٣١ / ١٢ / ٢٠٢٦ م";
+        if (headingEl) headingEl.textContent = "العدّاد التنازلي لبدء فترة التسجيل";
+        if (subtextEl) subtextEl.textContent = "يفتح التسجيل يوم الجمعة ٤ ديسمبر ٢٠٢٦ م ويستمر حتى ٣١ ديسمبر ٢٠٢٦ م";
+      } else if (now <= REG_END_MS) {
+        if (badgeEl) badgeEl.textContent = "✅ التقديم مفتوح الآن حتى ٣١ / ١٢ / ٢٠٢٦ م";
+        if (headingEl) headingEl.textContent = "العدّاد التنازلي لنهاية فترة التسجيل";
+        if (subtextEl) subtextEl.textContent = "ينتهي التسجيل بنهاية يوم الخميس ٣١ ديسمبر ٢٠٢٦ م";
+      } else {
+        if (badgeEl) badgeEl.textContent = "🔒 انتهت فترة التقديم (حتى ٣١ / ١٢ / ٢٠٢٦ م)";
+        if (headingEl) headingEl.textContent = "انتهى موعد التسجيل الإلكتروني";
+        if (subtextEl) subtextEl.textContent = "يمكنك الاستعلام بالكود عن موعد الاختبار والنتيجة وطباعة الاستمارة";
+      }
+
+      const diff = Math.max(0, targetMs - now);
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cd-minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("cd-seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateRegistrationCountdown();
+    setInterval(updateRegistrationCountdown, 1000);
 
     window.showToast = (msg, isError = false) => {
       const t = document.getElementById("toast");
@@ -372,6 +691,11 @@
       const active = document.getElementById(`tab-${tab}`);
       active.classList.remove('bg-gray-100', 'text-gray-700');
       active.classList.add('bg-emerald-700', 'text-white', 'shadow');
+
+      if (tab === 'register') {
+        document.getElementById("registration-form-view").classList.add("hidden");
+        document.getElementById("intro-view").classList.remove("hidden");
+      }
     };
 
     function generateCode() {
@@ -387,13 +711,13 @@
     function hasScheduledExam(scheduleText) {
       const s = (scheduleText || "").trim();
       if (!s) return false;
-      return !s.includes("لم يُحدد") && !s.includes("لم يحدد") && !s.includes("يُحدد قريباً");
+      return !s.includes("يُحدَّد موعد") && !s.includes("سيتم تحديد موعد") && !s.includes("لم يُحدد") && !s.includes("لم يحدد") && !s.includes("يُحدد قريباً");
     }
 
     async function prepareBirthCertImage(fileInput) {
       const file = fileInput?.files?.[0];
       if (!file) {
-        throw new Error("إرفاق صورة شهادة الميلاد إجباري لإتمام التسجيل.");
+        throw new Error("إرفاق صورة شهادة ميلاد مميكنة (كمبيوتر) إجباري لإتمام التسجيل.");
       }
       if (!file.type || !file.type.startsWith("image/")) {
         throw new Error("يُسمح برفع الصور فقط.");
@@ -435,6 +759,11 @@
     }
 
     window.submitRegistration = async () => {
+      if (Date.now() > REG_END_MS) {
+        showToast("انتهت فترة التسجيل المحددة (حتى ٣١/١٢/٢٠٢٦)", true);
+        return;
+      }
+
       const btn = document.getElementById("submit-btn");
       const fullNameEl = document.getElementById("fullName");
       const nationalIdEl = document.getElementById("nationalId");
@@ -454,7 +783,7 @@
         fullNameEl.focus();
         return;
       }
-      if (!/^\d{14}$/.test(nationalId)) {
+      if (!/^\d{14}$/.test(nationalId) || !parseEgyptianNationalId(nationalId)) {
         showToast("يرجى إدخال الرقم القومي المكون من ١٤ رقماً بشكل صحيح", true);
         nationalIdEl.focus();
         return;
@@ -465,7 +794,7 @@
         return;
       }
       if (!level) {
-        showToast("يرجى اختيار المستوى المتقدم إليه", true);
+        showToast("يرجى اختيار المستوى المناسب لسنة ميلاد المتسابق", true);
         levelEl.focus();
         return;
       }
@@ -478,7 +807,7 @@
       }
 
       if (!birthCertEl.files || !birthCertEl.files[0]) {
-        showToast("إرفاق صورة شهادة الميلاد إجباري لإتمام التسجيل", true);
+        showToast("إرفاق صورة شهادة ميلاد مميكنة (كمبيوتر) إجباري لإتمام التسجيل", true);
         birthCertEl.focus();
         return;
       }
@@ -508,7 +837,7 @@
         }
 
         const code = generateCode();
-        const birthYear = extractBirthYearFromNationalId(nationalId);
+        const birthYear = parseEgyptianNationalId(nationalId)?.year || null;
         const payload = {
           code,
           fullName,
@@ -532,18 +861,17 @@
         const waText = encodeURIComponent(
           `السلام عليكم ورحمة الله وبركاته\n` +
           `تم تسجيل المتسابق: *${fullName}*\n` +
-          `في المسابقة السنوية لحفظ القرآن الكريم - لجنة الزكاة بمحلة سبك (١٤٤٨ هـ / ٢٠٢٧ م)\n` +
+          `في المسابقة السنوية لحفظ القرآن الكريم - لجنة الزكاة بمحلة سبك (١٤٤٧ هـ - ٢٠٢٧ م)\n` +
           `المستوى: ${level}\n` +
           `كود المتسابق: *${code}*\n` +
-          `(يرجى الاحتفاظ بالكود للاستعلام عن موعد الاختبار وطباعة الاستمارة بعد تحديد الموعد)`
+          `(يُحدَّد موعد الاختبار لكل متسابق عبر الاستعلام بالكود على الموقع الإلكتروني عقب انتهاء فترة التقديم)`
         );
         document.getElementById("wa-contestant-btn").href = `https://wa.me/${formatWhatsAppPhone(phone)}?text=${waText}`;
 
         const successCard = document.getElementById("success-card");
         successCard.classList.remove("hidden");
         document.getElementById("reg-form").reset();
-        setAgeAlert("", "");
-        updateSelectedAgeNote();
+        handleNationalIdChange();
         successCard.scrollIntoView({ behavior: "smooth" });
         showToast("تم التسجيل وحفظ البيانات في السحابة بنجاح!");
       } catch (err) {
@@ -611,7 +939,7 @@
             ${examReady
               ? `<div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white border border-emerald-300 rounded-xl p-3.5">
                    <div class="text-xs text-emerald-900 font-bold">
-                     ✅ تم تحديد موعد الاختبار؛ يمكنك الآن طباعة استمارة الاختبار وإحضارها معك.
+                     ✅ تم تحديد موعد الاختبار؛ يمكنك الآن طباعة استمارة الاختبار وإحضارها يوم الاختبار مرفقاً بها صورة شهادة ميلاد مميكنة (كمبيوتر).
                    </div>
                    <a href="${sheetUrl}" target="_blank" rel="noopener"
                      class="emerald-grad text-white text-xs sm:text-sm font-extrabold px-4 py-2.5 rounded-xl shadow hover:opacity-95 transition text-center shrink-0">
@@ -619,7 +947,7 @@
                    </a>
                  </div>`
               : `<div class="text-xs text-amber-900 bg-amber-100/80 border border-amber-300 rounded-xl p-3 font-semibold">
-                   ⏳ استمارة الاختبار غير متاحة للطباعة بعد؛ ستظهر هنا بمجرد تحديد اللجنة لموعد الاختبار.
+                   ⏳ ${UNSET_SCHEDULE_TEXT}.
                  </div>`
             }
           </div>
