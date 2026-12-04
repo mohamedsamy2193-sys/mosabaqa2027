@@ -14,6 +14,20 @@
       color: #1e293b;
     }
     .emerald-grad { background: linear-gradient(135deg, #064e3b 0%, #047857 100%); }
+
+    @keyframes marqueeRtl {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    .animate-marquee-rtl {
+      display: inline-flex;
+      white-space: nowrap;
+      will-change: transform;
+      animation: marqueeRtl 24s linear infinite;
+    }
+    .marquee-wrapper:hover .animate-marquee-rtl {
+      animation-play-state: paused;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -32,12 +46,9 @@
       <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight leading-snug mb-2">
         المسابقة السنوية لحفظ القرآن الكريم
       </h1>
-      <div class="inline-block bg-emerald-950/60 border border-amber-400/50 rounded-full px-4 py-1 text-amber-200 font-bold text-sm md:text-base mb-2">
+      <div class="inline-block bg-emerald-950/60 border border-amber-400/50 rounded-full px-4 py-1 text-amber-200 font-bold text-sm md:text-base">
         تعلن لجنة الزكاة بمحلة سبك عن بدء إجراء فعاليات المسابقة السنوية ١٤٤٧ هـ - ٢٠٢٧ م
       </div>
-      <p class="text-xs md:text-sm text-emerald-100 mt-1">
-        ⚠️ التقديم متاح لأبناء <span class="font-bold text-amber-300 underline">قرية محلة سبك</span> حتى نهاية يوم الخميس ٣١ ديسمبر ٢٠٢٦ م
-      </p>
     </div>
   </header>
 
@@ -58,6 +69,19 @@
 
     <!-- 1. قسم التسجيل -->
     <section id="section-register" class="space-y-6">
+
+      <!-- شريط إعلان متحرك في صفحة التسجيل -->
+      <div class="marquee-wrapper overflow-hidden rounded-2xl bg-emerald-950 text-amber-200 border border-amber-400/50 shadow-md py-2.5 px-3">
+        <div class="animate-marquee-rtl items-center gap-10 text-xs sm:text-sm font-extrabold">
+          <span>📢 التقديم متاح لأبناء قرية محلة سبك</span>
+          <span class="text-amber-400">✦</span>
+          <span>🔑 يرجى الاحتفاظ بكود المتسابق بعد التسجيل للاستعلام به عن استمارة المتسابق ومعرفة النتيجة بعد ظهورها</span>
+          <span class="text-amber-400">✦</span>
+          <span>📢 التقديم متاح لأبناء قرية محلة سبك</span>
+          <span class="text-amber-400">✦</span>
+          <span>🔑 يرجى الاحتفاظ بكود المتسابق بعد التسجيل للاستعلام به عن استمارة المتسابق ومعرفة النتيجة بعد ظهورها</span>
+        </div>
+      </div>
 
       <!-- الواجهة التمهيدية: 1. الشروط -> 2. المستويات -> 3. العداد -> 4. زر التسجيل في المسابقة -->
       <div id="intro-view" class="space-y-6">
@@ -144,7 +168,7 @@
                   <span class="bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">مواليد ٢٠١٠</span>
                 </div>
               </div>
-              <p class="text-xs text-gray-700 leading-relaxed">حفظ عشرين جزءاً من القرآن الكريم (من سورة الفاتحة حتى سورة الأنفال).</p>
+              <p class="text-xs text-gray-700 leading-relaxed">حفظ عشرين جزءاً من القرآن الكريم ( حتى سورة الأنفال).</p>
             </div>
 
             <div class="rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5">
@@ -166,7 +190,7 @@
                   <span class="bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">مواليد ٢٠١٤</span>
                 </div>
               </div>
-              <p class="text-xs text-gray-700 leading-relaxed">حفظ عشرة أجزاء من القرآن الكريم ( حتى سورة التوبة).</p>
+              <p class="text-xs text-gray-700 leading-relaxed">حفظ عشرة أجزاء من القرآن الكريم (حتى سورة العنكبوت).</p>
             </div>
 
             <div class="rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5">
@@ -177,7 +201,7 @@
                   <span class="bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">مواليد ٢٠١٥</span>
                 </div>
               </div>
-              <p class="text-xs text-gray-700 leading-relaxed">حفظ ربع القرآن الكريم ( حتى سورة يس).</p>
+              <p class="text-xs text-gray-700 leading-relaxed">حفظ ربع القرآن الكريم (حتى سورة يس).</p>
             </div>
 
             <div class="rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5">
@@ -199,7 +223,7 @@
                   <span class="bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">مواليد ٢٠١٧</span>
                 </div>
               </div>
-              <p class="text-xs text-gray-700 leading-relaxed">حفظ ثلاثة أجزاء من القرآن الكريم ( حتى سورة المجادلة).</p>
+              <p class="text-xs text-gray-700 leading-relaxed">حفظ ثلاثة أجزاء من القرآن الكريم (حتى سورة المجادلة).</p>
             </div>
           </div>
         </div>
@@ -256,9 +280,9 @@
             <h2 class="text-lg md:text-xl font-extrabold text-emerald-900">
               استمارة تسجيل متسابق جديد (١٤٤٧ هـ - ٢٠٢٧ م) — لجنة الزكاة بمحلة سبك
             </h2>
-            <button type="button" onclick="backToIntroView()"
-              class="text-xs font-bold bg-gray-100 hover:bg-emerald-50 text-gray-700 hover:text-emerald-900 px-3.5 py-2 rounded-xl border border-gray-200 transition">
-              ← الشروط والمستويات والعدّاد
+            <button type="button" onclick="backToRulesView()"
+              class="text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-900 px-3.5 py-2 rounded-xl border border-emerald-200 transition">
+              ← الرجوع إلى شروط وضوابط المسابقة
             </button>
           </div>
 
@@ -359,6 +383,9 @@
             class="px-5 py-3 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold text-sm transition inline-flex items-center justify-center gap-2">
             💬 إرسال الكود والبيانات عبر واتساب
           </a>
+          <button type="button" onclick="backToRulesView()" class="px-5 py-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 font-bold text-sm transition">
+            ← الرجوع إلى شروط وضوابط المسابقة
+          </button>
         </div>
       </div>
     </section>
@@ -628,10 +655,14 @@
       document.getElementById("registration-form-view").scrollIntoView({ behavior: "smooth" });
     };
 
-    window.backToIntroView = () => {
+    window.backToRulesView = () => {
+      switchTab("register");
       document.getElementById("registration-form-view").classList.add("hidden");
       document.getElementById("intro-view").classList.remove("hidden");
-      document.getElementById("intro-view").scrollIntoView({ behavior: "smooth" });
+      const rulesEl = document.getElementById("competition-rules");
+      if (rulesEl) {
+        rulesEl.scrollIntoView({ behavior: "smooth" });
+      }
     };
 
     function updateRegistrationCountdown() {
@@ -864,7 +895,7 @@
           `في المسابقة السنوية لحفظ القرآن الكريم - لجنة الزكاة بمحلة سبك (١٤٤٧ هـ - ٢٠٢٧ م)\n` +
           `المستوى: ${level}\n` +
           `كود المتسابق: *${code}*\n` +
-          `(يُحدَّد موعد الاختبار لكل متسابق عبر الاستعلام بالكود على الموقع الإلكتروني عقب انتهاء فترة التقديم)`
+          `(يرجى الاحتفاظ بالكود للاستعلام به عن استمارة المتسابق ومعرفة النتيجة بعد ظهورها)`
         );
         document.getElementById("wa-contestant-btn").href = `https://wa.me/${formatWhatsAppPhone(phone)}?text=${waText}`;
 
