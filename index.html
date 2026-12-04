@@ -10,23 +10,89 @@
     body {
       font-family: 'Cairo', sans-serif;
       background-color: #eaf6ef;
-      background-image: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.12), transparent 60%);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.14), transparent 60%),
+        radial-gradient(circle at 85% 25%, rgba(245, 158, 11, 0.08), transparent 45%);
       color: #1e293b;
+      overflow-x: hidden;
     }
-    .emerald-grad { background: linear-gradient(135deg, #064e3b 0%, #047857 100%); }
 
-    @keyframes marqueeRtl {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(100%); }
+    .emerald-grad {
+      background: linear-gradient(135deg, #064e3b 0%, #047857 100%);
     }
-    .animate-marquee-rtl {
-      display: inline-flex;
-      white-space: nowrap;
-      will-change: transform;
-      animation: marqueeRtl 24s linear infinite;
+
+    /* حركات الصفحة والنصوص والتصميم */
+    @keyframes fadeUpSmooth {
+      0% {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
-    .marquee-wrapper:hover .animate-marquee-rtl {
-      animation-play-state: paused;
+
+    @keyframes softPulseGlow {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.22);
+      }
+      50% {
+        box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+      }
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    .anim-fade-up {
+      animation: fadeUpSmooth 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .anim-delay-1 { animation-delay: 0.08s; }
+    .anim-delay-2 { animation-delay: 0.16s; }
+    .anim-delay-3 { animation-delay: 0.24s; }
+
+    .anim-pulse-badge {
+      animation: softPulseGlow 2.6s ease-in-out infinite;
+    }
+
+    .anim-float {
+      animation: gentleFloat 3.6s ease-in-out infinite;
+    }
+
+    .level-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .level-card:hover {
+      transform: translateY(-3px);
+      border-color: #34d399;
+      box-shadow: 0 10px 22px -8px rgba(6, 78, 59, 0.18);
+    }
+
+    .notice-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .notice-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px -6px rgba(6, 78, 59, 0.14);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-fade-up,
+      .anim-pulse-badge,
+      .anim-float,
+      .level-card,
+      .notice-card {
+        animation: none !important;
+        transition: none !important;
+      }
     }
   </style>
 </head>
@@ -34,9 +100,9 @@
 
   <!-- الترويسة -->
   <header class="emerald-grad text-white shadow-lg border-b-4 border-amber-500">
-    <div class="max-w-4xl mx-auto px-4 py-6 text-center">
+    <div class="max-w-4xl mx-auto px-4 py-6 text-center anim-fade-up">
       <div class="flex justify-center mb-3">
-        <div class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-white p-1.5 shadow-md border-2 border-amber-400 overflow-hidden flex items-center justify-center">
+        <div class="anim-float w-20 h-20 md:w-24 md:h-24 rounded-full bg-white p-1.5 shadow-md border-2 border-amber-400 overflow-hidden flex items-center justify-center">
           <img src="logo.png" alt="شعار لجنة الزكاة بمحلة سبك"
             class="w-full h-full object-contain rounded-full"
             onerror="this.parentElement.style.display='none';" />
@@ -55,10 +121,10 @@
   <!-- شريط التنقل -->
   <nav class="bg-white/95 backdrop-blur shadow-sm sticky top-0 z-20 border-b border-emerald-100">
     <div class="max-w-4xl mx-auto px-2 py-2 flex justify-center gap-2">
-      <button type="button" onclick="switchTab('register')" id="tab-register" class="tab-btn flex-1 py-2.5 px-3 rounded-xl font-bold text-sm md:text-base bg-emerald-700 text-white shadow transition">
+      <button type="button" onclick="switchTab('register')" id="tab-register" class="tab-btn flex-1 py-2.5 px-3 rounded-xl font-bold text-sm md:text-base bg-emerald-700 text-white shadow transition active:scale-[0.99]">
         تسجيل متسابق
       </button>
-      <button type="button" onclick="switchTab('inquiry')" id="tab-inquiry" class="tab-btn flex-1 py-2.5 px-3 rounded-xl font-bold text-sm md:text-base bg-gray-100 text-gray-700 hover:bg-emerald-50 transition">
+      <button type="button" onclick="switchTab('inquiry')" id="tab-inquiry" class="tab-btn flex-1 py-2.5 px-3 rounded-xl font-bold text-sm md:text-base bg-gray-100 text-gray-700 hover:bg-emerald-50 transition active:scale-[0.99]">
         الاستعلام بالكود
       </button>
     </div>
@@ -70,16 +136,24 @@
     <!-- 1. قسم التسجيل -->
     <section id="section-register" class="space-y-6">
 
-      <!-- شريط إعلان متحرك في صفحة التسجيل -->
-      <div class="marquee-wrapper overflow-hidden rounded-2xl bg-emerald-950 text-amber-200 border border-amber-400/50 shadow-md py-2.5 px-3">
-        <div class="animate-marquee-rtl items-center gap-10 text-xs sm:text-sm font-extrabold">
-          <span>📢 التقديم متاح لأبناء قرية محلة سبك</span>
-          <span class="text-amber-400">✦</span>
-          <span>🔑 يرجى الاحتفاظ بكود المتسابق بعد التسجيل للاستعلام به عن استمارة المتسابق ومعرفة النتيجة بعد ظهورها</span>
-          <span class="text-amber-400">✦</span>
-          <span>📢 التقديم متاح لأبناء قرية محلة سبك</span>
-          <span class="text-amber-400">✦</span>
-          <span>🔑 يرجى الاحتفاظ بكود المتسابق بعد التسجيل للاستعلام به عن استمارة المتسابق ومعرفة النتيجة بعد ظهورها</span>
+      <!-- بندان ثابتان في صفحة التسجيل -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 anim-fade-up">
+        <div class="notice-card rounded-2xl bg-white border border-emerald-200 shadow-sm p-4 flex items-center gap-3">
+          <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-900 flex items-center justify-center text-lg shrink-0">
+            📢
+          </span>
+          <p class="text-xs sm:text-sm font-extrabold text-emerald-950 leading-relaxed">
+            التقديم متاح لأبناء قرية محلة سبك
+          </p>
+        </div>
+
+        <div class="notice-card rounded-2xl bg-amber-50/90 border border-amber-300 shadow-sm p-4 flex items-center gap-3">
+          <span class="w-10 h-10 rounded-xl bg-amber-100 text-amber-900 flex items-center justify-center text-lg shrink-0">
+            🔑
+          </span>
+          <p class="text-xs sm:text-sm font-extrabold text-amber-950 leading-relaxed">
+            يرجى الاحتفاظ بكود المتسابق بعد التسجيل للاستعلام به عن استمارة المتسابق ومعرفة النتيجة بعد ظهورها
+          </p>
         </div>
       </div>
 
@@ -87,7 +161,7 @@
       <div id="intro-view" class="space-y-6">
 
         <!-- 1. كيفية الاشتراك في المسابقة وشروطها -->
-        <div id="competition-rules" class="bg-white rounded-2xl shadow-md border border-emerald-100 p-5 md:p-6 space-y-3">
+        <div id="competition-rules" class="anim-fade-up anim-delay-1 bg-white rounded-2xl shadow-md border border-emerald-100 p-5 md:p-6 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-100 pb-3">
             <div>
               <h2 class="text-lg md:text-xl font-extrabold text-emerald-900">كيفية الاشتراك في المسابقة وشروطها</h2>
@@ -102,20 +176,20 @@
             <li>أن يكون المتقدم من أبناء <strong>قرية محلة سبك</strong>.</li>
             <li>يتم التقديم إلكترونياً عبر الموقع المرفق مع الإعلان حتى نهاية يوم الخميس الموافق <strong>٣١ ديسمبر ٢٠٢٦ م</strong>.</li>
             <li>عقب انتهاء فترة التقديم، تُستلم استمارة الاختبار إلكترونياً وتُطبع وتُحضَر يوم الاختبار المحدد مرفقاً بها <strong>صورة شهادة ميلاد مميكنة (كمبيوتر)</strong>.</li>
-            <li>يُكرَّم الحاصلون على نسبة <strong>٧٠٪ فأكثر</strong> من المستوى الأول حتى المستوى الثامن.</li>
-            <li>يُكرَّم <strong>الأول فقط</strong> في المستوى المتميز برحلة عمرة، بشرط حصوله على تقييم لا يقل عن <strong>٨٥٪</strong>.</li>
+            <li>يُكرَّم الحاصلون على نسبة <strong>٧٠٪ فأكثر</strong> من المستوى الأول حتى المستوى الثامن.</li>
+            <li>يُكرَّم <strong>الأول فقط</strong> في المستوى المتميز برحلة عمرة، بشرط حصوله على تقييم لا يقل عن <strong>٨٥٪</strong>.</li>
             <li>من تم تكريمهم (الناجحون والأوائل) في جميع المستويات في المسابقات السنوية التي تُقام في شهر رمضان التابعة للجنة الزكاة، بدءاً من <strong>عام ٢٠٢١ م وحتى العام الماضي</strong>، لا يحق لهم التقدم في المستوى ذاته أو في مستوى أدنى منه.</li>
             <li>يُستبعد من التقدم في أي مستوى من سبق تكريمه برحلة عمرة في السنوات السابقة.</li>
             <li>يُقام حفل توزيع جوائز المسابقة يوم <strong>الجمعة الموافق ١٢ فبراير ٢٠٢٧ م</strong> بعد صلاتي العشاء والتراويح.</li>
           </ol>
 
           <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs font-bold text-emerald-950">
-            📌 موعد الاختبارات: يُحدَّد موعد الاختبار لكل متسابق عبر الاستعلام بالكود على الموقع الإلكتروني عقب انتهاء فترة التقديم.
+            📌 موعد الاختبارات: يُحدَّد موعد الاختبار لكل متسابق عبر الاستعلام بالكود على الموقع الإلكتروني عقب انتهاء فترة التقديم.
           </div>
         </div>
 
         <!-- 2. مستويات المسابقة -->
-        <div id="competition-levels" class="bg-white rounded-2xl shadow-md border border-emerald-100 p-5 md:p-6 space-y-4">
+        <div id="competition-levels" class="anim-fade-up anim-delay-2 bg-white rounded-2xl shadow-md border border-emerald-100 p-5 md:p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-100 pb-3">
             <div>
               <h2 class="text-lg md:text-xl font-extrabold text-emerald-900">مستويات المسابقة ومقرر الحفظ</h2>
@@ -127,7 +201,7 @@
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div class="rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5">
+            <div class="level-card rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5">
               <div class="flex items-center justify-between gap-2 flex-wrap">
                 <span class="font-extrabold text-emerald-950 text-sm">المستوى المتميز</span>
                 <div class="flex items-center gap-1.5">
@@ -135,10 +209,10 @@
                   <span class="bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">مواليد ٢٠٠٤</span>
                 </div>
               </div>
-              <p class="text-xs text-gray-700 leading-relaxed">حفظ القرآن الكريم كاملاً مع إتقان أحكام التجويد نظرياً وعملياً، وإتقان كتابة سورة بالرسم العثماني من المصحف الشريف تُحدَّد في الاختبار التحريري.</p>
+              <p class="text-xs text-gray-700 leading-relaxed">حفظ القرآن الكريم كاملاً مع إتقان أحكام التجويد نظرياً وعملياً، وإتقان كتابة سورة بالرسم العثماني من المصحف الشريف تُحدَّد في الاختبار التحريري.</p>
             </div>
 
-            <div class="rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5">
+            <div class="level-card rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5">
               <div class="flex items-center justify-between gap-2 flex-wrap">
                 <span class="font-extrabold text-emerald-950 text-sm">المستوى الأول</span>
                 <div class="flex items-center gap-1.5">
@@ -149,7 +223,7 @@
               <p class="text-xs text-gray-700 leading-relaxed">حفظ القرآن الكريم كاملاً مع إتقان أحكام التجويد.</p>
             </div>
 
-            <div class="rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5">
+            <div class="level-card rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5">
               <div class="flex items-center justify-between gap-2 flex-wrap">
                 <span class="font-extrabold text-emerald-950 text-sm">المستوى الثاني</span>
                 <div class="flex items-center gap-1.5">
@@ -160,7 +234,7 @@
               <p class="text-xs text-gray-700 leading-relaxed">حفظ خمسة وعشرين جزءاً من القرآن الكريم (حتى سورة المائدة).</p>
             </div>
 
-            <div class="rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5">
+            <div class="level-card rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5">
               <div class="flex items-center justify-between gap-2 flex-wrap">
                 <span class="font-extrabold text-emerald-950 text-sm">المستوى الثالث</span>
                 <div class="flex items-center gap-1.5">
@@ -168,10 +242,10 @@
                   <span class="bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">مواليد ٢٠١٠</span>
                 </div>
               </div>
-              <p class="text-xs text-gray-700 leading-relaxed">حفظ عشرين جزءاً من القرآن الكريم ( حتى سورة الأنفال).</p>
+              <p class="text-xs text-gray-700 leading-relaxed">حفظ عشرين جزءاً من القرآن الكريم (حتى سورة الأنفال).</p>
             </div>
 
-            <div class="rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5">
+            <div class="level-card rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5">
               <div class="flex items-center justify-between gap-2 flex-wrap">
                 <span class="font-extrabold text-emerald-950 text-sm">المستوى الرابع</span>
                 <div class="flex items-center gap-1.5">
@@ -182,7 +256,7 @@
               <p class="text-xs text-gray-700 leading-relaxed">حفظ نصف القرآن الكريم (حتى سورة الكهف).</p>
             </div>
 
-            <div class="rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5">
+            <div class="level-card rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5">
               <div class="flex items-center justify-between gap-2 flex-wrap">
                 <span class="font-extrabold text-emerald-950 text-sm">المستوى الخامس</span>
                 <div class="flex items-center gap-1.5">
@@ -193,7 +267,7 @@
               <p class="text-xs text-gray-700 leading-relaxed">حفظ عشرة أجزاء من القرآن الكريم (حتى سورة العنكبوت).</p>
             </div>
 
-            <div class="rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5">
+            <div class="level-card rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5">
               <div class="flex items-center justify-between gap-2 flex-wrap">
                 <span class="font-extrabold text-emerald-950 text-sm">المستوى السادس</span>
                 <div class="flex items-center gap-1.5">
@@ -204,7 +278,7 @@
               <p class="text-xs text-gray-700 leading-relaxed">حفظ ربع القرآن الكريم (حتى سورة يس).</p>
             </div>
 
-            <div class="rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5">
+            <div class="level-card rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5">
               <div class="flex items-center justify-between gap-2 flex-wrap">
                 <span class="font-extrabold text-emerald-950 text-sm">المستوى السابع</span>
                 <div class="flex items-center gap-1.5">
@@ -215,7 +289,7 @@
               <p class="text-xs text-gray-700 leading-relaxed">حفظ خمسة أجزاء من القرآن الكريم (حتى سورة الأحقاف).</p>
             </div>
 
-            <div class="rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5 md:col-span-2">
+            <div class="level-card rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-1.5 md:col-span-2">
               <div class="flex items-center justify-between gap-2 flex-wrap">
                 <span class="font-extrabold text-emerald-950 text-sm">المستوى الثامن</span>
                 <div class="flex items-center gap-1.5">
@@ -229,9 +303,9 @@
         </div>
 
         <!-- 3. عدّاد فترة التسجيل (من ٤/١٢/٢٠٢٦ إلى ٣١/١٢/٢٠٢٦) -->
-        <div id="registration-countdown-card" class="bg-white rounded-2xl shadow-md border border-emerald-100 p-5 md:p-6 text-center space-y-4">
+        <div id="registration-countdown-card" class="anim-fade-up anim-delay-3 bg-white rounded-2xl shadow-md border border-emerald-100 p-5 md:p-6 text-center space-y-4">
           <div class="space-y-1">
-            <span id="countdown-status-badge" class="inline-block bg-emerald-100 text-emerald-900 text-xs font-extrabold px-3.5 py-1 rounded-full">
+            <span id="countdown-status-badge" class="anim-pulse-badge inline-block bg-emerald-100 text-emerald-900 text-xs font-extrabold px-3.5 py-1 rounded-full">
               ⏳ فترة التسجيل: ٤ / ١٢ / ٢٠٢٦ م حتى ٣١ / ١٢ / ٢٠٢٦ م
             </span>
             <h2 id="countdown-heading" class="text-lg md:text-xl font-extrabold text-emerald-950 pt-1">
@@ -243,19 +317,19 @@
           </div>
 
           <div class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-lg mx-auto" dir="ltr">
-            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3">
+            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3 transition hover:border-emerald-400">
               <div id="cd-days" class="text-2xl sm:text-3xl font-extrabold text-emerald-900">--</div>
               <div class="text-xs font-bold text-gray-600 mt-0.5">يوم</div>
             </div>
-            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3">
+            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3 transition hover:border-emerald-400">
               <div id="cd-hours" class="text-2xl sm:text-3xl font-extrabold text-emerald-900">--</div>
               <div class="text-xs font-bold text-gray-600 mt-0.5">ساعة</div>
             </div>
-            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3">
+            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3 transition hover:border-emerald-400">
               <div id="cd-minutes" class="text-2xl sm:text-3xl font-extrabold text-emerald-900">--</div>
               <div class="text-xs font-bold text-gray-600 mt-0.5">دقيقة</div>
             </div>
-            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3">
+            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3 transition hover:border-amber-400">
               <div id="cd-seconds" class="text-2xl sm:text-3xl font-extrabold text-amber-700">--</div>
               <div class="text-xs font-bold text-gray-600 mt-0.5">ثانية</div>
             </div>
@@ -264,7 +338,7 @@
           <!-- 4. أيقونة / زر التسجيل في المسابقة -->
           <div class="pt-2">
             <button type="button" onclick="openRegistrationPage()" id="start-registration-btn"
-              class="w-full sm:w-auto min-w-[260px] emerald-grad hover:opacity-95 text-white font-extrabold text-base md:text-lg px-8 py-4 rounded-2xl shadow-lg transition inline-flex items-center justify-center gap-2.5">
+              class="w-full sm:w-auto min-w-[260px] emerald-grad hover:opacity-95 hover:-translate-y-0.5 active:translate-y-0 text-white font-extrabold text-base md:text-lg px-8 py-4 rounded-2xl shadow-lg transition inline-flex items-center justify-center gap-2.5">
               <span>📝</span>
               <span>التسجيل في المسابقة</span>
             </button>
@@ -274,7 +348,7 @@
       </div>
 
       <!-- واجهة استمارة التسجيل (تظهر عند الضغط على أيقونة التسجيل في المسابقة) -->
-      <div id="registration-form-view" class="hidden space-y-6">
+      <div id="registration-form-view" class="hidden space-y-6 anim-fade-up">
         <div class="bg-white rounded-2xl shadow-md border border-emerald-100 p-5 md:p-7">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-100 pb-3 mb-5">
             <h2 class="text-lg md:text-xl font-extrabold text-emerald-900">
@@ -290,7 +364,7 @@
             <div>
               <label class="block text-sm font-bold text-gray-700 mb-1">اسم المتسابق رباعياً *</label>
               <input type="text" id="fullName" required placeholder="مثال: محمد أحمد محمود علي"
-                class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100" />
+                class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition" />
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -298,19 +372,19 @@
                 <label class="block text-sm font-bold text-gray-700 mb-1">الرقم القومي (١٤ رقماً) *</label>
                 <input type="text" id="nationalId" required maxlength="14" minlength="14" pattern="\d{14}" inputmode="numeric"
                   oninput="handleNationalIdChange()" placeholder="أدخل ١٤ رقماً ليظهر المستوى المناسب تلقائياً"
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100" />
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition" />
                 <p id="nid-birth-info" class="text-xs font-bold text-emerald-800 mt-1.5 hidden"></p>
               </div>
               <div>
                 <label class="block text-sm font-bold text-gray-700 mb-1">رقم الهاتف / الواتساب *</label>
                 <input type="tel" id="phone" required pattern="01[0125][0-9]{8}" maxlength="11" inputmode="numeric" placeholder="01xxxxxxxxx"
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100" />
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition" />
               </div>
             </div>
 
             <div>
               <label for="level" class="block text-sm font-bold text-gray-700 mb-1">المستوى المتقدم إليه وشرط السن *</label>
-              <select id="level" onchange="onLevelSelectionChange()" required class="w-full rounded-xl border border-gray-300 px-4 py-3 bg-white focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 font-semibold text-gray-800">
+              <select id="level" onchange="onLevelSelectionChange()" required class="w-full rounded-xl border border-gray-300 px-4 py-3 bg-white focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 font-semibold text-gray-800 transition">
                 <option value="">-- أدخل الرقم القومي أولاً لعرض المستويات المناسبة لسنه --</option>
               </select>
               <p id="selected-age-note" class="text-xs font-bold text-emerald-800 mt-1.5 hidden"></p>
@@ -323,7 +397,7 @@
                 صورة شهادة ميلاد مميكنة (كمبيوتر) <span class="text-red-600">*</span> (إجباري - صورة فقط)
               </label>
               <input type="file" id="birthCert" accept="image/*" required
-                class="block w-full text-xs sm:text-sm text-gray-700 file:ml-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-emerald-800 hover:file:bg-emerald-100 border border-gray-300 rounded-xl p-1.5 bg-white focus:outline-none focus:border-emerald-600" />
+                class="block w-full text-xs sm:text-sm text-gray-700 file:ml-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-emerald-800 hover:file:bg-emerald-100 border border-gray-300 rounded-xl p-1.5 bg-white focus:outline-none focus:border-emerald-600 transition" />
               <p class="text-xs text-gray-500 mt-1">
                 مطلوب إرفاق صورة واضحة لشهادة ميلاد مميكنة (كمبيوتر) لتطابق السن والبيانات، وسيتم ضغطها تلقائياً لتكون بحجم صغير.
               </p>
@@ -351,7 +425,7 @@
             </div>
 
             <button type="button" id="submit-btn" onclick="submitRegistration()"
-              class="w-full emerald-grad hover:opacity-95 text-white font-extrabold text-lg py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+              class="w-full emerald-grad hover:opacity-95 hover:-translate-y-0.5 active:translate-y-0 text-white font-extrabold text-lg py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2">
               <span>تأكيد التسجيل واستخراج الكود</span>
             </button>
           </form>
@@ -359,7 +433,7 @@
       </div>
 
       <!-- بطاقة تأكيد التسجيل -->
-      <div id="success-card" class="hidden bg-white rounded-2xl shadow-lg border-2 border-emerald-600 p-6 text-center space-y-4">
+      <div id="success-card" class="hidden bg-white rounded-2xl shadow-lg border-2 border-emerald-600 p-6 text-center space-y-4 anim-fade-up">
         <div class="inline-block bg-emerald-100 text-emerald-800 px-4 py-1 rounded-full font-bold text-sm">
           ✅ تم حفظ بيانات المتسابق بنجاح
         </div>
@@ -391,7 +465,7 @@
     </section>
 
     <!-- 2. قسم الاستعلام بالكود فقط -->
-    <section id="section-inquiry" class="hidden space-y-6">
+    <section id="section-inquiry" class="hidden space-y-6 anim-fade-up">
       <div class="bg-white rounded-2xl shadow-md border border-emerald-100 p-5 md:p-7">
         <h2 class="text-xl font-extrabold text-emerald-900 border-b border-emerald-100 pb-3 mb-4">
           الاستعلام عن موعد الاختبار والنتيجة وطباعة الاستمارة
@@ -400,7 +474,7 @@
 
         <div class="flex flex-col sm:flex-row gap-3">
           <input type="text" id="search-code" placeholder="مثال: MS-2027-4812" dir="ltr"
-            class="flex-1 rounded-xl border border-gray-300 px-4 py-3 text-center font-bold text-lg uppercase focus:outline-none focus:border-emerald-600" />
+            class="flex-1 rounded-xl border border-gray-300 px-4 py-3 text-center font-bold text-lg uppercase focus:outline-none focus:border-emerald-600 transition" />
           <button type="button" onclick="searchByCode()" class="emerald-grad text-white font-bold px-6 py-3 rounded-xl shadow hover:opacity-95 transition">
             استعلام الآن
           </button>
@@ -433,56 +507,56 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
     const COL_NAME = "contestants_2027";
-    const UNSET_SCHEDULE_TEXT = "يُحدَّد موعد الاختبار لكل متسابق عبر الاستعلام بالكود على الموقع الإلكتروني عقب انتهاء فترة التقديم";
+    const UNSET_SCHEDULE_TEXT = "يُحدَّد موعد الاختبار لكل متسابق عبر الاستعلام بالكود على الموقع الإلكتروني عقب انتهاء فترة التقديم";
 
     // فترة التسجيل: من ٤/١٢/٢٠٢٦ إلى ٣١/١٢/٢٠٢٦ (توقيت مصر +02:00)
     const REG_START_MS = new Date("2026-12-04T00:00:00+02:00").getTime();
     const REG_END_MS = new Date("2026-12-31T23:59:59+02:00").getTime();
 
-    // المستويات والحد الأقصى لسنة الميلاد المسموح بها لكل مستوى طبقاً للإعلان
+    // المستويات والحد الأقصى لسنة الميلاد المسموح بها لكل مستوى طبقاً للإعلان ومقدار الحفظ المعتمد
     const ALL_LEVELS = [
       {
-        value: "المستوى المتميز — مواليد ٢٠٠٤ (شفوي وتحريري • الفاتحة حتى الناس)",
+        value: "المستوى المتميز — مواليد ٢٠٠٤ (شفوي وتحريري • القرآن كاملاً والتجويد والرسم العثماني)",
         label: "المستوى المتميز — مواليد ٢٠٠٤ (شفوي وتحريري)",
         maxBirthYear: 2004
       },
       {
-        value: "المستوى الأول — مواليد ٢٠٠٦ (شفوي وتحريري • الفاتحة حتى الناس)",
+        value: "المستوى الأول — مواليد ٢٠٠٦ (شفوي وتحريري • القرآن كاملاً والتجويد)",
         label: "المستوى الأول — مواليد ٢٠٠٦ (شفوي وتحريري)",
         maxBirthYear: 2006
       },
       {
-        value: "المستوى الثاني — مواليد ٢٠٠٨ (شفوي فقط • ٢٥ جزءاً حتى الأحقاف)",
+        value: "المستوى الثاني — مواليد ٢٠٠٨ (شفوي فقط • ٢٥ جزءاً حتى سورة المائدة)",
         label: "المستوى الثاني — مواليد ٢٠٠٨ (شفوي فقط)",
         maxBirthYear: 2008
       },
       {
-        value: "المستوى الثالث — مواليد ٢٠١٠ (شفوي فقط • ٢٠ جزءاً حتى العنكبوت)",
+        value: "المستوى الثالث — مواليد ٢٠١٠ (شفوي فقط • ٢٠ جزءاً حتى سورة الأنفال)",
         label: "المستوى الثالث — مواليد ٢٠١٠ (شفوي فقط)",
         maxBirthYear: 2010
       },
       {
-        value: "المستوى الرابع — مواليد ٢٠١٢ (شفوي فقط • نصف القرآن حتى الكهف)",
+        value: "المستوى الرابع — مواليد ٢٠١٢ (شفوي فقط • نصف القرآن حتى سورة الكهف)",
         label: "المستوى الرابع — مواليد ٢٠١٢ (شفوي فقط)",
         maxBirthYear: 2012
       },
       {
-        value: "المستوى الخامس — مواليد ٢٠١٤ (شفوي فقط • ١٠ أجزاء حتى التوبة)",
+        value: "المستوى الخامس — مواليد ٢٠١٤ (شفوي فقط • ١٠ أجزاء حتى سورة العنكبوت)",
         label: "المستوى الخامس — مواليد ٢٠١٤ (شفوي فقط)",
         maxBirthYear: 2014
       },
       {
-        value: "المستوى السادس — مواليد ٢٠١٥ (شفوي فقط • ربع القرآن حتى المائدة)",
+        value: "المستوى السادس — مواليد ٢٠١٥ (شفوي فقط • ربع القرآن حتى سورة يس)",
         label: "المستوى السادس — مواليد ٢٠١٥ (شفوي فقط)",
         maxBirthYear: 2015
       },
       {
-        value: "المستوى السابع — مواليد ٢٠١٦ (شفوي فقط • ٥ أجزاء حتى النساء)",
+        value: "المستوى السابع — مواليد ٢٠١٦ (شفوي فقط • ٥ أجزاء حتى سورة الأحقاف)",
         label: "المستوى السابع — مواليد ٢٠١٦ (شفوي فقط)",
         maxBirthYear: 2016
       },
       {
-        value: "المستوى الثامن — مواليد ٢٠١٧ (شفوي فقط • ٣ أجزاء حتى آل عمران)",
+        value: "المستوى الثامن — مواليد ٢٠١٧ (شفوي فقط • ٣ أجزاء حتى سورة المجادلة)",
         label: "المستوى الثامن — مواليد ٢٠١٧ (شفوي فقط)",
         maxBirthYear: 2017
       }
@@ -639,7 +713,7 @@
       }
       const parts = val.split("—");
       const agePart = parts.length > 1 ? parts[parts.length - 1].trim() : "";
-      note.textContent = agePart ? `شرط السن ونظام الاختبار: ${agePart}` : "";
+      note.textContent = agePart ? `شرط السن ونظام الاختبار والمقرر: ${agePart}` : "";
       note.classList.toggle("hidden", !agePart);
     };
 
@@ -706,7 +780,7 @@
     window.showToast = (msg, isError = false) => {
       const t = document.getElementById("toast");
       t.textContent = msg;
-      t.className = `fixed bottom-4 left-4 right-4 max-w-md mx-auto p-4 rounded-xl shadow-xl text-white font-bold text-sm text-center z-50 ${isError ? 'bg-red-600' : 'bg-emerald-800'}`;
+      t.className = `fixed bottom-4 left-4 right-4 max-w-md mx-auto p-4 rounded-xl shadow-xl text-white font-bold text-sm text-center z-50 transition ${isError ? 'bg-red-600' : 'bg-emerald-800'}`;
       t.classList.remove("hidden");
       setTimeout(() => t.classList.add("hidden"), 5000);
     };
@@ -742,7 +816,7 @@
     function hasScheduledExam(scheduleText) {
       const s = (scheduleText || "").trim();
       if (!s) return false;
-      return !s.includes("يُحدَّد موعد") && !s.includes("سيتم تحديد موعد") && !s.includes("لم يُحدد") && !s.includes("لم يحدد") && !s.includes("يُحدد قريباً");
+      return !s.includes("يُحدَّد موعد") && !s.includes("سيتم تحديد موعد") && !s.includes("لم يُحدد") && !s.includes("لم يحدد") && !s.includes("يُحدد قريباً");
     }
 
     async function prepareBirthCertImage(fileInput) {
@@ -951,7 +1025,7 @@
         const sheetUrl = `exam-sheet.html?code=${encodeURIComponent(d.code)}`;
 
         box.innerHTML = `
-          <div class="bg-emerald-50 border-2 border-emerald-600 rounded-2xl p-5 space-y-4">
+          <div class="bg-emerald-50 border-2 border-emerald-600 rounded-2xl p-5 space-y-4 anim-fade-up">
             <div class="flex justify-between items-center border-b border-emerald-200 pb-2">
               <span class="font-extrabold text-emerald-950 text-lg">${d.fullName}</span>
               <span class="bg-emerald-700 text-white text-xs font-bold px-3 py-1 rounded-full" dir="ltr">${d.code}</span>
