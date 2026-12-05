@@ -16,7 +16,7 @@
   <!-- الترويسة -->
   <header class="emerald-grad text-white shadow-lg border-b-4 border-amber-500">
     <div class="max-w-4xl mx-auto px-4 py-6 text-center">
-      <p class="text-amber-300 font-bold text-sm md:text-base mb-1">لجنة الزكاة بمحلة سبك — المشهرة برقم (٤٦٨) لسنة ١٩٨٨</p>
+      <p class="text-amber-300 font-bold text-sm md:text-base mb-1">لجنة الزكاة بمحلة سبك — المشهرة برقم (٤٦٨) لسنة ١٩٩٦</p>
       <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight leading-snug mb-1">
         لوحة إدارة ومتابعة اللجنة
       </h1>
@@ -59,21 +59,21 @@
           </div>
         </div>
 
-        <!-- فلاتر البحث والمستوى -->
+        <!-- فلاتر البحث والمستوى (محدّثة لتطابق المستويات المعتمدة) -->
         <div class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
           <input type="text" id="admin-filter-text" oninput="renderAdminList()" placeholder="بحث بالاسم أو الكود أو رقم الهاتف..."
             class="rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-emerald-600" />
           <select id="admin-filter-level" onchange="renderAdminList()" class="rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm bg-white font-semibold">
             <option value="">كل المستويات</option>
-            <option value="المستوى المتميز — مواليد ٢٠٠١ م">المستوى المتميز — مواليد ٢٠٠١ م</option>
-            <option value="المستوى الأول ( القرآن الكريم كاملاً مع احكام التجويد والتلاوة ) — مواليد ٢٠٠٧ م">المستوى الأول — مواليد ٢٠٠٧ م</option>
-            <option value="المستوى الثاني ( خمسة وعشرون جزءا ) — مواليد ٢٠٠٧ م">المستوى الثاني — مواليد ٢٠٠٧ م</option>
-            <option value="المستوى الثالث ( عشرون جزءا ) — مواليد ٢٠٠٧ م">المستوى الثالث — مواليد ٢٠٠٧ م</option>
-            <option value="المستوى الرابع ( خمسة عشر جزءا ) — مواليد ٢٠١٢ م">المستوى الرابع — مواليد ٢٠١٢ م</option>
-            <option value="المستوى الخامس ( عشرة اجزاء ) — مواليد ٢٠١٤ م">المستوى الخامس — مواليد ٢٠١٤ م</option>
-            <option value="المستوى السادس ( ربع القرآن الكريم ) — مواليد ٢٠١٥ م">المستوى السادس — مواليد ٢٠١٥ م</option>
-            <option value="المستوى السابع ( خمسة اجزاء ) — مواليد ٢٠١٦ م">المستوى السابع — مواليد ٢٠١٦ م</option>
-            <option value="المستوى الثامن ( ثلاثة اجزاء ) — مواليد ٢٠١٧ م">المستوى الثامن — مواليد ٢٠١٧ م</option>
+            <option value="المستوى المتميز">المستوى المتميز — مواليد ٢٠٠٤ (شفوي وتحريري • القرآن الكريم كاملاً مع أحكام التجويد والتلاوة)</option>
+            <option value="المستوى الأول">المستوى الأول — مواليد ٢٠٠٦ (شفوي وتحريري • القرآن الكريم كاملاً)</option>
+            <option value="المستوى الثاني">المستوى الثاني — مواليد ٢٠٠٨ (شفوي فقط • ٢٥ جزءاً حتى نهاية سورة المائدة)</option>
+            <option value="المستوى الثالث">المستوى الثالث — مواليد ٢٠١٠ (شفوي فقط • ٢٠ جزءاً حتى نهاية سورة يونس)</option>
+            <option value="المستوى الرابع">المستوى الرابع — مواليد ٢٠١٢ (شفوي فقط • نصف القرآن الكريم حتى نهاية سورة الكهف)</option>
+            <option value="المستوى الخامس">المستوى الخامس — مواليد ٢٠١٤ (شفوي فقط • ١٠ أجزاء حتى نهاية سورة الروم)</option>
+            <option value="المستوى السادس">المستوى السادس — مواليد ٢٠١٥ (شفوي فقط • ربع القرآن الكريم حتى نهاية سورة يس)</option>
+            <option value="المستوى السابع">المستوى السابع — مواليد ٢٠١٦ (شفوي فقط • ٥ أجزاء حتى نهاية سورة الأحقاف)</option>
+            <option value="المستوى الثامن">المستوى الثامن — مواليد ٢٠١٧ (شفوي فقط • ٣ أجزاء حتى نهاية سورة المجادلة)</option>
           </select>
         </div>
 
@@ -106,6 +106,9 @@
                 <option value="الخميس ٢٨ يناير ٢٠٢٧ م">الخميس ٢٨ يناير ٢٠٢٧ م</option>
                 <option value="الجمعة ٢٩ يناير ٢٠٢٧ م">الجمعة ٢٩ يناير ٢٠٢٧ م</option>
                 <option value="السبت ٣٠ يناير ٢٠٢٧ م">السبت ٣٠ يناير ٢٠٢٧ م</option>
+                <option value="الخميس ٤ فبراير ٢٠٢٧ م">الخميس ٤ فبراير ٢٠٢٧ م</option>
+                <option value="الجمعة ٥ فبراير ٢٠٢٧ م">الجمعة ٥ فبراير ٢٠٢٧ م</option>
+                <option value="السبت ٦ فبراير ٢٠٢٧ م">السبت ٦ فبراير ٢٠٢٧ م</option>
               </select>
             </div>
 
@@ -202,7 +205,7 @@
       getVisibleRowCheckboxes().forEach((cb) => {
         cb.checked = checked;
         if (checked) selectedIds.add(cb.dataset.id);
-        else selectedIds.delete(cb.dataset.id);
+        else selectedIds.delete(id);
       });
       updateSelectedCounter();
     };
@@ -371,13 +374,19 @@
       }
     };
 
+    function matchesSelectedLevel(contestantLevel, filterVal) {
+      if (!filterVal) return true;
+      const lvlText = String(contestantLevel || "");
+      return lvlText.includes(filterVal);
+    }
+
     window.renderAdminList = () => {
       const txt = document.getElementById("admin-filter-text").value.trim().toLowerCase();
       const lvl = document.getElementById("admin-filter-level").value;
       const container = document.getElementById("admin-list");
 
       const filtered = allContestants.filter(c => {
-        const matchLvl = !lvl || c.level === lvl;
+        const matchLvl = matchesSelectedLevel(c.level, lvl);
         const matchTxt = !txt ||
           (c.fullName && c.fullName.toLowerCase().includes(txt)) ||
           (c.code && c.code.toLowerCase().includes(txt)) ||
@@ -507,3 +516,4 @@
   </script>
 </body>
 </html>
+```[cite: 2]
