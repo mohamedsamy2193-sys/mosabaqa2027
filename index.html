@@ -11,7 +11,7 @@
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
     [hidden]{display:none!important}
-    body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--cream);margin:0}
+    body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--cream);margin:0;overflow-x:hidden}
     a{color:inherit;text-decoration:none}
     button{font-family:inherit;color:inherit}
     .wrap{max-width:576px;margin:0 auto;padding:0 16px}
@@ -24,11 +24,13 @@
     .site-header{position:relative;z-index:40;background:linear-gradient(180deg,#06170f,#0a2118);border-bottom:2px solid var(--gold)}
     .hdr{display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 16px 12px;max-width:1100px;margin:0 auto}
     .brand{display:flex;align-items:center;gap:14px;cursor:pointer;background:none;border:0;padding:0;text-align:right}
-    .brand img{width:64px;height:64px;border-radius:50%;object-fit:contain;background:#fff;padding:3px;box-shadow:0 0 0 2px var(--gold)}
+    .brand img{width:64px;height:64px;border-radius:50%;object-fit:contain;background:#fff;padding:3px;box-shadow:0 0 0 2px var(--gold);animation:floatGentle 4s ease-in-out infinite}
     .brand b{display:block;font-size:19px;font-weight:800;line-height:1.35;color:var(--gold)}
     .brand small{display:block;font-size:12.5px;color:var(--muted);line-height:1.3}
     .nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-    .nav a,.nav button{background:rgba(244,238,220,.06);border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:13.5px;padding:0 18px;height:36px;color:var(--cream);display:inline-flex;align-items:center;font-weight:600}
+    .nav a,.nav button{background:rgba(244,238,220,.06);border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:13.5px;padding:0 18px;height:36px;color:var(--cream);display:inline-flex;align-items:center;font-weight:600;transition:transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),background-color 0.25s ease,border-color 0.25s ease}
+    .nav a:hover,.nav button:hover{transform:translateY(-2px)}
+    .nav a:active,.nav button:active{transform:translateY(0)}
     .nav .on{background:var(--gold);color:#0a2118;border-color:var(--gold)}
     .burger{display:none}
     @media(max-width:560px){.brand b{font-size:15px}.brand img{width:48px;height:48px}.nav a,.nav button{padding:0 12px;font-size:12.5px;height:34px}}
@@ -40,10 +42,12 @@
     .sec.cream .sec-title{color:#0d3a26}.sec.cream .sec-sub{color:#4b5a4f}
     /* hero: عمودان، نص على اليمين وإطار صور على اليسار */
     .hero{position:relative;padding:48px 0 64px;background:radial-gradient(900px 400px at 85% 0%,rgba(217,180,94,.16),transparent 60%),linear-gradient(135deg,#0a2118 0%,#0f3323 100%)}
-    .badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(217,180,94,.5);border-radius:8px;background:rgba(217,180,94,.1);padding:7px 14px;font-size:12.5px;color:var(--gold);line-height:1.7}
+    .badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(217,180,94,.5);border-radius:8px;background:rgba(217,180,94,.1);padding:7px 14px;font-size:12.5px;color:var(--gold);line-height:1.7;animation:fadeUpSmooth 0.6s ease both,goldPulse 2.8s ease-in-out infinite 0.8s}
     .badge i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block;flex:0 0 6px}
     .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-    .btn{height:48px;padding:0 28px;border-radius:10px;font-size:15px;cursor:pointer;border:1px solid var(--gold);background:transparent;color:var(--gold);font-weight:700}
+    .btn{height:48px;padding:0 28px;border-radius:10px;font-size:15px;cursor:pointer;border:1px solid var(--gold);background:transparent;color:var(--gold);font-weight:700;transition:transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),box-shadow 0.25s ease,background-color 0.25s ease}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px -8px rgba(217,180,94,0.45)}
+    .btn:active{transform:translateY(0)}
     .btn.gold{background:var(--gold);color:#0a2118}
     /* شريط العداد الذهبي */
     .cdband{background:var(--gold);color:#0a2118}
@@ -52,21 +56,17 @@
     .cdband .dl{font-size:12.5px;opacity:.8;margin-top:2px}
     .cdband .st{display:inline-block;font-size:12px;font-weight:700;background:#0a2118;color:var(--gold);border-radius:999px;padding:3px 12px;margin-bottom:6px}
     .cd-grid{display:flex;gap:10px;direction:rtl}
-    .cd-box{min-width:68px;text-align:center;background:#0a2118;color:var(--gold);border-radius:10px;padding:8px 6px}
+    .cd-box{min-width:68px;text-align:center;background:#0a2118;color:var(--gold);border-radius:10px;padding:8px 6px;transition:transform 0.25s ease}
+    .cd-box:hover{transform:translateY(-2px)}
     .cd-box b{display:block;font-family:ui-monospace,Menlo,monospace;font-size:24px;line-height:1.2}
     .cd-box small{font-size:11px;color:var(--cream)}
     @media(max-width:760px){.cdband .wrap{justify-content:center;text-align:center}}
-    /* أرقام */
-    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-    .stat{background:#fff;border:1px solid #e3d9b8;border-radius:16px;padding:18px 10px;text-align:center}
-    .stat b{display:block;font-size:30px;font-weight:800;color:#0d3a26;line-height:1.3}
-    .stat span{font-size:13px;color:#4b5a4f}
-    @media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}
     /* المستويات: شبكة بطاقات ملونة */
     .lv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
     @media(max-width:900px){.lv-grid{grid-template-columns:1fr 1fr}}
     @media(max-width:560px){.lv-grid{grid-template-columns:1fr}}
-    .lv{--c1:#0f3a28;--c2:#0a2118;position:relative;display:flex;flex-direction:column;text-align:right;border-radius:18px;padding:20px 18px 16px;background:linear-gradient(155deg,var(--c1),var(--c2));border:1px solid rgba(217,180,94,.35);color:var(--cream);overflow:hidden;cursor:default}
+    .lv{--c1:#0f3a28;--c2:#0a2118;position:relative;display:flex;flex-direction:column;text-align:right;border-radius:18px;padding:20px 18px 16px;background:linear-gradient(155deg,var(--c1),var(--c2));border:1px solid rgba(217,180,94,.35);color:var(--cream);overflow:hidden;cursor:default;transition:transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),box-shadow 0.28s ease,border-color 0.28s ease}
+    .lv:hover{transform:translateY(-4px);border-color:rgba(217,180,94,.75);box-shadow:0 14px 28px -10px rgba(0,0,0,.45)}
     .lv .no{position:absolute;left:12px;top:-8px;font-size:92px;font-weight:800;line-height:1;color:rgba(255,255,255,.08)}
     .lv .nm{font-size:19px;font-weight:800;color:var(--gold)}
     .lv .yr{display:inline-block;align-self:flex-start;margin-top:8px;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.12);border-radius:999px;padding:3px 12px}
@@ -85,7 +85,8 @@
     /* التكريم */
     .awards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
     @media(max-width:760px){.awards{grid-template-columns:1fr}}
-    .aw{border:1px solid rgba(217,180,94,.4);border-radius:18px;padding:22px 18px;background:rgba(255,255,255,.04);text-align:center}
+    .aw{border:1px solid rgba(217,180,94,.4);border-radius:18px;padding:22px 18px;background:rgba(255,255,255,.04);text-align:center;transition:transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),box-shadow 0.28s ease}
+    .aw:hover{transform:translateY(-4px);box-shadow:0 12px 26px -10px rgba(0,0,0,.4)}
     .aw .ic{width:52px;height:52px;margin:0 auto 10px;border-radius:50%;background:rgba(217,180,94,.15);color:var(--gold);display:flex;align-items:center;justify-content:center}
     .aw b{display:block;font-size:26px;color:var(--gold);font-weight:800}
     .aw span{display:block;font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.8}
@@ -95,12 +96,12 @@
     #levels{background-image:url(gallery/s04.jpg)}
     .cta{background-image:url(gallery/s08.jpg)}
     .hero .wrap{text-align:center}
-    .hero h1{margin:18px auto 22px;max-width:860px;font-size:34px;font-weight:800;line-height:1.5}
+    .hero h1{margin:18px auto 22px;max-width:860px;font-size:34px;font-weight:800;line-height:1.5;animation:fadeUpSmooth 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both}
     .hero h1 span{display:block;color:var(--gold)}
-    .hero .lead{margin:16px auto 0;max-width:640px;color:var(--muted);font-size:15.5px;line-height:2}
-    .years{margin:22px auto 0;font-size:30px;font-weight:800;color:var(--gold);text-shadow:0 2px 14px rgba(217,180,94,.35)}
+    .hero .lead{margin:16px auto 0;max-width:640px;color:var(--muted);font-size:15.5px;line-height:2;animation:fadeUpSmooth 0.7s ease 0.38s both}
+    .years{margin:22px auto 0;font-size:30px;font-weight:800;color:var(--gold);text-shadow:0 2px 14px rgba(217,180,94,.35);animation:fadeUpSmooth 0.7s ease 0.3s both}
     .years:before,.years:after{content:"\2726";font-size:16px;margin:0 12px;opacity:.8;vertical-align:middle}
-    .slider{position:relative;max-width:900px;margin:0 auto;aspect-ratio:16/8;min-height:240px;border:2px solid var(--gold);border-radius:20px;overflow:hidden;background:#06170f;touch-action:pan-y;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+    .slider{position:relative;max-width:900px;margin:0 auto;aspect-ratio:16/8;min-height:240px;border:2px solid var(--gold);border-radius:20px;overflow:hidden;background:#06170f;touch-action:pan-y;box-shadow:0 18px 40px rgba(0,0,0,.45);animation:fadeUpSmooth 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both}
     .slide{position:absolute;inset:0;opacity:0;transition:opacity .7s;display:flex;align-items:center;justify-content:center;pointer-events:none}
     .slide.on{opacity:1;pointer-events:auto}
     .slide .bg{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(22px) brightness(.55)}
@@ -122,7 +123,8 @@
     /* الشروط: بطاقتان في الصف */
     .cond{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;counter-reset:c}
     @media(max-width:760px){.cond{grid-template-columns:1fr}}
-    .cond-row{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #e3d9b8;border-radius:14px;padding:14px;font-size:13.5px;line-height:1.95;color:#1b2d22}
+    .cond-row{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #e3d9b8;border-radius:14px;padding:14px;font-size:13.5px;line-height:1.95;color:#1b2d22;transition:transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),box-shadow 0.28s ease}
+    .cond-row:hover{transform:translateY(-3px);box-shadow:0 10px 22px -10px rgba(13,58,38,0.2)}
     .cond-n{flex:0 0 34px;height:34px;border-radius:10px;background:#0d3a26;color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
     .note{margin-top:16px;border-right:4px solid var(--gold);border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.9;color:#3b4a3f;background:rgba(217,180,94,.18)}
     .formwrap .note,#view-register .note{color:var(--cream);background:rgba(217,180,94,.1)}
@@ -188,6 +190,45 @@
     #inquiry-result .bg-amber-100\/80{background:rgba(217,180,94,.14)!important;border-color:var(--gold)!important;color:#ffe6a8!important;font-size:13px!important;font-weight:700!important;line-height:1.95}
     #inquiry-result .bg-red-50{background:rgba(190,60,60,.18)!important;border:2px solid #e06a6a!important;color:#ffd9d9!important;font-size:14px!important;line-height:1.9}
     #toast{z-index:60}
+
+    /* ===== حركات الأنيميشن للنصوص والتصميم والظهور التدريجي ===== */
+    @keyframes fadeUpSmooth {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes goldPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(217, 180, 94, 0.35); }
+      50% { box-shadow: 0 0 0 8px rgba(217, 180, 94, 0); }
+    }
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .anim-fade-up {
+      animation: fadeUpSmooth 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-fade-up, .hero .badge, .hero h1, .hero .slider, .hero .years, .hero .lead, .brand img {
+        animation: none !important;
+      }
+      .reveal-item {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .lv, .aw, .cond-row, .btn, .nav button, .cd-box {
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -243,15 +284,6 @@
           <div class="cd-box"><b id="cd-seconds">--</b><small>ثانية</small></div>
         </div>
       </div>
-    </section>
-
-    <section class="sec cream" style="padding:36px 0">
-      <div class="wrap"><div class="stats">
-        <div class="stat"><b>٩</b><span>مستويات</span></div>
-        <div class="stat"><b>٧٠٪</b><span>تكريم المستويات من الأول حتى الثامن</span></div>
-        <div class="stat"><b>عمرة</b><span>المركز الأول فقط في المتميز (٨٥٪ فأكثر)</span></div>
-        <div class="stat"><b>١٩ فبراير</b><span>حفل التكريم ٢٠٢٧</span></div>
-      </div></div>
     </section>
 
     <section id="levels" class="sec photo-bg">
@@ -333,120 +365,121 @@
       <div><b>التسجيل في المسابقة</b><small>١٤٤٧ هـ - ٢٠٢٧ م</small></div>
     </div></div>
     <div class="formwrap">
-<div class="note" style="margin:0 0 10px">التقديم متاح لأبناء قرية محلة سبك</div><div class="note" style="margin:0 0 10px">يرجى الاحتفاظ بكود المتسابق بعد التسجيل للاستعلام به عن استمارة المتسابق ومعرفة النتيجة بعد ظهورها</div>
-    <section id="section-register" class="space-y-6">
-      <div id="intro-view" hidden></div>
-      <div id="registration-form-view" class="hidden space-y-6 anim-fade-up">
-        <div class="bg-white rounded-2xl shadow-md border border-emerald-100 p-5 md:p-7">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-100 pb-3 mb-5">
-            <h2 class="text-lg md:text-xl font-extrabold text-emerald-900">
-              استمارة تسجيل متسابق جديد (١٤٤٧ هـ - ٢٠٢٧ م) — لجنة الزكاة بمحلة سبك
-            </h2>
+      <div class="note anim-fade-up" style="margin:0 0 10px">التقديم متاح لأبناء قرية محلة سبك</div>
+      <div class="note anim-fade-up" style="margin:0 0 10px;animation-delay:0.08s">يرجى الاحتفاظ بكود المتسابق بعد التسجيل للاستعلام به عن استمارة المتسابق ومعرفة النتيجة بعد ظهورها</div>
+      <section id="section-register" class="space-y-6">
+        <div id="intro-view" hidden></div>
+        <div id="registration-form-view" class="hidden space-y-6 anim-fade-up">
+          <div class="bg-white rounded-2xl shadow-md border border-emerald-100 p-5 md:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-100 pb-3 mb-5">
+              <h2 class="text-lg md:text-xl font-extrabold text-emerald-900">
+                استمارة تسجيل متسابق جديد (١٤٤٧ هـ - ٢٠٢٧ م) — لجنة الزكاة بمحلة سبك
+              </h2>
+            </div>
+
+            <form id="reg-form" onsubmit="event.preventDefault(); return false;" class="space-y-4">
+              <div>
+                <label class="block text-sm font-bold text-gray-700 mb-1">اسم المتسابق رباعياً *</label>
+                <input type="text" id="fullName" required placeholder="مثال: محمد أحمد محمود علي"
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition" />
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-bold text-gray-700 mb-1">الرقم القومي (١٤ رقماً) *</label>
+                  <input type="text" id="nationalId" required maxlength="14" minlength="14" pattern="\d{14}" inputmode="numeric"
+                    oninput="handleNationalIdChange()" placeholder="أدخل ١٤ رقماً ليظهر المستوى المناسب تلقائياً"
+                    class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition" />
+                  <p id="nid-birth-info" class="text-xs font-bold text-emerald-800 mt-1.5 hidden"></p>
+                </div>
+                <div>
+                  <label class="block text-sm font-bold text-gray-700 mb-1">رقم الهاتف / الواتساب *</label>
+                  <input type="tel" id="phone" required pattern="01[0125][0-9]{8}" maxlength="11" inputmode="numeric" placeholder="01xxxxxxxxx"
+                    class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition" />
+                </div>
+              </div>
+
+              <div>
+                <label for="level" class="block text-sm font-bold text-gray-700 mb-1">المستوى المتقدم إليه وشرط السن *</label>
+                <select id="level" onchange="onLevelSelectionChange()" required class="w-full rounded-xl border border-gray-300 px-4 py-3 bg-white focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 font-semibold text-gray-800 transition">
+                  <option value="">-- أدخل الرقم القومي أولاً لعرض المستويات المناسبة لسنه --</option>
+                </select>
+                <p id="selected-age-note" class="text-xs font-bold text-emerald-800 mt-1.5 hidden"></p>
+                <div id="age-check-alert" class="hidden mt-2 rounded-xl p-3 text-xs font-bold border leading-relaxed"></div>
+              </div>
+
+              <!-- إرفاق صورة شهادة الميلاد (إجباري - صورة فقط) -->
+              <div>
+                <label for="birthCert" class="block text-sm font-bold text-gray-700 mb-1">
+                  صورة شهادة ميلاد مميكنة (كمبيوتر) <span class="text-red-600">*</span> (إجباري - صورة فقط)
+                </label>
+                <input type="file" id="birthCert" accept="image/*" required
+                  class="block w-full text-xs sm:text-sm text-gray-700 file:ml-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-emerald-800 hover:file:bg-emerald-100 border border-gray-300 rounded-xl p-1.5 bg-white focus:outline-none focus:border-emerald-600 transition" />
+                <p class="text-xs text-gray-500 mt-1">
+                  مطلوب إرفاق صورة واضحة لشهادة ميلاد مميكنة (كمبيوتر) لتطابق السن والبيانات، وسيتم ضغطها تلقائياً لتكون بحجم صغير.
+                </p>
+              </div>
+
+              <!-- الإقرارات -->
+              <div class="space-y-2.5">
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5">
+                  <label class="flex items-start gap-3 cursor-pointer">
+                    <input type="checkbox" id="residentConfirm" required class="mt-1 w-5 h-5 accent-emerald-700 rounded" />
+                    <span class="text-sm font-semibold text-amber-950">
+                      أقر بأن المتسابق من أبناء <strong>قرية محلة سبك</strong> ومطابق لشرط السن الخاص بالمستوى المختار، ولم يتم تكريمه في المستوى ذاته أو الأدنى منذ عام ٢٠٢١ م ولم يحصل على رحلة عمرة سابقة بالمخالفة لشروط المسابقة، وأن جميع البيانات وصورة شهادة الميلاد المرفقة صحيحة.
+                    </span>
+                  </label>
+                </div>
+
+                <div class="bg-red-50/80 border border-red-200 rounded-xl p-3.5">
+                  <label class="flex items-start gap-3 cursor-pointer">
+                    <input type="checkbox" id="disqualificationConfirm" required class="mt-1 w-5 h-5 accent-red-700 rounded" />
+                    <span class="text-sm font-bold text-red-950">
+                      أقر بأنه في حالة مخالفة أي شرط من شروط المسابقة يحق للجنة المنظمة استبعاد المتقدم دون الرجوع إليه.
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <button type="button" id="submit-btn" onclick="submitRegistration()"
+                class="w-full emerald-grad hover:opacity-95 hover:-translate-y-0.5 active:translate-y-0 text-white font-extrabold text-lg py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                <span>تأكيد التسجيل واستخراج الكود</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- بطاقة تأكيد التسجيل -->
+        <div id="success-card" class="hidden bg-white rounded-2xl shadow-lg border-2 border-emerald-600 p-6 text-center space-y-4 anim-fade-up">
+          <div class="inline-block bg-emerald-100 text-emerald-800 px-4 py-1 rounded-full font-bold text-sm">
+            ✅ تم حفظ بيانات المتسابق بنجاح
+          </div>
+          <h3 id="res-name" class="text-xl font-extrabold text-gray-900"></h3>
+          <p id="res-level" class="text-sm font-bold text-emerald-700"></p>
+
+          <div class="bg-emerald-50 border-2 border-dashed border-emerald-500 rounded-2xl p-4 max-w-sm mx-auto">
+            <p class="text-xs font-bold text-gray-600 mb-1">كود المتسابق الخاص بك (احتفظ به للاستعلام)</p>
+            <div id="res-code" class="text-2xl md:text-3xl font-extrabold text-emerald-900 tracking-wider select-all"></div>
           </div>
 
-          <form id="reg-form" onsubmit="event.preventDefault(); return false;" class="space-y-4">
-            <div>
-              <label class="block text-sm font-bold text-gray-700 mb-1">اسم المتسابق رباعياً *</label>
-              <input type="text" id="fullName" required placeholder="مثال: محمد أحمد محمود علي"
-                class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition" />
-            </div>
+          <p class="text-xs text-gray-600 bg-amber-50 border border-amber-200 rounded-xl p-3 max-w-md mx-auto">
+            📌 عقب انتهاء فترة التقديم، تُستلم استمارة الاختبار من قسم <strong>«الاستعلام بالكود»</strong> وتُطبع وتُحضَر يوم الاختبار المحدد مرفقاً بها صورة شهادة ميلاد مميكنة (كمبيوتر).
+          </p>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-sm font-bold text-gray-700 mb-1">الرقم القومي (١٤ رقماً) *</label>
-                <input type="text" id="nationalId" required maxlength="14" minlength="14" pattern="\d{14}" inputmode="numeric"
-                  oninput="handleNationalIdChange()" placeholder="أدخل ١٤ رقماً ليظهر المستوى المناسب تلقائياً"
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition" />
-                <p id="nid-birth-info" class="text-xs font-bold text-emerald-800 mt-1.5 hidden"></p>
-              </div>
-              <div>
-                <label class="block text-sm font-bold text-gray-700 mb-1">رقم الهاتف / الواتساب *</label>
-                <input type="tel" id="phone" required pattern="01[0125][0-9]{8}" maxlength="11" inputmode="numeric" placeholder="01xxxxxxxxx"
-                  class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition" />
-              </div>
-            </div>
-
-            <div>
-              <label for="level" class="block text-sm font-bold text-gray-700 mb-1">المستوى المتقدم إليه وشرط السن *</label>
-              <select id="level" onchange="onLevelSelectionChange()" required class="w-full rounded-xl border border-gray-300 px-4 py-3 bg-white focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 font-semibold text-gray-800 transition">
-                <option value="">-- أدخل الرقم القومي أولاً لعرض المستويات المناسبة لسنه --</option>
-              </select>
-              <p id="selected-age-note" class="text-xs font-bold text-emerald-800 mt-1.5 hidden"></p>
-              <div id="age-check-alert" class="hidden mt-2 rounded-xl p-3 text-xs font-bold border leading-relaxed"></div>
-            </div>
-
-            <!-- إرفاق صورة شهادة الميلاد (إجباري - صورة فقط) -->
-            <div>
-              <label for="birthCert" class="block text-sm font-bold text-gray-700 mb-1">
-                صورة شهادة ميلاد مميكنة (كمبيوتر) <span class="text-red-600">*</span> (إجباري - صورة فقط)
-              </label>
-              <input type="file" id="birthCert" accept="image/*" required
-                class="block w-full text-xs sm:text-sm text-gray-700 file:ml-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-emerald-800 hover:file:bg-emerald-100 border border-gray-300 rounded-xl p-1.5 bg-white focus:outline-none focus:border-emerald-600 transition" />
-              <p class="text-xs text-gray-500 mt-1">
-                مطلوب إرفاق صورة واضحة لشهادة ميلاد مميكنة (كمبيوتر) لتطابق السن والبيانات، وسيتم ضغطها تلقائياً لتكون بحجم صغير.
-              </p>
-            </div>
-
-            <!-- الإقرارات -->
-            <div class="space-y-2.5">
-              <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5">
-                <label class="flex items-start gap-3 cursor-pointer">
-                  <input type="checkbox" id="residentConfirm" required class="mt-1 w-5 h-5 accent-emerald-700 rounded" />
-                  <span class="text-sm font-semibold text-amber-950">
-                    أقر بأن المتسابق من أبناء <strong>قرية محلة سبك</strong> ومطابق لشرط السن الخاص بالمستوى المختار، ولم يتم تكريمه في المستوى ذاته أو الأدنى منذ عام ٢٠٢١ م ولم يحصل على رحلة عمرة سابقة بالمخالفة لشروط المسابقة، وأن جميع البيانات وصورة شهادة الميلاد المرفقة صحيحة.
-                  </span>
-                </label>
-              </div>
-
-              <div class="bg-red-50/80 border border-red-200 rounded-xl p-3.5">
-                <label class="flex items-start gap-3 cursor-pointer">
-                  <input type="checkbox" id="disqualificationConfirm" required class="mt-1 w-5 h-5 accent-red-700 rounded" />
-                  <span class="text-sm font-bold text-red-950">
-                    أقر بأنه في حالة مخالفة أي شرط من شروط المسابقة يحق للجنة المنظمة استبعاد المتقدم دون الرجوع إليه.
-                  </span>
-                </label>
-              </div>
-            </div>
-
-            <button type="button" id="submit-btn" onclick="submitRegistration()"
-              class="w-full emerald-grad hover:opacity-95 hover:-translate-y-0.5 active:translate-y-0 text-white font-extrabold text-lg py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2">
-              <span>تأكيد التسجيل واستخراج الكود</span>
+          <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+            <button type="button" onclick="copyCode()" class="px-5 py-3 rounded-xl bg-gray-800 hover:bg-gray-900 text-white font-bold text-sm transition">
+              📋 نسخ الكود
             </button>
-          </form>
+            <a id="wa-contestant-btn" href="#" target="_blank" rel="noopener"
+              class="px-5 py-3 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold text-sm transition inline-flex items-center justify-center gap-2">
+              💬 إرسال الكود والبيانات عبر واتساب
+            </a>
+            <button type="button" onclick="backToRulesView()" class="px-5 py-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 font-bold text-sm transition">
+              ← الرجوع إلى شروط وضوابط المسابقة
+            </button>
+          </div>
         </div>
-      </div>
-
-      <!-- بطاقة تأكيد التسجيل -->
-      <div id="success-card" class="hidden bg-white rounded-2xl shadow-lg border-2 border-emerald-600 p-6 text-center space-y-4 anim-fade-up">
-        <div class="inline-block bg-emerald-100 text-emerald-800 px-4 py-1 rounded-full font-bold text-sm">
-          ✅ تم حفظ بيانات المتسابق بنجاح
-        </div>
-        <h3 id="res-name" class="text-xl font-extrabold text-gray-900"></h3>
-        <p id="res-level" class="text-sm font-bold text-emerald-700"></p>
-
-        <div class="bg-emerald-50 border-2 border-dashed border-emerald-500 rounded-2xl p-4 max-w-sm mx-auto">
-          <p class="text-xs font-bold text-gray-600 mb-1">كود المتسابق الخاص بك (احتفظ به للاستعلام)</p>
-          <div id="res-code" class="text-2xl md:text-3xl font-extrabold text-emerald-900 tracking-wider select-all"></div>
-        </div>
-
-        <p class="text-xs text-gray-600 bg-amber-50 border border-amber-200 rounded-xl p-3 max-w-md mx-auto">
-          📌 عقب انتهاء فترة التقديم، تُستلم استمارة الاختبار من قسم <strong>«الاستعلام بالكود»</strong> وتُطبع وتُحضَر يوم الاختبار المحدد مرفقاً بها صورة شهادة ميلاد مميكنة (كمبيوتر).
-        </p>
-
-        <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
-          <button type="button" onclick="copyCode()" class="px-5 py-3 rounded-xl bg-gray-800 hover:bg-gray-900 text-white font-bold text-sm transition">
-            📋 نسخ الكود
-          </button>
-          <a id="wa-contestant-btn" href="#" target="_blank" rel="noopener"
-            class="px-5 py-3 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold text-sm transition inline-flex items-center justify-center gap-2">
-            💬 إرسال الكود والبيانات عبر واتساب
-          </a>
-          <button type="button" onclick="backToRulesView()" class="px-5 py-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 font-bold text-sm transition">
-            ← الرجوع إلى شروط وضوابط المسابقة
-          </button>
-        </div>
-      </div>
-    </section>
+      </section>
     </div>
   </div>
 
@@ -457,27 +490,25 @@
       <div><b>الاستعلام بالكود</b><small>موعد الاختبار والنتيجة</small></div>
     </div></div>
     <div class="formwrap">
-    <!-- 2. قسم الاستعلام بالكود فقط -->
-    <section id="section-inquiry" class="hidden space-y-6 anim-fade-up">
-      <div class="bg-white rounded-2xl shadow-md border border-emerald-100 p-5 md:p-7">
-        <h2 class="text-xl font-extrabold text-emerald-900 border-b border-emerald-100 pb-3 mb-4">
-          الاستعلام عن موعد الاختبار والنتيجة وطباعة الاستمارة
-        </h2>
-        <p class="text-sm text-gray-600 mb-4">أدخل كود المتسابق المكون من <span class="font-bold text-emerald-800" dir="ltr">MS-2027-XXXX</span> للاطلاع على موعد الاختبار والنتيجة وطباعة استمارة الاختبار بعد تحديد الموعد.</p>
+      <!-- 2. قسم الاستعلام بالكود فقط -->
+      <section id="section-inquiry" class="hidden space-y-6 anim-fade-up">
+        <div class="bg-white rounded-2xl shadow-md border border-emerald-100 p-5 md:p-7">
+          <h2 class="text-xl font-extrabold text-emerald-900 border-b border-emerald-100 pb-3 mb-4">
+            الاستعلام عن موعد الاختبار والنتيجة وطباعة الاستمارة
+          </h2>
+          <p class="text-sm text-gray-600 mb-4">أدخل كود المتسابق المكون من <span class="font-bold text-emerald-800" dir="ltr">MS-2027-XXXX</span> للاطلاع على موعد الاختبار والنتيجة وطباعة استمارة الاختبار بعد تحديد الموعد.</p>
 
-        <div class="flex flex-col sm:flex-row gap-3">
-          <input type="text" id="search-code" placeholder="مثال: MS-2027-4812" dir="ltr"
-            class="flex-1 rounded-xl border border-gray-300 px-4 py-3 text-center font-bold text-lg uppercase focus:outline-none focus:border-emerald-600 transition" />
-          <button type="button" onclick="searchByCode()" class="emerald-grad text-white font-bold px-6 py-3 rounded-xl shadow hover:opacity-95 transition">
-            استعلام الآن
-          </button>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input type="text" id="search-code" placeholder="مثال: MS-2027-4812" dir="ltr"
+              class="flex-1 rounded-xl border border-gray-300 px-4 py-3 text-center font-bold text-lg uppercase focus:outline-none focus:border-emerald-600 transition" />
+            <button type="button" onclick="searchByCode()" class="emerald-grad text-white font-bold px-6 py-3 rounded-xl shadow hover:opacity-95 transition">
+              استعلام الآن
+            </button>
+          </div>
+
+          <div id="inquiry-result" class="mt-6 hidden"></div>
         </div>
-
-        <div id="inquiry-result" class="mt-6 hidden"></div>
-      </div>
-    </section>
-
-
+      </section>
     </div>
   </div>
   </main>
@@ -495,14 +526,13 @@
     <button type="button" onclick="switchTab('register')" id="tab-register" class="tab-btn flex-1 py-2.5 px-3 rounded-xl font-bold text-sm md:text-base bg-emerald-700 text-white shadow transition">
         تسجيل متسابق
       </button>
-      <button type="button" onclick="switchTab('inquiry')" id="tab-inquiry" class="tab-btn flex-1 py-2.5 px-3 rounded-xl font-bold text-sm md:text-base bg-gray-100 text-gray-700 hover:bg-emerald-50 transition">
+    <button type="button" onclick="switchTab('inquiry')" id="tab-inquiry" class="tab-btn flex-1 py-2.5 px-3 rounded-xl font-bold text-sm md:text-base bg-gray-100 text-gray-700 hover:bg-emerald-50 transition">
         الاستعلام بالكود
       </button>
   </div>
 
   <!-- إشعار منبثق -->
   <div id="toast" class="fixed bottom-4 left-4 right-4 max-w-md mx-auto hidden p-4 rounded-xl shadow-xl text-white font-bold text-sm text-center z-50 transition"></div>
-
 
   <!-- Firebase SDK -->
   <script type="module">
@@ -528,51 +558,51 @@
     const REG_START_MS = new Date("2026-12-04T00:00:00+02:00").getTime();
     const REG_END_MS = new Date("2026-12-31T23:59:59+02:00").getTime();
 
-    // المستويات والحد الأقصى لسنة الميلاد المسموح بها لكل مستوى طبقاً للإعلان ومقدار الحفظ المعتمد
+    // المستويات والحد الأقصى لسنة الميلاد المسموح بها لكل مستوى مع عرض الاسم ومقدار الحفظ بشكل واضح للمتسابق
     const ALL_LEVELS = [
       {
-        value: "المستوى المتميز — مواليد ٢٠٠٤ (شفوي وتحريري • القرآن الكريم كاملاً مع أحكام التجويد والتلاوة)",
-        label: "المستوى المتميز — مواليد ٢٠٠٤ (شفوي وتحريري)",
+        value: "المستوى المتميز - القرآن الكريم كاملا مع احكام التجويد والتلاوة",
+        label: "المستوى المتميز - القرآن الكريم كاملا مع احكام التجويد والتلاوة",
         maxBirthYear: 2004
       },
       {
-        value: "المستوى الأول — مواليد ٢٠٠٦ (شفوي وتحريري • القرآن الكريم كاملاً)",
-        label: "المستوى الأول — مواليد ٢٠٠٦ (شفوي وتحريري)",
+        value: "المستوى الأول - القرآن الكريم كاملا",
+        label: "المستوى الأول - القرآن الكريم كاملا",
         maxBirthYear: 2006
       },
       {
-        value: "المستوى الثاني — مواليد ٢٠٠٨ (شفوي فقط • ٢٥ جزءاً حتى نهاية سورة المائدة)",
-        label: "المستوى الثاني — مواليد ٢٠٠٨ (شفوي فقط)",
+        value: "المستوى الثاني - خمسة وعشرون جزءا (حتى نهاية سورة المائدة)",
+        label: "المستوى الثاني - خمسة وعشرون جزءا (حتى نهاية سورة المائدة)",
         maxBirthYear: 2008
       },
       {
-        value: "المستوى الثالث — مواليد ٢٠١٠ (شفوي فقط • ٢٠ جزءاً حتى نهاية سورة يونس)",
-        label: "المستوى الثالث — مواليد ٢٠١٠ (شفوي فقط)",
+        value: "المستوى الثالث - عشرون جزءا (حتى نهاية سورة يونس)",
+        label: "المستوى الثالث - عشرون جزءا (حتى نهاية سورة يونس)",
         maxBirthYear: 2010
       },
       {
-        value: "المستوى الرابع — مواليد ٢٠١٢ (شفوي فقط • نصف القرآن الكريم حتى نهاية سورة الكهف)",
-        label: "المستوى الرابع — مواليد ٢٠١٢ (شفوي فقط)",
+        value: "المستوى الرابع - نصف القرآن الكريم (حتى نهاية سورة الكهف)",
+        label: "المستوى الرابع - نصف القرآن الكريم (حتى نهاية سورة الكهف)",
         maxBirthYear: 2012
       },
       {
-        value: "المستوى الخامس — مواليد ٢٠١٤ (شفوي فقط • ١٠ أجزاء حتى نهاية سورة الروم)",
-        label: "المستوى الخامس — مواليد ٢٠١٤ (شفوي فقط)",
+        value: "المستوى الخامس - عشرة أجزاء (حتى نهاية سورة الروم)",
+        label: "المستوى الخامس - عشرة أجزاء (حتى نهاية سورة الروم)",
         maxBirthYear: 2014
       },
       {
-        value: "المستوى السادس — مواليد ٢٠١٥ (شفوي فقط • ربع القرآن الكريم حتى نهاية سورة يس)",
-        label: "المستوى السادس — مواليد ٢٠١٥ (شفوي فقط)",
+        value: "المستوى السادس - ربع القرآن الكريم (حتى نهاية سورة يس)",
+        label: "المستوى السادس - ربع القرآن الكريم (حتى نهاية سورة يس)",
         maxBirthYear: 2015
       },
       {
-        value: "المستوى السابع — مواليد ٢٠١٦ (شفوي فقط • ٥ أجزاء حتى نهاية سورة الأحقاف)",
-        label: "المستوى السابع — مواليد ٢٠١٦ (شفوي فقط)",
+        value: "المستوى السابع - خمسة أجزاء (حتى نهاية سورة الأحقاف)",
+        label: "المستوى السابع - خمسة أجزاء (حتى نهاية سورة الأحقاف)",
         maxBirthYear: 2016
       },
       {
-        value: "المستوى الثامن — مواليد ٢٠١٧ (شفوي فقط • ٣ أجزاء حتى نهاية سورة المجادلة)",
-        label: "المستوى الثامن — مواليد ٢٠١٧ (شفوي فقط)",
+        value: "المستوى الثامن - ثلاثة أجزاء (حتى نهاية سورة المجادلة)",
+        label: "المستوى الثامن - ثلاثة أجزاء (حتى نهاية سورة المجادلة)",
         maxBirthYear: 2017
       }
     ];
@@ -726,10 +756,9 @@
         note.textContent = "";
         return;
       }
-      const parts = val.split("—");
-      const agePart = parts.length > 1 ? parts[parts.length - 1].trim() : "";
-      note.textContent = agePart ? `شرط السن ونظام الاختبار والمقرر: ${agePart}` : "";
-      note.classList.toggle("hidden", !agePart);
+      const levelObj = ALL_LEVELS.find(l => l.value === val);
+      note.textContent = levelObj ? `شرط السن لهذا المستوى: مواليد ${levelObj.maxBirthYear} م فأحدث` : "";
+      note.classList.toggle("hidden", !levelObj);
     };
 
     window.openRegistrationPage = () => {
@@ -1078,8 +1107,6 @@
     };
   </script>
 
-
-
   <script>
     /* التنقل بين الصفحات الثلاث داخل نفس الملف، ويستدعي switchTab الأصلية للحفاظ على منطقها */
     const REG_END_MS_VIEW = new Date("2026-12-31T23:59:59+02:00").getTime(); /* نفس REG_END_MS في سكربت الفايرستور، للعرض فقط */
@@ -1108,7 +1135,8 @@
       else if (h === 'levels') showView('home', 'levels');
     });
   </script>
-<script>
+
+  <script>
     /* سلايدر الصور: تشغيل تلقائي، أسهم، نقاط، وسحب باللمس (للعرض فقط) */
     (function(){
       var N=40,box=document.getElementById('slides'),dots=document.getElementById('sl-dots');if(!box)return;
@@ -1135,5 +1163,35 @@
       sl.addEventListener('mouseenter',function(){clearInterval(timer)});sl.addEventListener('mouseleave',play);
     })();
   </script>
+
+  <script>
+    /* ظهور تدريجي للعناصر عند التمرير لأسفل */
+    (function () {
+      const items = document.querySelectorAll('.lv, .aw, .cond-row, .tbl, .cta h2, .cta p');
+      if (!items.length) return;
+
+      items.forEach((el, idx) => {
+        el.classList.add('reveal-item');
+        el.style.transitionDelay = ((idx % 4) * 70) + 'ms';
+      });
+
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      items.forEach(el => observer.observe(el));
+    })();
+  </script>
 </body>
 </html>
+```[cite: 2]
