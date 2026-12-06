@@ -537,7 +537,7 @@
   <!-- Firebase SDK -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import { getFirestore, collection, addDoc, getDocs, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    import { getFirestore, collection, doc, getDoc, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDNeDaIjSi6YQNONboi7V3JCjB4TUu6TOw",
@@ -552,6 +552,8 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
     const COL_NAME = "contestants_2027";
+    const LOOKUP_COL = "lookup_2027";
+    const NID_COL = "national_ids";
     const UNSET_SCHEDULE_TEXT = "يُحدَّد موعد الاختبار لكل متسابق عبر الاستعلام بالكود على الموقع الإلكتروني عقب انتهاء فترة التقديم";
 
     // فترة التسجيل: من ٤/١٢/٢٠٢٦ إلى ٣١/١٢/٢٠٢٦ (توقيت مصر +02:00)
@@ -852,6 +854,27 @@
       return `MS-2027-${rand}`;
     }
 
+    // حقول الجدول العام: نفس الحقول التي تعرضها خاصية الاستعلام فقط (بدون أي بيانات شخصية)
+    function buildLookupRecord(record) {
+      return {
+        code: record.code,
+        fullName: record.fullName,
+        level: record.level,
+        examSchedule: record.examSchedule || "",
+        resultScore: record.resultScore || ""
+      };
+    }
+
+    // اختيار كود غير مستخدم: نجرب أكثر من مرة بدل الكتابة فوق سجل متسابق آخر
+    async function pickUnusedCode() {
+      for (let attempt = 0; attempt < 8; attempt++) {
+        const candidate = generateCode();
+        const snap = await getDoc(doc(db, LOOKUP_COL, candidate));
+        if (!snap.exists()) return candidate;
+      }
+      throw new Error("تعذر توليد كود جديد غير مستخدم، يرجى إعادة المحاولة.");
+    }
+
     function formatWhatsAppPhone(phone) {
       const clean = phone.replace(/\D/g, '');
       return clean.startsWith('0') ? '2' + clean : clean;
@@ -977,15 +1000,15 @@
       try {
         const { birthCertImage, birthCertName } = await prepareBirthCertImage(birthCertEl);
 
-        const dupQ = query(collection(db, COL_NAME), where("nationalId", "==", nationalId));
-        const dupSnap = await getDocs(dupQ);
-        if (!dupSnap.empty) {
-          const existing = dupSnap.docs[0].data();
-          showToast(`هذا الرقم القومي مسجل بالفعل بالكود: ${existing.code}`, true);
+        // فحص التكرار: قراءة مستند واحد فقط في national_ids (بدون قراءة عامة لسجلات المتسابقين)
+        const nidRef = doc(db, NID_COL, nationalId);
+        const nidSnap = await getDoc(nidRef);
+        if (nidSnap.exists()) {
+          showToast("هذا الرقم القومي مسجل بالفعل", true);
           return;
         }
 
-        const code = generateCode();
+        const code = await pickUnusedCode();
         const birthYear = parseEgyptianNationalId(nationalId)?.year || null;
         const payload = {
           code,
@@ -1001,7 +1024,13 @@
           createdAt: serverTimestamp()
         };
 
-        await addDoc(collection(db, COL_NAME), payload);
+        // السجل الكامل + سجل الجدول العام + مفتاح الرقم القومي في batch واحد (إما الكل أو لا شيء)
+        const contestantRef = doc(collection(db, COL_NAME));
+        const batch = writeBatch(db);
+        batch.set(contestantRef, payload);
+        batch.set(doc(db, LOOKUP_COL, code), buildLookupRecord(payload));
+        batch.set(nidRef, { code });
+        await batch.commit();
 
         document.getElementById("res-name").textContent = fullName;
         document.getElementById("res-level").textContent = level;
@@ -1026,7 +1055,7 @@
       } catch (err) {
         console.error(err);
         if (err.code === "permission-denied") {
-          showToast("تم رفض الحفظ من قواعد Firestore (permission-denied). تأكد من السماح بالإنشاء (create) في مجموعة contestants_2027.", true);
+          showToast("تم رفض الحفظ من قواعد Firestore (permission-denied). إن كان الرقم القومي أو الكود مستخدماً بالفعل، أعد المحاولة بعد لحظات.", true);
         } else {
           showToast("حدث خطأ أثناء الحفظ: " + (err.message || "يرجى المحاولة مرة أخرى"), true);
         }
@@ -1058,13 +1087,17 @@
       box.innerHTML = `<p class="text-center text-gray-500 font-bold py-4">جاري البحث عن الكود...</p>`;
 
       try {
-        const q = query(collection(db, COL_NAME), where("code", "==", raw));
-        const snap = await getDocs(q);
-        if (snap.empty) {
+        // الاستعلام: قراءة مستند واحد من الجدول العام بالكود (بدون أي قراءة عامة لسجلات المتسابقين)
+        if (!/^MS-2027-[0-9]{4}$/.test(raw)) {
           box.innerHTML = `<div class="bg-red-50 border border-red-200 text-red-800 rounded-xl p-4 text-center font-bold">لم يتم العثور على متسابق بهذا الكود (${raw}). تأكد من كتابته بشكل صحيح.</div>`;
           return;
         }
-        const d = snap.docs[0].data();
+        const snap = await getDoc(doc(db, LOOKUP_COL, raw));
+        if (!snap.exists()) {
+          box.innerHTML = `<div class="bg-red-50 border border-red-200 text-red-800 rounded-xl p-4 text-center font-bold">لم يتم العثور على متسابق بهذا الكود (${raw}). تأكد من كتابته بشكل صحيح.</div>`;
+          return;
+        }
+        const d = snap.data();
         const examReady = hasScheduledExam(d.examSchedule);
         const sheetUrl = `exam-sheet.html?code=${encodeURIComponent(d.code)}`;
 

@@ -53,6 +53,9 @@
             <button type="button" onclick="exportCSV()" class="bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow-sm">
               📥 تصدير شيت Excel / CSV
             </button>
+            <button type="button" id="sync-btn" onclick="syncPublicTable()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow-sm">
+              🔄 مزامنة الجدول العام
+            </button>
             <button type="button" onclick="logoutAdmin()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold text-sm px-4 py-2.5 rounded-xl">
               خروج
             </button>
@@ -156,7 +159,7 @@
   <!-- Firebase SDK -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import { getFirestore, collection, doc, updateDoc, deleteDoc, query, orderBy, onSnapshot, writeBatch } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    import { getFirestore, collection, doc, query, orderBy, onSnapshot, writeBatch } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
     const firebaseConfig = {
@@ -173,6 +176,19 @@
     const db = getFirestore(app);
     const auth = getAuth(app);
     const COL_NAME = "contestants_2027";
+    const LOOKUP_COL = "lookup_2027";
+    const NID_COL = "national_ids";
+
+    // حقول الجدول العام: نفس الحقول التي تعرضها خاصية الاستعلام فقط (بدون أي بيانات شخصية)
+    function buildLookupRecord(record) {
+      return {
+        code: record.code,
+        fullName: record.fullName,
+        level: record.level,
+        examSchedule: record.examSchedule || "",
+        resultScore: record.resultScore || ""
+      };
+    }
     let allContestants = [];
     let unsubscribeList = null;
     const selectedIds = new Set();
@@ -205,7 +221,7 @@
       getVisibleRowCheckboxes().forEach((cb) => {
         cb.checked = checked;
         if (checked) selectedIds.add(cb.dataset.id);
-        else selectedIds.delete(id);
+        else selectedIds.delete(cb.dataset.id);
       });
       updateSelectedCounter();
     };
@@ -245,13 +261,17 @@
       btn.textContent = "جاري تحديث المواعيد...";
 
       try {
-        const chunkSize = 400;
+        // كل متسابق = عمليتان (السجل + سجل الجدول العام) ⇒ ٢٠٠ متسابق في الـ batch = ٤٠٠ عملية كحد أقصى
+        const chunkSize = 200;
         for (let i = 0; i < idsToUpdate.length; i += chunkSize) {
           const batch = writeBatch(db);
           const slice = idsToUpdate.slice(i, i + chunkSize);
           slice.forEach(id => {
-            const ref = doc(db, COL_NAME, id);
-            batch.update(ref, { examSchedule: scheduleText });
+            batch.update(doc(db, COL_NAME, id), { examSchedule: scheduleText });
+            const item = allContestants.find(x => x.id === id);
+            if (item?.code) {
+              batch.set(doc(db, LOOKUP_COL, item.code), buildLookupRecord({ ...item, examSchedule: scheduleText }));
+            }
           });
           await batch.commit();
         }
@@ -470,7 +490,13 @@
       try {
         const examSchedule = document.getElementById(`sched-${id}`).value.trim();
         const resultScore = document.getElementById(`score-${id}`).value.trim();
-        await updateDoc(doc(db, COL_NAME, id), { examSchedule, resultScore });
+        const item = allContestants.find(x => x.id === id);
+        const batch = writeBatch(db);
+        batch.update(doc(db, COL_NAME, id), { examSchedule, resultScore });
+        if (item?.code) {
+          batch.set(doc(db, LOOKUP_COL, item.code), buildLookupRecord({ ...item, examSchedule, resultScore }));
+        }
+        await batch.commit();
         showToast("تم تحديث الموعد والنتيجة بنجاح");
       } catch (err) {
         showToast("فشل التحديث: " + err.message, true);
@@ -480,11 +506,54 @@
     window.deleteEntry = async (id, name) => {
       if (!confirm(`هل أنت متأكد من حذف بيانات المتسابق: ${name}؟`)) return;
       try {
+        const item = allContestants.find(x => x.id === id);
         selectedIds.delete(id);
-        await deleteDoc(doc(db, COL_NAME, id));
-        showToast("تم حذف المتسابق");
+        const batch = writeBatch(db);
+        batch.delete(doc(db, COL_NAME, id));
+        if (item?.code) batch.delete(doc(db, LOOKUP_COL, item.code));
+        if (item?.nationalId) batch.delete(doc(db, NID_COL, item.nationalId));
+        await batch.commit();
+        showToast("تم حذف المتسابق وسجله في الجدول العام");
       } catch (err) {
         showToast("فشل الحذف: " + err.message, true);
+      }
+    };
+
+    // مزامنة الجدول العام: تعبئة lookup_2027 و national_ids لكل السجلات القديمة على دفعات (٤٠٠ عملية كحد أقصى)
+    window.syncPublicTable = async () => {
+      if (!allContestants.length) {
+        showToast("لا توجد سجلات لمزامنتها", true);
+        return;
+      }
+      const btn = document.getElementById("sync-btn");
+      const originalLabel = btn ? btn.textContent : "";
+      if (btn) { btn.disabled = true; btn.textContent = "جاري المزامنة..."; }
+
+      let synced = 0;
+      let skipped = 0;
+      const chunkSize = 200; // ٢٠٠ متسابق = ٤٠٠ عملية في الـ batch
+
+      try {
+        for (let i = 0; i < allContestants.length; i += chunkSize) {
+          const slice = allContestants.slice(i, i + chunkSize);
+          const batch = writeBatch(db);
+          let inBatch = 0;
+          slice.forEach(c => {
+            if (!c.code) { skipped++; return; }
+            batch.set(doc(db, LOOKUP_COL, c.code), buildLookupRecord(c));
+            if (c.nationalId) batch.set(doc(db, NID_COL, c.nationalId), { code: c.code });
+            inBatch++;
+          });
+          if (!inBatch) continue;
+          await batch.commit();
+          synced += inBatch;
+          if (btn) btn.textContent = `جاري المزامنة... ${synced}`;
+        }
+        showToast(`تمت مزامنة ${synced} متسابق مع الجدول العام${skipped ? ` (تم تجاهل ${skipped} سجل بدون كود)` : ""}`);
+      } catch (err) {
+        showToast(`تعذر إكمال المزامنة: ${err.message} — تمت مزامنة ${synced} قبل التوقف`, true);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = originalLabel || "🔄 مزامنة الجدول العام"; }
       }
     };
 
@@ -516,4 +585,3 @@
   </script>
 </body>
 </html>
-```[cite: 2]
