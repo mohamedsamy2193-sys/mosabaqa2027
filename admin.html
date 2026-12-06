@@ -56,11 +56,17 @@
             <button type="button" id="sync-btn" onclick="syncPublicTable()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow-sm">
               🔄 مزامنة الجدول العام
             </button>
+            <button type="button" id="backfill-nid-btn" onclick="backfillNationalIds()" class="bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow-sm">
+              🩺 ترميم فهرس الأرقام القومية
+            </button>
             <button type="button" onclick="logoutAdmin()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold text-sm px-4 py-2.5 rounded-xl">
               خروج
             </button>
           </div>
         </div>
+
+        <!-- نتيجة ترميم فهرس الأرقام القومية -->
+        <div id="nid-backfill-result" class="hidden bg-white rounded-2xl shadow-sm border border-emerald-200 px-4 py-3 text-xs md:text-sm font-bold text-emerald-900 leading-relaxed"></div>
 
         <!-- فلاتر البحث والمستوى (محدّثة لتطابق المستويات المعتمدة) -->
         <div class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -79,6 +85,18 @@
             <option value="المستوى الثامن">المستوى الثامن — مواليد ٢٠١٧ (شفوي فقط • ٣ أجزاء حتى نهاية سورة المجادلة)</option>
           </select>
         </div>
+
+        <!-- مراجعة المتسابقين المكررين (نفس الرقم القومي) -->
+        <section id="dup-panel" class="hidden bg-white rounded-2xl shadow-md border-2 border-red-200 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-2">
+            <div>
+              <h3 class="text-sm md:text-base font-extrabold text-red-800">⚠️ متسابقون مكررون (نفس الرقم القومي)</h3>
+              <p class="text-xs text-gray-600">راجع كل مجموعة واحذف السجل الزائد. السجل الأقدم معلَّم بـ «الأصلي». لا يُحذف أي سجل تلقائياً.</p>
+            </div>
+            <span id="dup-count" class="bg-red-100 text-red-900 text-xs font-extrabold px-3 py-1.5 rounded-full"></span>
+          </div>
+          <div id="dup-list" class="space-y-3"></div>
+        </section>
 
         <!-- أداة توزيع المواعيد للمتسابقين المحددين (تحديد مفتوح بأي عدد) -->
         <div class="bg-amber-50/80 rounded-2xl shadow-sm border-2 border-amber-300 p-4 space-y-3">
@@ -159,7 +177,7 @@
   <!-- Firebase SDK -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import { getFirestore, collection, doc, query, orderBy, onSnapshot, writeBatch } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    import { getFirestore, collection, doc, getDoc, query, orderBy, onSnapshot, writeBatch } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
     const firebaseConfig = {
@@ -294,7 +312,11 @@
       timeZone: "Africa/Cairo",
       day: "numeric",
       month: "long",
-      year: "numeric",
+      year: "numeric"
+    });
+
+    const REG_TIME_FMT = new Intl.DateTimeFormat("ar-EG", {
+      timeZone: "Africa/Cairo",
       hour: "numeric",
       minute: "2-digit"
     });
@@ -321,11 +343,21 @@
       return null;
     }
 
-    function formatRegDateTime(value) {
+    function formatRegDate(value) {
       const d = toJsDate(value);
       if (!d) return "غير متاح";
       try {
         return REG_DATE_FMT.format(d);
+      } catch (e) {
+        return "غير متاح";
+      }
+    }
+
+    function formatRegTime(value) {
+      const d = toJsDate(value);
+      if (!d) return "غير متاح";
+      try {
+        return REG_TIME_FMT.format(d);
       } catch (e) {
         return "غير متاح";
       }
@@ -492,7 +524,8 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-gray-600">
               <div><strong>الرقم القومي:</strong> ${c.nationalId || "-"}</div>
               <div><strong>الهاتف:</strong> ${c.phone || "-"}</div>
-              <div><strong>تاريخ التسجيل:</strong> ${formatRegDateTime(c.createdAt)}</div>
+              <div><strong>تاريخ التسجيل:</strong> ${formatRegDate(c.createdAt)}</div>
+              <div><strong>وقت التسجيل:</strong> ${formatRegTime(c.createdAt)}</div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
@@ -527,6 +560,7 @@
       }).join("");
 
       updateSelectedCounter();
+      renderDuplicatePanel();
     };
 
     window.saveUpdates = async (id) => {
@@ -546,6 +580,153 @@
       }
     };
 
+    // تجميع المتسابقين حسب الرقم القومي (السجلات بدون رقم قومي تُستبعد من المقارنة)
+    function groupByNationalId() {
+      const groups = new Map();
+      allContestants.forEach(c => {
+        const nid = String(c.nationalId || "").trim();
+        if (!nid) return;
+        if (!groups.has(nid)) groups.set(nid, []);
+        groups.get(nid).push(c);
+      });
+      return groups;
+    }
+
+    function countDuplicateNationalIds() {
+      let n = 0;
+      groupByNationalId().forEach(list => { if (list.length > 1) n += 1; });
+      return n;
+    }
+
+    function compareByCreatedAt(a, b) {
+      const da = toJsDate(a.createdAt);
+      const db2 = toJsDate(b.createdAt);
+      if (!da && !db2) return 0;
+      if (!da) return 1;
+      if (!db2) return -1;
+      return da - db2;
+    }
+
+    // لوحة مراجعة المكررين: عرض فقط، ولا تحذف شيئاً من تلقاء نفسها
+    window.renderDuplicatePanel = () => {
+      const panel = document.getElementById("dup-panel");
+      const list = document.getElementById("dup-list");
+      const countEl = document.getElementById("dup-count");
+      if (!panel || !list) return;
+
+      const groups = [];
+      groupByNationalId().forEach((records, nid) => {
+        if (records.length > 1) groups.push({ nid, records: records.slice().sort(compareByCreatedAt) });
+      });
+
+      if (!groups.length) {
+        panel.classList.add("hidden");
+        list.innerHTML = "";
+        if (countEl) countEl.textContent = "";
+        return;
+      }
+
+      groups.sort((x, y) => compareByCreatedAt(x.records[0], y.records[0]));
+      const totalRecords = groups.reduce((sum, g) => sum + g.records.length, 0);
+      if (countEl) countEl.textContent = `${toArabicDigits(groups.length)} مجموعة · ${toArabicDigits(totalRecords)} سجل`;
+
+      list.innerHTML = groups.map(g => `
+        <div class="rounded-xl border border-red-100 bg-red-50 p-3 space-y-2">
+          <div class="text-xs font-extrabold text-red-900">الرقم القومي: <span dir="ltr">${g.nid}</span></div>
+          <div class="space-y-2">
+            ${g.records.map((c, idx) => `
+              <div class="flex flex-wrap items-center justify-between gap-2 bg-white rounded-lg border border-gray-200 px-3 py-2">
+                <div class="text-xs space-y-0.5">
+                  <div class="font-extrabold text-gray-900 text-sm">
+                    ${c.fullName}
+                    ${idx === 0 ? `<span class="bg-emerald-100 text-emerald-900 font-extrabold text-[10px] px-2 py-0.5 rounded-full align-middle">الأصلي</span>` : ``}
+                  </div>
+                  <div class="text-gray-600 font-bold">الكود: <span dir="ltr">${c.code}</span> · ${c.level}</div>
+                  <div class="text-gray-500 font-semibold">تاريخ التسجيل: ${formatRegDate(c.createdAt)} · وقت التسجيل: ${formatRegTime(c.createdAt)}</div>
+                </div>
+                <button type="button" onclick="deleteEntry('${c.id}', '${c.fullName}')" class="bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold px-3 py-2 rounded-lg border border-red-200">
+                  حذف
+                </button>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+      panel.classList.remove("hidden");
+    };
+
+    // ترميم فهرس national_ids للسجلات القديمة: يُنشئ فقط ما هو غير موجود، ولا يلمس أي سجل قائم
+    window.backfillNationalIds = async () => {
+      if (!allContestants.length) {
+        showToast("لا توجد سجلات لترميمها", true);
+        return;
+      }
+      if (!confirm("سيتم إنشاء سجل في فهرس الأرقام القومية لكل متسابق لا يملك سجلاً، دون المساس بأي سجل موجود. هل تريد المتابعة؟")) return;
+
+      const btn = document.getElementById("backfill-nid-btn");
+      const box = document.getElementById("nid-backfill-result");
+      const originalLabel = btn ? btn.textContent : "";
+      if (btn) { btn.disabled = true; btn.textContent = "جاري الترميم..."; }
+      if (box) box.classList.add("hidden");
+
+      let added = 0;
+      let existed = 0;
+      let skipped = 0;
+      try {
+        // رقم قومي واحد = سجل واحد في الفهرس، ونربطه بالأقدم (الأصلي) لو الرقم متكرر
+        const byNid = new Map();
+        let withNidCount = 0;
+        allContestants.forEach(c => {
+          const nid = String(c.nationalId || "").trim();
+          if (!nid) return;
+          withNidCount += 1;
+          const current = byNid.get(nid);
+          if (!current || compareByCreatedAt(c, current) < 0) byNid.set(nid, c);
+        });
+        skipped = allContestants.length - withNidCount;
+        const dupCount = countDuplicateNationalIds();
+        const uniqueNids = Array.from(byNid.entries());
+
+        const chunkSize = 50;
+        for (let i = 0; i < uniqueNids.length; i += chunkSize) {
+          const slice = uniqueNids.slice(i, i + chunkSize);
+          const checks = await Promise.all(slice.map(async ([nid, oldest]) => {
+            const snap = await getDoc(doc(db, NID_COL, nid));
+            return { nid, oldest, exists: snap.exists() };
+          }));
+
+          const toCreate = checks.filter(x => !x.exists);
+          existed += checks.filter(x => x.exists).length;
+
+          for (let j = 0; j < toCreate.length; j += 400) {
+            const batch = writeBatch(db);
+            toCreate.slice(j, j + 400).forEach(x => {
+              batch.set(doc(db, NID_COL, x.nid), { code: x.oldest.code });
+            });
+            await batch.commit();
+          }
+          added += toCreate.length;
+          if (btn) btn.textContent = `جاري الترميم... (${toArabicDigits(i + slice.length)} / ${toArabicDigits(uniqueNids.length)})`;
+        }
+
+        const summary =
+          `تم ترميم فهرس الأرقام القومية: أُضيف ${toArabicDigits(added)} سجل جديد، ` +
+          `${toArabicDigits(existed)} سجل كان موجوداً مسبقاً (لم يُعدّل)، ` +
+          `والأرقام القومية المرتبطة بأكثر من متسابق: ${toArabicDigits(dupCount)}` +
+          (skipped ? `، وسجلات بدون رقم قومي لم تُفهرس: ${toArabicDigits(skipped)}` : ``) + `.`;
+
+        if (box) {
+          box.textContent = summary;
+          box.classList.remove("hidden");
+        }
+        showToast("تم ترميم فهرس الأرقام القومية");
+      } catch (err) {
+        showToast("تعذر ترميم الفهرس: " + err.message, true);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = originalLabel || "🩺 ترميم فهرس الأرقام القومية"; }
+      }
+    };
+
     window.deleteEntry = async (id, name) => {
       if (!confirm(`هل أنت متأكد من حذف بيانات المتسابق: ${name}؟`)) return;
       try {
@@ -554,7 +735,16 @@
         const batch = writeBatch(db);
         batch.delete(doc(db, COL_NAME, id));
         if (item?.code) batch.delete(doc(db, LOOKUP_COL, item.code));
-        if (item?.nationalId) batch.delete(doc(db, NID_COL, item.nationalId));
+        if (item?.nationalId) {
+          // لو في متسابق تاني بنفس الرقم القومي، الفهرس يفضل موجود ويشاور على الباقي بدل ما يتمسح
+          const nid = String(item.nationalId).trim();
+          const survivor = allContestants.find(x => x.id !== id && String(x.nationalId || "").trim() === nid);
+          if (survivor) {
+            batch.set(doc(db, NID_COL, nid), { code: survivor.code });
+          } else {
+            batch.delete(doc(db, NID_COL, nid));
+          }
+        }
         await batch.commit();
         showToast("تم حذف المتسابق وسجله في الجدول العام");
       } catch (err) {
@@ -605,7 +795,7 @@
         showToast("لا توجد بيانات لتصديرها", true);
         return;
       }
-      const headers = ["الكود", "الاسم الكامل", "الرقم القومي", "الهاتف", "المستوى", "حالة شهادة الميلاد", "موعد الاختبار", "النتيجة", "تاريخ التسجيل"];
+      const headers = ["الكود", "الاسم الكامل", "الرقم القومي", "الهاتف", "المستوى", "حالة شهادة الميلاد", "موعد الاختبار", "النتيجة", "تاريخ التسجيل", "وقت التسجيل"];
       const rows = allContestants.map(c => [
         c.code,
         c.fullName,
@@ -615,7 +805,8 @@
         c.birthCertImage ? "مرفقة" : "غير مرفقة",
         c.examSchedule || "",
         c.resultScore || "",
-        formatRegDateTime(c.createdAt)
+        formatRegDate(c.createdAt),
+        formatRegTime(c.createdAt)
       ]);
       const csvContent = "\uFEFF" + [headers, ...rows].map(e => e.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
       const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
