@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مسابقة لجنة الزكاة في حفظ القرآن الكريم - محلة سبك ١٤٤٧ هـ - ٢٠٢٧ م</title>
+  <title>مسابقة لجنة الزكاة في حفظ القرآن الكريم - محلة سبك ١٤٤٨ هـ - ٢٠٢٧ م</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -237,7 +237,7 @@
     <div class="hdr">
       <button type="button" class="brand" onclick="showView('home')">
         <img src="logo.png" alt="شعار لجنة الزكاة بمحلة سبك" onerror="this.style.display='none'" />
-        <span><b>مسابقة لجنة الزكاة في حفظ القرآن الكريم</b><small>محلة سبك · ١٤٤٧ هـ - ٢٠٢٧ م</small></span>
+        <span><b>مسابقة لجنة الزكاة في حفظ القرآن الكريم</b><small>محلة سبك · ١٤٤٨ هـ - ٢٠٢٧ م</small></span>
       </button>
       <nav class="nav" id="main-nav">
         <button type="button" data-nav="home" class="on" onclick="showView('home')">الرئيسية</button>
@@ -256,7 +256,7 @@
   <div id="view-home">
     <section class="hero">
       <div class="wrap">
-        <span class="badge"><i></i>تعلن لجنة الزكاة بمحلة سبك عن بدء فعاليات المسابقة السنوية ١٤٤٧ هـ - ٢٠٢٧ م</span>
+        <span class="badge"><i></i>تعلن لجنة الزكاة بمحلة سبك عن بدء فعاليات المسابقة السنوية ١٤٤٨ هـ - ٢٠٢٧ م</span>
         <h1>المسابقة السنوية لحفظ القرآن الكريم <span>الخاصة بلجنة الزكاة بمحلة سبك</span></h1>
         <div class="slider" id="slider" aria-roledescription="carousel">
           <div class="slides" id="slides"></div>
@@ -362,7 +362,7 @@
   <div id="view-register" hidden>
     <div class="subbar"><div class="in">
       <button type="button" class="back" aria-label="رجوع" onclick="showView('home')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
-      <div><b>التسجيل في المسابقة</b><small>١٤٤٧ هـ - ٢٠٢٧ م</small></div>
+      <div><b>التسجيل في المسابقة</b><small>١٤٤٨ هـ - ٢٠٢٧ م</small></div>
     </div></div>
     <div class="formwrap">
       <div class="note anim-fade-up" style="margin:0 0 10px">التقديم متاح لأبناء قرية محلة سبك</div>
@@ -373,7 +373,7 @@
           <div class="bg-white rounded-2xl shadow-md border border-emerald-100 p-5 md:p-7">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-100 pb-3 mb-5">
               <h2 class="text-lg md:text-xl font-extrabold text-emerald-900">
-                استمارة تسجيل متسابق جديد (١٤٤٧ هـ - ٢٠٢٧ م) — لجنة الزكاة بمحلة سبك
+                استمارة تسجيل متسابق جديد (١٤٤٨ هـ - ٢٠٢٧ م) — لجنة الزكاة بمحلة سبك
               </h2>
             </div>
 
@@ -456,6 +456,7 @@
           </div>
           <h3 id="res-name" class="text-xl font-extrabold text-gray-900"></h3>
           <p id="res-level" class="text-sm font-bold text-emerald-700"></p>
+          <p id="res-date" class="text-xs font-bold text-gray-600"></p>
 
           <div class="bg-emerald-50 border-2 border-dashed border-emerald-500 rounded-2xl p-4 max-w-sm mx-auto">
             <p class="text-xs font-bold text-gray-600 mb-1">كود المتسابق الخاص بك (احتفظ به للاستعلام)</p>
@@ -516,7 +517,7 @@
   <footer>
     <div class="foot">
       لجنة الزكاة بمحلة سبك — المشهرة برقم (٤٦٨) لسنة ١٩٩٦<br/>
-      مسابقة لجنة الزكاة في حفظ القرآن الكريم، محلة سبك، ١٤٤٧ هـ - ٢٠٢٧ م
+      مسابقة لجنة الزكاة في حفظ القرآن الكريم، محلة سبك، ١٤٤٨ هـ - ٢٠٢٧ م
       <div class="copy">© ٢٠٢٧ لجنة الزكاة بمحلة سبك</div>
     </div>
   </footer>
@@ -880,6 +881,26 @@
       return clean.startsWith('0') ? '2' + clean : clean;
     }
 
+    // تاريخ ووقت التسجيل بتوقيت القاهرة — يُحسب من ساعة الجهاز لحظة الحفظ (بدون قراءة السجل من Firestore)
+    const REG_DATE_FMT = new Intl.DateTimeFormat("ar-EG", {
+      timeZone: "Africa/Cairo",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      hour: "numeric",
+      minute: "2-digit"
+    });
+
+    function formatRegDateTime(date) {
+      const d = date instanceof Date ? date : new Date(date);
+      if (isNaN(d.getTime())) return "";
+      try {
+        return REG_DATE_FMT.format(d);
+      } catch (e) {
+        return "";
+      }
+    }
+
     function hasScheduledExam(scheduleText) {
       const s = (scheduleText || "").trim();
       if (!s) return false;
@@ -1032,15 +1053,20 @@
         batch.set(nidRef, { code });
         await batch.commit();
 
+        const registeredAt = new Date();
+        const regDateTimeText = formatRegDateTime(registeredAt);
+
         document.getElementById("res-name").textContent = fullName;
         document.getElementById("res-level").textContent = level;
         document.getElementById("res-code").textContent = code;
+        document.getElementById("res-date").textContent = regDateTimeText ? `تاريخ التسجيل: ${regDateTimeText}` : "";
 
         const waText = encodeURIComponent(
           `السلام عليكم ورحمة الله وبركاته\n` +
           `تم تسجيل المتسابق: *${fullName}*\n` +
-          `في المسابقة السنوية لحفظ القرآن الكريم - لجنة الزكاة بمحلة سبك (١٤٤٧ هـ - ٢٠٢٧ م)\n` +
+          `في المسابقة السنوية لحفظ القرآن الكريم - لجنة الزكاة بمحلة سبك (١٤٤٨ هـ - ٢٠٢٧ م)\n` +
           `المستوى: ${level}\n` +
+          (regDateTimeText ? `تاريخ التسجيل: ${regDateTimeText}\n` : ``) +
           `كود المتسابق: *${code}*\n` +
           `(يرجى الاحتفاظ بالكود للاستعلام به عن استمارة المتسابق ومعرفة النتيجة بعد ظهورها)`
         );

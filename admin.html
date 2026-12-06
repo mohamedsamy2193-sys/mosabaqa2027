@@ -289,6 +289,48 @@
       return clean.startsWith('0') ? '2' + clean : clean;
     }
 
+    // تاريخ ووقت التسجيل بتوقيت القاهرة — يقبل Firestore Timestamp أو Date أو {seconds}، ويرجع نصاً محايداً لو القيمة غير متاحة
+    const REG_DATE_FMT = new Intl.DateTimeFormat("ar-EG", {
+      timeZone: "Africa/Cairo",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      hour: "numeric",
+      minute: "2-digit"
+    });
+
+    function toJsDate(value) {
+      if (!value) return null;
+      if (typeof value.toDate === "function") {
+        try {
+          const d = value.toDate();
+          return isNaN(d.getTime()) ? null : d;
+        } catch (e) {
+          return null;
+        }
+      }
+      if (value instanceof Date) return isNaN(value.getTime()) ? null : value;
+      if (typeof value === "object" && typeof value.seconds === "number") {
+        const d = new Date(value.seconds * 1000 + Math.floor((value.nanoseconds || 0) / 1e6));
+        return isNaN(d.getTime()) ? null : d;
+      }
+      if (typeof value === "number" || typeof value === "string") {
+        const d = new Date(value);
+        return isNaN(d.getTime()) ? null : d;
+      }
+      return null;
+    }
+
+    function formatRegDateTime(value) {
+      const d = toJsDate(value);
+      if (!d) return "غير متاح";
+      try {
+        return REG_DATE_FMT.format(d);
+      } catch (e) {
+        return "غير متاح";
+      }
+    }
+
     document.getElementById("admin-login-box").addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("login-btn");
@@ -450,6 +492,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-gray-600">
               <div><strong>الرقم القومي:</strong> ${c.nationalId || "-"}</div>
               <div><strong>الهاتف:</strong> ${c.phone || "-"}</div>
+              <div><strong>تاريخ التسجيل:</strong> ${formatRegDateTime(c.createdAt)}</div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
@@ -562,7 +605,7 @@
         showToast("لا توجد بيانات لتصديرها", true);
         return;
       }
-      const headers = ["الكود", "الاسم الكامل", "الرقم القومي", "الهاتف", "المستوى", "حالة شهادة الميلاد", "موعد الاختبار", "النتيجة"];
+      const headers = ["الكود", "الاسم الكامل", "الرقم القومي", "الهاتف", "المستوى", "حالة شهادة الميلاد", "موعد الاختبار", "النتيجة", "تاريخ التسجيل"];
       const rows = allContestants.map(c => [
         c.code,
         c.fullName,
@@ -571,7 +614,8 @@
         c.level,
         c.birthCertImage ? "مرفقة" : "غير مرفقة",
         c.examSchedule || "",
-        c.resultScore || ""
+        c.resultScore || "",
+        formatRegDateTime(c.createdAt)
       ]);
       const csvContent = "\uFEFF" + [headers, ...rows].map(e => e.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
       const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
