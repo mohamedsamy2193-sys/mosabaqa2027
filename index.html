@@ -229,6 +229,13 @@
         transition: none !important;
       }
     }
+    /* ===== إضافة: تلاوة خلفية + زر كتم في ركن الصفحة (لا تمسّ تنسيق الصفحة) ===== */
+    #quran-audio{position:absolute;width:0;height:0;opacity:0;pointer-events:none;overflow:hidden}
+    #quran-mute{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:45;width:38px;height:38px;margin:0;padding:0;border-radius:50%;border:1px solid rgba(217,180,94,.55);background:rgba(10,33,24,.8);color:var(--gold);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.32);opacity:.88;-webkit-tap-highlight-color:transparent;transition:opacity .2s ease,border-color .2s ease,background-color .2s ease,transform .2s ease}
+    #quran-mute:hover{opacity:1;border-color:var(--gold);background:rgba(14,42,32,.94)}
+    #quran-mute:active{transform:scale(.94)}
+    #quran-mute:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+    #quran-mute svg{width:18px;height:18px;display:block}
   </style>
 </head>
 <body>
@@ -534,6 +541,13 @@
 
   <!-- إشعار منبثق -->
   <div id="toast" class="fixed bottom-4 left-4 right-4 max-w-md mx-auto hidden p-4 rounded-xl shadow-xl text-white font-bold text-sm text-center z-50 transition"></div>
+
+  <!-- إضافة: مشغّل التلاوة الخلفية وزر الكتم (خارج تدفق الصفحة تماماً) -->
+  <audio id="quran-audio" src="quran.mp3" preload="none" loop playsinline></audio>
+  <button type="button" id="quran-mute" aria-label="كتم التلاوة" data-state="on" title="كتم التلاوة">
+    <svg data-qicon="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+    <svg data-qicon="off" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9 5 6"/><path d="m21 9-5 6"/></svg>
+  </button>
 
   <!-- Firebase SDK -->
   <script type="module">
@@ -951,7 +965,20 @@
       throw new Error("حجم الصورة كبير جداً حتى بعد الضغط؛ يرجى اختيار صورة أبسط أو أصغر.");
     }
 
+    // قفل منع التكرار: أي دوسة تانية أثناء الحفظ بتترفض، والفلاج بيتفك في finally على كل المسارات
+    let registrationInFlight = false;
+
     window.submitRegistration = async () => {
+      if (registrationInFlight) return;
+      registrationInFlight = true;
+      try {
+        await runRegistration();
+      } finally {
+        registrationInFlight = false;
+      }
+    };
+
+    async function runRegistration() {
       if (Date.now() > REG_END_MS) {
         showToast("انتهت فترة التسجيل المحددة (حتى ٣١/١٢/٢٠٢٦)", true);
         return;
@@ -1089,7 +1116,7 @@
         btn.disabled = false;
         btn.textContent = "تأكيد التسجيل واستخراج الكود";
       }
-    };
+    }
 
     window.copyCode = async () => {
       const code = document.getElementById("res-code").textContent.trim();
@@ -1251,6 +1278,73 @@
       items.forEach(el => observer.observe(el));
     })();
   </script>
+  <script>
+    /* إضافة: تلاوة خلفية تبدأ من أول تفاعل مع الصفحة + زر كتم/إلغاء كتم.
+       لا تلمس النموذج ولا التحقق ولا فايربيس ولا أي نص أو تنسيق آخر. */
+    (function () {
+      var audio = document.getElementById('quran-audio');
+      var btn = document.getElementById('quran-mute');
+      if (!audio || !btn) return;
+
+      var started = false, muted = false, failed = false, played = false;
+      var iconOn = btn.querySelector('[data-qicon="on"]');
+      var iconOff = btn.querySelector('[data-qicon="off"]');
+      var EVENTS = ['pointerdown', 'touchstart', 'keydown'];
+
+      function paint() {
+        var label = muted ? 'إلغاء كتم التلاوة' : 'كتم التلاوة';
+        btn.setAttribute('data-state', muted ? 'off' : 'on');
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('title', label);
+        /* أيقونة SVG لا تدعم خاصية hidden، لذلك نستخدم الخاصية في الوسم */
+        if (iconOn) { if (muted) iconOn.setAttribute('hidden', ''); else iconOn.removeAttribute('hidden'); }
+        if (iconOff) { if (muted) iconOff.removeAttribute('hidden'); else iconOff.setAttribute('hidden', ''); }
+      }
+
+      function detach() {
+        for (var i = 0; i < EVENTS.length; i++) {
+          document.removeEventListener(EVENTS[i], firstTouch, true);
+        }
+      }
+
+      function start() {
+        try {
+          audio.muted = false;
+          var p = audio.play();
+          played = true;
+          if (p && typeof p.catch === 'function') {
+            p.catch(function () { failed = true; }); /* فشل صامت */
+          }
+        } catch (e) { failed = true; }
+      }
+
+      function firstTouch() {
+        if (started) { detach(); return; }
+        started = true;
+        detach();
+        if (muted || failed) return;
+        start();
+      }
+
+      audio.addEventListener('error', function () { failed = true; }, true);
+      audio.muted = false;
+      paint();
+
+      btn.addEventListener('click', function () {
+        muted = !muted;
+        audio.muted = muted;
+        if (muted) {
+          try { audio.pause(); } catch (e) {}      /* الكتم يوقفها فعلياً */
+        } else if (played && !failed) {
+          start();                                  /* إلغاء الكتم يستأنف من حيث توقفت */
+        }
+        paint();
+      });
+
+      for (var i = 0; i < EVENTS.length; i++) {
+        document.addEventListener(EVENTS[i], firstTouch, true);
+      }
+    })();
+  </script>
 </body>
 </html>
-```[cite: 2]
