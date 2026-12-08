@@ -229,13 +229,41 @@
         transition: none !important;
       }
     }
-    /* ===== إضافة: تلاوة خلفية + زر كتم في ركن الصفحة (لا تمسّ تنسيق الصفحة) ===== */
+    /* ===== إضافة: تلاوة خلفية + زر تشغيل/إيقاف ظاهر في ركن الصفحة (لا تمسّ تنسيق الصفحة) ===== */
     #quran-audio{position:absolute;width:0;height:0;opacity:0;pointer-events:none;overflow:hidden}
-    #quran-mute{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:45;width:38px;height:38px;margin:0;padding:0;border-radius:50%;border:1px solid rgba(217,180,94,.55);background:rgba(10,33,24,.8);color:var(--gold);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.32);opacity:.88;-webkit-tap-highlight-color:transparent;transition:opacity .2s ease,border-color .2s ease,background-color .2s ease,transform .2s ease}
-    #quran-mute:hover{opacity:1;border-color:var(--gold);background:rgba(14,42,32,.94)}
-    #quran-mute:active{transform:scale(.94)}
-    #quran-mute:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-    #quran-mute svg{width:18px;height:18px;display:block}
+    body{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+    #quran-mute{position:fixed;left:0;right:0;bottom:0;z-index:45;width:100%;height:calc(40px + env(safe-area-inset-bottom,0px));margin:0;padding:0 12px env(safe-area-inset-bottom,0px);gap:8px;border:0;border-top:1px solid rgba(217,180,94,.6);border-radius:0;background:rgba(6,23,15,.97);color:var(--cream);font-size:13.5px;font-weight:700;line-height:1;white-space:nowrap;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background-color .2s ease}
+    #quran-mute:hover{background:rgba(14,42,32,.99)}
+    #quran-mute:active{background:rgba(20,52,40,.99)}
+    #quran-mute:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
+    #quran-mute svg{width:18px;height:18px;display:block;color:var(--gold);flex:0 0 18px}
+    #quran-mute svg[hidden]{display:none}
+    /* ===== كارت إحصائيات التسجيل: يظهر فقط عند وجود مستند العدّاد العام ===== */
+    .stats-card{margin:0 0 12px;border:1px solid rgba(217,180,94,.42);border-radius:14px;background:linear-gradient(180deg,rgba(16,60,41,.92),rgba(10,33,24,.92));padding:10px 12px 11px;box-shadow:0 12px 26px -18px rgba(0,0,0,.9)}
+    .stats-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .stats-hd{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px}
+    .stats-lbl{flex:0 1 auto;min-width:0;font-size:12.5px;font-weight:700;color:var(--cream);line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .stats-legend{flex:0 0 auto;display:flex;gap:8px}
+    .stats-legend i{font-style:normal;font-size:10.5px;font-weight:700;color:var(--muted);display:inline-flex;align-items:center;gap:3px}
+    .stats-legend i:before{content:"";width:7px;height:7px;border-radius:50%;display:inline-block}
+    .stats-legend .lg-m:before{background:#e6c47c}
+    .stats-legend .lg-f:before{background:#e9a0b4}
+    .stats-tot{display:flex;align-items:baseline;gap:5px;color:var(--gold);flex:0 0 auto}
+    .stats-tot b{font-size:24px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+    .stats-tot small{font-size:11px;font-weight:700;color:var(--muted)}
+    .stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:8px;padding-top:8px;border-top:1px solid rgba(217,180,94,.2)}
+    .stats-cell{background:rgba(244,238,220,.05);border:1px solid rgba(244,238,220,.1);border-radius:9px;padding:4px 7px 5px;min-width:0;overflow:hidden}
+    .stats-lv{display:block;font-size:10px;font-weight:700;color:var(--muted);line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .stats-nums{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-top:1px}
+    .stats-nums b{font-size:13.5px;font-weight:800;line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .stats-nums .stats-m{color:#e6c47c}
+    .stats-nums .stats-f{color:#e9a0b4}
+    .stats-bar{display:flex;height:3px;border-radius:2px;background:rgba(244,238,220,.13);margin-top:4px;overflow:hidden}
+    .stats-bar span{display:block;height:100%}
+    .stats-bar .fm{background:#e6c47c}
+    .stats-bar .ff{background:#e9a0b4}
+    .stats-cell.zero .stats-nums b{color:rgba(244,238,220,.4)}
+    .stats-cell.zero .stats-bar span{opacity:.4}
   </style>
 </head>
 <body>
@@ -374,6 +402,17 @@
     <div class="formwrap">
       <div class="note anim-fade-up" style="margin:0 0 10px">التقديم متاح لأبناء قرية محلة سبك</div>
       <div class="note anim-fade-up" style="margin:0 0 10px;animation-delay:0.08s">يرجى الاحتفاظ بكود المتسابق بعد التسجيل للاستعلام به عن استمارة المتسابق ومعرفة النتيجة بعد ظهورها</div>
+      <!-- كارت إحصائيات المسابقة: لا يظهر إطلاقاً إلا إذا كان مستند العدّاد العام موجوداً ومقروءاً -->
+      <div id="stats-card" class="stats-card" hidden>
+        <div class="stats-top">
+          <div class="stats-hd">
+            <span class="stats-lbl">المسجلون حتى الآن</span>
+            <span class="stats-legend"><i class="lg-m">ذكر</i><i class="lg-f">أنثى</i></span>
+          </div>
+          <div class="stats-tot"><b id="stats-total">0</b><small>متسابق</small></div>
+        </div>
+        <div class="stats-grid" id="stats-grid"></div>
+      </div>
       <section id="section-register" class="space-y-6">
         <div id="intro-view" hidden></div>
         <div id="registration-form-view" class="hidden space-y-6 anim-fade-up">
@@ -544,15 +583,16 @@
 
   <!-- إضافة: مشغّل التلاوة الخلفية وزر الكتم (خارج تدفق الصفحة تماماً) -->
   <audio id="quran-audio" src="quran.mp3" preload="none" loop playsinline></audio>
-  <button type="button" id="quran-mute" aria-label="كتم التلاوة" data-state="on" title="كتم التلاوة">
-    <svg data-qicon="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
-    <svg data-qicon="off" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9 5 6"/><path d="m21 9-5 6"/></svg>
+  <button type="button" id="quran-mute" aria-label="تشغيل التلاوة" data-state="off" title="تشغيل التلاوة">
+    <svg data-qicon="on" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+    <svg data-qicon="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9 5 6"/><path d="m21 9-5 6"/></svg>
+    <span id="quran-label">تشغيل التلاوة</span>
   </button>
 
   <!-- Firebase SDK -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import { getFirestore, collection, doc, getDoc, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    import { getFirestore, collection, doc, getDoc, writeBatch, serverTimestamp, increment } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDNeDaIjSi6YQNONboi7V3JCjB4TUu6TOw",
@@ -623,6 +663,109 @@
         maxBirthYear: 2017
       }
     ];
+
+    /* ===== إحصائيات التسجيل =====
+       قراءة قوائم المتسابقين مرفوضة للزوار (قواعد فايرستور)، ولذلك نقرأ مستنداً عاماً واحداً فقط:
+       stats/contestants = { total, levels: { mz, l1..l8 : { m, f } } }
+       وهذا المستند يُحدَّث داخل نفس دفعة التسجيل، فلا يمكن أن ينحرف عن عدد السجلات الحقيقي. */
+    const STATS_COL = "stats";
+    const STATS_DOC = "contestants";
+    const statsRef = doc(db, STATS_COL, STATS_DOC);
+
+    // مفاتيح المستويات داخل مستند العدّاد (نفس ترتيب ALL_LEVELS)
+    const LEVEL_STATS = [
+      { key: "mz", short: "المتميز" },
+      { key: "l1", short: "الأول" },
+      { key: "l2", short: "الثاني" },
+      { key: "l3", short: "الثالث" },
+      { key: "l4", short: "الرابع" },
+      { key: "l5", short: "الخامس" },
+      { key: "l6", short: "السادس" },
+      { key: "l7", short: "السابع" },
+      { key: "l8", short: "الثامن" }
+    ];
+
+    function levelStatIndex(levelValue) {
+      const i = ALL_LEVELS.findIndex(l => l.value === levelValue);
+      return i >= 0 && i < LEVEL_STATS.length ? i : -1;
+    }
+
+    // الجنس من الرقم القومي: الرقم الثالث عشر فردي = ذكر، زوجي = أنثى. غير ذلك = غير معروف
+    function genderFromNationalId(rawNid) {
+      const nid = normalizeDigitsToAscii(rawNid).replace(/\D/g, "");
+      if (!/^\d{14}$/.test(nid)) return "";
+      return Number(nid.charAt(12)) % 2 === 1 ? "m" : "f";
+    }
+
+    let statsData = null; // { total, levels } بعد قراءة ناجحة، وnull يعني: لا كارت
+
+    function statsNum(v) {
+      const n = Number(v);
+      return Number.isFinite(n) && n > 0 ? Math.round(n) : 0;
+    }
+
+    function fmtStat(n) {
+      return statsNum(n).toLocaleString("en-US");
+    }
+
+    function renderStatsCard() {
+      const cardEl = document.getElementById("stats-card");
+      const grid = document.getElementById("stats-grid");
+      const totalEl = document.getElementById("stats-total");
+      if (!cardEl || !grid || !totalEl || !statsData) return;
+      const levels = statsData.levels || {};
+      const rows = LEVEL_STATS.map(l => {
+        const v = (levels[l.key] && typeof levels[l.key] === "object") ? levels[l.key] : {};
+        const m = statsNum(v.m), f = statsNum(v.f);
+        return { short: l.short, m, f, t: m + f };
+      });
+      const max = Math.max(1, ...rows.map(r => r.t));
+      const classified = rows.reduce((sum, r) => sum + r.t, 0);
+      grid.innerHTML = rows.map(r => `
+        <div class="stats-cell${r.t ? "" : " zero"}">
+          <span class="stats-lv">${r.short}</span>
+          <div class="stats-nums">
+            <b class="stats-m">${fmtStat(r.m)}</b>
+            <b class="stats-f">${fmtStat(r.f)}</b>
+          </div>
+          <span class="stats-bar"><span class="fm" style="width:${(r.m / max) * 100}%"></span><span class="ff" style="width:${(r.f / max) * 100}%"></span></span>
+        </div>`).join("");
+      grid.hidden = classified === 0;
+      totalEl.textContent = fmtStat(statsData.total);
+      cardEl.hidden = false;
+    }
+
+    // قراءة واحدة لمستند العدّاد. أي فشل أو غياب = لا كارت (بدون أصفار ولا رسالة خطأ)
+    async function loadStatsCard() {
+      try {
+        const snap = await getDoc(statsRef);
+        if (!snap.exists()) return;
+        const d = snap.data() || {};
+        const total = Number(d.total);
+        if (!Number.isFinite(total)) return;
+        statsData = { total, levels: (d.levels && typeof d.levels === "object") ? d.levels : {} };
+        renderStatsCard();
+      } catch (e) {
+        statsData = null;
+      }
+    }
+
+    // بعد نجاح الدفعة: نحدّث الأرقام محلياً حتى يرى المتسابق النتيجة فوراً (بدون قراءة إضافية)
+    function bumpStatsLocal(levelValue, gender) {
+      if (!statsData) return;
+      statsData.total = statsNum(statsData.total) + 1;
+      const i = levelStatIndex(levelValue);
+      if (i >= 0) {
+        const key = LEVEL_STATS[i].key;
+        const bucket = (statsData.levels[key] && typeof statsData.levels[key] === "object") ? statsData.levels[key] : {};
+        const g = gender === "f" ? "f" : "m";
+        bucket[g] = statsNum(bucket[g]) + 1;
+        statsData.levels[key] = bucket;
+      }
+      renderStatsCard();
+    }
+
+    loadStatsCard();
 
     function normalizeDigitsToAscii(str) {
       const arabicMap = { "٠": "0", "١": "1", "٢": "2", "٣": "3", "٤": "4", "٥": "5", "٦": "6", "٧": "7", "٨": "8", "٩": "9" };
@@ -1078,7 +1221,26 @@
         batch.set(contestantRef, payload);
         batch.set(doc(db, LOOKUP_COL, code), buildLookupRecord(payload));
         batch.set(nidRef, { code });
+
+        // عدّاد الإحصائيات: داخل نفس الدفعة، فيستحيل أن ينحرف عن تسجيل ناجح.
+        // لا نكتبه إطلاقاً إن لم يكن مستند العدّاد موجوداً (حتى لا يتعطل التسجيل قبل تهيئته).
+        const gender = genderFromNationalId(nationalId);
+        const lvIdx = levelStatIndex(level);
+        if (!statsData && lvIdx >= 0) { try { await loadStatsCard(); } catch (e) {} }
+        if (statsData && lvIdx >= 0 && gender) {
+          const lvKey = LEVEL_STATS[lvIdx].key;
+          batch.update(statsRef, {
+            total: increment(1),
+            [`levels.${lvKey}.${gender}`]: increment(1),
+            lastId: contestantRef.id,
+            lastLevel: lvKey,
+            lastGender: gender,
+            lastCode: code,
+            updatedAt: serverTimestamp()
+          });
+        }
         await batch.commit();
+        if (statsData && lvIdx >= 0 && gender) bumpStatsLocal(level, gender);
 
         const registeredAt = new Date();
         const regDateTimeText = formatRegDateTime(registeredAt);
@@ -1279,71 +1441,82 @@
     })();
   </script>
   <script>
-    /* إضافة: تلاوة خلفية تبدأ من أول تفاعل مع الصفحة + زر كتم/إلغاء كتم.
-       لا تلمس النموذج ولا التحقق ولا فايربيس ولا أي نص أو تنسيق آخر. */
+    /* إضافة: تلاوة خلفية. محاولة تشغيل كاتمة عند التحميل، وإلغاء الكتم/التشغيل عند أول لمسة حقيقية
+       (pointerup / touchend / click / keydown: هذه هي الأحداث التي يعتدّ بها الموبايل، أما touchstart و pointerdown باللمس فلا).
+       زر ظاهر للتشغيل/الإيقاف. لا تلمس النموذج ولا التحقق ولا فايربيس ولا أي نص أو تنسيق آخر. */
     (function () {
       var audio = document.getElementById('quran-audio');
       var btn = document.getElementById('quran-mute');
+      var lab = document.getElementById('quran-label');
       if (!audio || !btn) return;
-
-      var started = false, muted = false, failed = false, played = false;
+      var userOff = false;
       var iconOn = btn.querySelector('[data-qicon="on"]');
       var iconOff = btn.querySelector('[data-qicon="off"]');
-      var EVENTS = ['pointerdown', 'touchstart', 'keydown'];
+      var EVENTS = ['pointerup', 'touchend', 'click', 'keydown'];
+
+      function audible() { return !audio.paused && !audio.muted && !audio.error; }
 
       function paint() {
-        var label = muted ? 'إلغاء كتم التلاوة' : 'كتم التلاوة';
-        btn.setAttribute('data-state', muted ? 'off' : 'on');
-        btn.setAttribute('aria-label', label);
-        btn.setAttribute('title', label);
-        /* أيقونة SVG لا تدعم خاصية hidden، لذلك نستخدم الخاصية في الوسم */
-        if (iconOn) { if (muted) iconOn.setAttribute('hidden', ''); else iconOn.removeAttribute('hidden'); }
-        if (iconOff) { if (muted) iconOff.removeAttribute('hidden'); else iconOff.setAttribute('hidden', ''); }
+        var on = audible();
+        var t = on ? 'إيقاف التلاوة' : 'تشغيل التلاوة';
+        btn.setAttribute('data-state', on ? 'on' : 'off');
+        btn.setAttribute('aria-label', t);
+        btn.setAttribute('title', t);
+        if (lab) lab.textContent = t;
+        if (iconOn) { if (on) iconOn.removeAttribute('hidden'); else iconOn.setAttribute('hidden', ''); }
+        if (iconOff) { if (on) iconOff.setAttribute('hidden', ''); else iconOff.removeAttribute('hidden'); }
+      }
+
+      function play() {
+        try {
+          var p = audio.play();
+          if (p && typeof p.catch === 'function') p.catch(function () {}); /* فشل صامت */
+        } catch (e) {}
       }
 
       function detach() {
-        for (var i = 0; i < EVENTS.length; i++) {
-          document.removeEventListener(EVENTS[i], firstTouch, true);
-        }
+        for (var i = 0; i < EVENTS.length; i++) document.removeEventListener(EVENTS[i], unlock, true);
       }
 
-      function start() {
-        try {
-          audio.muted = false;
-          var p = audio.play();
-          played = true;
-          if (p && typeof p.catch === 'function') {
-            p.catch(function () { failed = true; }); /* فشل صامت */
-          }
-        } catch (e) { failed = true; }
+      function unlock(e) {
+        if (userOff) return;
+        if (e && e.target && btn.contains(e.target)) return;
+        if (audible()) { detach(); return; }
+        audio.muted = false;
+        if (audio.paused) play();
       }
 
-      function firstTouch() {
-        if (started) { detach(); return; }
-        started = true;
-        detach();
-        if (muted || failed) return;
-        start();
-      }
-
-      audio.addEventListener('error', function () { failed = true; }, true);
-      audio.muted = false;
-      paint();
+      ['playing', 'pause', 'volumechange', 'ended', 'error'].forEach(function (n) {
+        audio.addEventListener(n, function () {
+          paint();
+          if (n === 'playing' && audible()) detach();
+        });
+      });
 
       btn.addEventListener('click', function () {
-        muted = !muted;
-        audio.muted = muted;
-        if (muted) {
-          try { audio.pause(); } catch (e) {}      /* الكتم يوقفها فعلياً */
-        } else if (played && !failed) {
-          start();                                  /* إلغاء الكتم يستأنف من حيث توقفت */
+        if (audible()) {
+          userOff = true;
+          detach();
+          try { audio.pause(); } catch (e) {}
+        } else {
+          userOff = false;
+          audio.muted = false;
+          play();
         }
         paint();
       });
 
-      for (var i = 0; i < EVENTS.length; i++) {
-        document.addEventListener(EVENTS[i], firstTouch, true);
+      for (var i = 0; i < EVENTS.length; i++) document.addEventListener(EVENTS[i], unlock, true);
+      paint();
+
+      /* تشغيل تلقائي كاتم بعد تحميل الصفحة (مسموح في كروم وسفاري)، ثم يُلغى الكتم عند أول لمسة */
+      function autostart() {
+        if (userOff || !audio.paused) return;
+        audio.muted = true;
+        play();
       }
+      if (document.readyState === 'complete') setTimeout(autostart, 0);
+      else window.addEventListener('load', function () { setTimeout(autostart, 0); });
     })();
   </script>
 </body>
