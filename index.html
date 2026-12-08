@@ -238,32 +238,36 @@
     #quran-mute:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
     #quran-mute svg{width:18px;height:18px;display:block;color:var(--gold);flex:0 0 18px}
     #quran-mute svg[hidden]{display:none}
-    /* ===== كارت إحصائيات التسجيل: يظهر فقط عند وجود مستند العدّاد العام ===== */
-    .stats-card{margin:0 0 12px;border:1px solid rgba(217,180,94,.42);border-radius:14px;background:linear-gradient(180deg,rgba(16,60,41,.92),rgba(10,33,24,.92));padding:10px 12px 11px;box-shadow:0 12px 26px -18px rgba(0,0,0,.9)}
-    .stats-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-    .stats-hd{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px}
-    .stats-lbl{flex:0 1 auto;min-width:0;font-size:12.5px;font-weight:700;color:var(--cream);line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .stats-legend{flex:0 0 auto;display:flex;gap:8px}
-    .stats-legend i{font-style:normal;font-size:10.5px;font-weight:700;color:var(--muted);display:inline-flex;align-items:center;gap:3px}
-    .stats-legend i:before{content:"";width:7px;height:7px;border-radius:50%;display:inline-block}
+    /* ===== لوحة إحصائيات المسابقة: كارت لكل مستوى، تحت الاستمارة في عمود واحد ===== */
+    .stats-panel{min-width:0;margin-top:20px}
+    .stats-head{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:12px;padding:8px 12px;background:linear-gradient(135deg,#f3d98e,#d9b45e 62%,#c39a3f);color:#0a2118;box-shadow:0 12px 26px -18px rgba(217,180,94,.85)}
+    .stats-head .h-lbl{font-size:12.5px;font-weight:800;line-height:1.45}
+    .stats-head .h-tot{display:flex;align-items:baseline;gap:4px;flex:0 0 auto}
+    .stats-head .h-tot b{font-size:24px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+    .stats-head .h-tot small{font-size:10.5px;font-weight:800;opacity:.72}
+    .stats-legend{display:flex;gap:12px;margin:7px 2px 0;font-size:10.5px;font-weight:700;color:var(--muted)}
+    .stats-legend i{font-style:normal;display:inline-flex;align-items:center;gap:4px}
+    .stats-legend i:before{content:"";width:6px;height:6px;border-radius:50%;display:inline-block}
     .stats-legend .lg-m:before{background:#e6c47c}
     .stats-legend .lg-f:before{background:#e9a0b4}
-    .stats-tot{display:flex;align-items:baseline;gap:5px;color:var(--gold);flex:0 0 auto}
-    .stats-tot b{font-size:24px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
-    .stats-tot small{font-size:11px;font-weight:700;color:var(--muted)}
-    .stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:8px;padding-top:8px;border-top:1px solid rgba(217,180,94,.2)}
-    .stats-cell{background:rgba(244,238,220,.05);border:1px solid rgba(244,238,220,.1);border-radius:9px;padding:4px 7px 5px;min-width:0;overflow:hidden}
-    .stats-lv{display:block;font-size:10px;font-weight:700;color:var(--muted);line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .stats-nums{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-top:1px}
-    .stats-nums b{font-size:13.5px;font-weight:800;line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap}
-    .stats-nums .stats-m{color:#e6c47c}
-    .stats-nums .stats-f{color:#e9a0b4}
-    .stats-bar{display:flex;height:3px;border-radius:2px;background:rgba(244,238,220,.13);margin-top:4px;overflow:hidden}
-    .stats-bar span{display:block;height:100%}
-    .stats-bar .fm{background:#e6c47c}
-    .stats-bar .ff{background:#e9a0b4}
-    .stats-cell.zero .stats-nums b{color:rgba(244,238,220,.4)}
-    .stats-cell.zero .stats-bar span{opacity:.4}
+    .stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+    .lvl-card{border:1px solid rgba(244,238,220,.13);border-right:3px solid var(--gold);border-radius:10px;background:linear-gradient(135deg,rgba(244,238,220,.075),rgba(244,238,220,.02));padding:5px 8px 6px;min-width:0;overflow:hidden}
+    .lvl-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+    .lvl-name{min-width:0;font-size:10px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .lvl-total{flex:0 0 auto;font-size:16px;font-weight:800;color:var(--gold);line-height:1.2;font-variant-numeric:tabular-nums}
+    .lvl-split{display:flex;gap:4px;margin-top:3px}
+    .lvl-split span{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:3px;font-size:10.5px;font-weight:800;line-height:1.5;border-radius:6px;padding:1px 2px;font-variant-numeric:tabular-nums}
+    .lvl-split span:before{content:"";width:5px;height:5px;border-radius:50%;flex:0 0 5px;display:inline-block}
+    .lvl-split .m{background:rgba(230,196,124,.14);color:#e6c47c}
+    .lvl-split .m:before{background:#e6c47c}
+    .lvl-split .f{background:rgba(233,160,180,.14);color:#e9a0b4}
+    .lvl-split .f:before{background:#e9a0b4}
+    .lvl-card.zero{opacity:.5}
+    @media(min-width:520px){
+      .lvl-name{font-size:10.5px}
+      .lvl-total{font-size:17px}
+      .lvl-split span{font-size:11px}
+    }
   </style>
 </head>
 <body>
@@ -399,20 +403,9 @@
       <button type="button" class="back" aria-label="رجوع" onclick="showView('home')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
       <div><b>التسجيل في المسابقة</b><small>١٤٤٨ هـ - ٢٠٢٧ م</small></div>
     </div></div>
-    <div class="formwrap">
+    <div class="formwrap formwrap-reg">
       <div class="note anim-fade-up" style="margin:0 0 10px">التقديم متاح لأبناء قرية محلة سبك</div>
       <div class="note anim-fade-up" style="margin:0 0 10px;animation-delay:0.08s">يرجى الاحتفاظ بكود المتسابق بعد التسجيل للاستعلام به عن استمارة المتسابق ومعرفة النتيجة بعد ظهورها</div>
-      <!-- كارت إحصائيات المسابقة: لا يظهر إطلاقاً إلا إذا كان مستند العدّاد العام موجوداً ومقروءاً -->
-      <div id="stats-card" class="stats-card" hidden>
-        <div class="stats-top">
-          <div class="stats-hd">
-            <span class="stats-lbl">المسجلون حتى الآن</span>
-            <span class="stats-legend"><i class="lg-m">ذكر</i><i class="lg-f">أنثى</i></span>
-          </div>
-          <div class="stats-tot"><b id="stats-total">0</b><small>متسابق</small></div>
-        </div>
-        <div class="stats-grid" id="stats-grid"></div>
-      </div>
       <section id="section-register" class="space-y-6">
         <div id="intro-view" hidden></div>
         <div id="registration-form-view" class="hidden space-y-6 anim-fade-up">
@@ -527,6 +520,16 @@
           </div>
         </div>
       </section>
+
+      <!-- لوحة الإحصائيات: تحت الاستمارة، ولا تظهر إطلاقاً إلا إذا كان مستند العدّاد العام موجوداً ومقروءاً -->
+      <div id="stats-card" class="stats-panel" hidden>
+        <div class="stats-head">
+          <span class="h-lbl">المسجلون حتى الآن</span>
+          <span class="h-tot"><b id="stats-total">0</b><small>متسابق</small></span>
+        </div>
+        <div class="stats-legend"><i class="lg-m">ذكر</i><i class="lg-f">أنثى</i></div>
+        <div class="stats-grid" id="stats-grid"></div>
+      </div>
     </div>
   </div>
 
@@ -719,17 +722,15 @@
         const m = statsNum(v.m), f = statsNum(v.f);
         return { short: l.short, m, f, t: m + f };
       });
-      const max = Math.max(1, ...rows.map(r => r.t));
       const classified = rows.reduce((sum, r) => sum + r.t, 0);
       grid.innerHTML = rows.map(r => `
-        <div class="stats-cell${r.t ? "" : " zero"}">
-          <span class="stats-lv">${r.short}</span>
-          <div class="stats-nums">
-            <b class="stats-m">${fmtStat(r.m)}</b>
-            <b class="stats-f">${fmtStat(r.f)}</b>
+        <article class="lvl-card${r.t ? "" : " zero"}">
+          <div class="lvl-top">
+            <span class="lvl-name">${r.short}</span>
+            <b class="lvl-total">${fmtStat(r.t)}</b>
           </div>
-          <span class="stats-bar"><span class="fm" style="width:${(r.m / max) * 100}%"></span><span class="ff" style="width:${(r.f / max) * 100}%"></span></span>
-        </div>`).join("");
+          <div class="lvl-split"><span class="m">${fmtStat(r.m)}</span><span class="f">${fmtStat(r.f)}</span></div>
+        </article>`).join("");
       grid.hidden = classified === 0;
       totalEl.textContent = fmtStat(statsData.total);
       cardEl.hidden = false;
