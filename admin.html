@@ -59,6 +59,9 @@
             <button type="button" id="backfill-nid-btn" onclick="backfillNationalIds()" class="bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow-sm">
               🩺 ترميم فهرس الأرقام القومية
             </button>
+            <button type="button" id="stats-recount-btn" onclick="recountStats()" class="bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow-sm">
+              📊 تحديث الإحصائيات
+            </button>
             <button type="button" onclick="logoutAdmin()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold text-sm px-4 py-2.5 rounded-xl">
               خروج
             </button>
@@ -68,10 +71,32 @@
         <!-- نتيجة ترميم فهرس الأرقام القومية -->
         <div id="nid-backfill-result" class="hidden bg-white rounded-2xl shadow-sm border border-emerald-200 px-4 py-3 text-xs md:text-sm font-bold text-emerald-900 leading-relaxed"></div>
 
+        <!-- فحص وحذف مفتاح الرقم القومي في فهرس national_ids -->
+        <section id="nid-key-panel" class="bg-white rounded-2xl shadow-md border border-emerald-100 p-4 space-y-3">
+          <div class="border-b border-gray-100 pb-2">
+            <h3 class="text-sm md:text-base font-extrabold text-emerald-900">🗑️ حذف بالرقم القومي</h3>
+            <p class="text-xs text-gray-600">افحص الرقم الأول: بيوريك مفتاح الفهرس والكود اللي بيشاور عليه، وهل في سجل متسابق أو صف في الجدول العام، وبعدها تحذف كل حاجة مرة واحدة بعد تأكيد.</p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="text" id="nid-key-input" dir="ltr" inputmode="numeric"
+              onkeydown="if(event.key==='Enter'){event.preventDefault();checkNationalIdKey();}"
+              placeholder="اكتب الرقم القومي (١٤ رقم)"
+              class="flex-1 rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm font-bold text-right focus:outline-none focus:border-emerald-600" />
+            <button type="button" id="nid-key-check-btn" onclick="checkNationalIdKey()"
+              class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow-sm">
+              🔍 فحص الرقم
+            </button>
+          </div>
+          <div id="nid-key-result" class="hidden rounded-xl border px-4 py-3 text-xs md:text-sm font-bold leading-relaxed space-y-2"></div>
+        </section>
+
         <!-- فلاتر البحث والمستوى (محدّثة لتطابق المستويات المعتمدة) -->
         <div class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <input type="text" id="admin-filter-text" oninput="renderAdminList()" placeholder="بحث بالاسم أو الكود أو رقم الهاتف..."
-            class="rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-emerald-600" />
+          <div>
+            <input type="text" id="admin-filter-text" oninput="renderAdminList()" placeholder="بحث بالاسم أو الكود أو الهاتف أو الرقم القومي..."
+              class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-emerald-600" />
+            <p id="search-hint" class="text-[11px] font-bold text-emerald-700 mt-1 px-1"></p>
+          </div>
           <select id="admin-filter-level" onchange="renderAdminList()" class="rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm bg-white font-semibold">
             <option value="">كل المستويات</option>
             <option value="المستوى المتميز">المستوى المتميز — مواليد ٢٠٠٤ (شفوي وتحريري • القرآن الكريم كاملاً مع أحكام التجويد والتلاوة)</option>
@@ -90,7 +115,7 @@
         <section id="dup-panel" class="hidden bg-white rounded-2xl shadow-md border-2 border-red-200 p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-2">
             <div>
-              <h3 class="text-sm md:text-base font-extrabold text-red-800">⚠️ متسابقون مكررون (نفس الرقم القومي)</h3>
+              <h3 class="text-sm md:text-base font-extrabold text-red-800">⚠️ متسابقون مكررون (نفس الرقم القومي أو نفس الاسم)</h3>
               <p class="text-xs text-gray-600">راجع كل مجموعة واحذف السجل الزائد. السجل الأقدم معلَّم بـ «الأصلي». لا يُحذف أي سجل تلقائياً.</p>
             </div>
             <span id="dup-count" class="bg-red-100 text-red-900 text-xs font-extrabold px-3 py-1.5 rounded-full"></span>
@@ -177,7 +202,7 @@
   <!-- Firebase SDK -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import { getFirestore, collection, doc, getDoc, query, orderBy, onSnapshot, writeBatch } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    import { getFirestore, collection, doc, getDoc, setDoc, serverTimestamp, deleteDoc, query, orderBy, onSnapshot, writeBatch } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
     const firebaseConfig = {
@@ -214,6 +239,22 @@
     function toArabicDigits(num) {
       const digits = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
       return String(num).replace(/\d/g, d => digits[Number(d)]);
+    }
+
+    // تطبيع الأرقام للمقارنة: عربية-هندية (٠-٩) وفارسية (۰-۹) ← ASCII، مع حذف المسافات والشرطات وعلامات الاتجاه
+    function normalizeDigits(value) {
+      return String(value == null ? "" : value)
+        .replace(/[\u0660-\u0669]/g, ch => String(ch.charCodeAt(0) - 0x0660))
+        .replace(/[\u06F0-\u06F9]/g, ch => String(ch.charCodeAt(0) - 0x06F0))
+        .replace(/[\s\-\u200e\u200f\u061c]/g, "");
+    }
+
+    function escapeHtml(value) {
+      return String(value == null ? "" : value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
     function updateSelectedCounter() {
@@ -468,6 +509,33 @@
       }
     };
 
+    // بحث واحد يحدد نوع المُدخل من شكله بدل أربع خانات:
+    // ١٤ رقماً = رقم قومي، ١١ رقماً يبدأ 01 = هاتف، MS-2027-XXXX أو ٤ أرقام = كود، وأي شيء آخر = اسم
+    function classifySearchQuery(raw) {
+      const txt = String(raw || "").trim().toLowerCase();
+      if (!txt) return { type: "", value: "", label: "" };
+      const norm = normalizeDigits(txt);
+      if (/^\d{14}$/.test(norm)) return { type: "nid", value: norm, label: "بحث بالرقم القومي" };
+      if (/^01[0125]\d{8}$/.test(norm)) return { type: "phone", value: norm, label: "بحث برقم الهاتف" };
+      if (/^ms2027\d{4}$/.test(norm)) return { type: "code", value: norm, label: "بحث بالكود" };
+      if (/^\d{4}$/.test(norm)) return { type: "code", value: norm, label: "بحث بالكود (آخر ٤ أرقام)" };
+      if (/^\d+$/.test(norm)) return { type: "digits", value: norm, label: "بحث بالأرقام: رقم قومي أو هاتف أو كود" };
+      return { type: "name", value: txt, label: "بحث بالاسم" };
+    }
+
+    function matchesSearch(c, q) {
+      if (!q.type) return true;
+      const codeNorm = normalizeDigits(String(c.code || "").toLowerCase());
+      switch (q.type) {
+        case "nid": return normalizeDigits(c.nationalId).includes(q.value);
+        case "phone": return normalizeDigits(c.phone).includes(q.value);
+        case "code": return codeNorm.includes(q.value);
+        case "digits": return normalizeDigits(c.nationalId).includes(q.value) ||
+          normalizeDigits(c.phone).includes(q.value) || codeNorm.includes(q.value);
+        default: return String(c.fullName || "").toLowerCase().includes(q.value);
+      }
+    }
+
     function matchesSelectedLevel(contestantLevel, filterVal) {
       if (!filterVal) return true;
       const lvlText = String(contestantLevel || "");
@@ -475,22 +543,22 @@
     }
 
     window.renderAdminList = () => {
-      const txt = document.getElementById("admin-filter-text").value.trim().toLowerCase();
+      const q = classifySearchQuery(document.getElementById("admin-filter-text").value);
       const lvl = document.getElementById("admin-filter-level").value;
       const container = document.getElementById("admin-list");
 
-      const filtered = allContestants.filter(c => {
-        const matchLvl = matchesSelectedLevel(c.level, lvl);
-        const matchTxt = !txt ||
-          (c.fullName && c.fullName.toLowerCase().includes(txt)) ||
-          (c.code && c.code.toLowerCase().includes(txt)) ||
-          (c.phone && c.phone.includes(txt));
-        return matchLvl && matchTxt;
-      });
+      const hintEl = document.getElementById("search-hint");
+      if (hintEl) {
+        hintEl.textContent = q.label;
+        hintEl.className = "text-[11px] font-bold mt-1 px-1 " + (q.type ? "text-emerald-700" : "text-gray-400");
+      }
+
+      const filtered = allContestants.filter(c => matchesSelectedLevel(c.level, lvl) && matchesSearch(c, q));
 
       if (!filtered.length) {
         container.innerHTML = `<div class="bg-white rounded-xl p-6 text-center text-gray-500 font-bold">لا توجد بيانات مطابقة حالياً.</div>`;
         updateSelectedCounter();
+        renderDuplicatePanel();   // لوحة المكررين مستقلة عن فلتر البحث، فبتتحدّث حتى لو مفيش نتائج مطابقة
         return;
       }
 
@@ -607,6 +675,41 @@
       return da - db2;
     }
 
+    // تطبيع الاسم للمقارنة: حذف التشكيل والتطويل، توحيد أ/إ/آ ← ا و ى ← ي و ة ← ه، وحذف الترقيم والمسافات الزائدة
+    function normalizeName(value) {
+      return String(value == null ? "" : value)
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+        .replace(/[أإآٱ]/g, "ا")
+        .replace(/ى/g, "ي")
+        .replace(/ة/g, "ه")
+        .replace(/[^\p{L}\p{N}\s]/gu, " ")
+        .replace(/\s+/g, " ")
+        .trim()
+        .toLowerCase();
+    }
+
+    // تجميع المتسابقين حسب الاسم المطبّع (الاسم المفرد لا يُجمّع لأنه بيلخبط كل اللي اسمهم الأول واحد)
+    function groupByName() {
+      const groups = new Map();
+      allContestants.forEach(c => {
+        const key = normalizeName(c.fullName);
+        if (!key || key.split(" ").length < 2) return;
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(c);
+      });
+      return groups;
+    }
+
+    // المجموعات اللي فيها أكتر من سجل، الأقدم الأول
+    function duplicateGroups(map) {
+      const out = [];
+      map.forEach((records, key) => {
+        if (records.length > 1) out.push({ key, records: records.slice().sort(compareByCreatedAt) });
+      });
+      out.sort((x, y) => compareByCreatedAt(x.records[0], y.records[0]));
+      return out;
+    }
+
     // لوحة مراجعة المكررين: عرض فقط، ولا تحذف شيئاً من تلقاء نفسها
     window.renderDuplicatePanel = () => {
       const panel = document.getElementById("dup-panel");
@@ -614,44 +717,84 @@
       const countEl = document.getElementById("dup-count");
       if (!panel || !list) return;
 
-      const groups = [];
-      groupByNationalId().forEach((records, nid) => {
-        if (records.length > 1) groups.push({ nid, records: records.slice().sort(compareByCreatedAt) });
-      });
+      const nidGroups = duplicateGroups(groupByNationalId());
+      const nameGroups = duplicateGroups(groupByName());
 
-      if (!groups.length) {
+      if (!nidGroups.length && !nameGroups.length) {
         panel.classList.add("hidden");
         list.innerHTML = "";
         if (countEl) countEl.textContent = "";
         return;
       }
 
-      groups.sort((x, y) => compareByCreatedAt(x.records[0], y.records[0]));
-      const totalRecords = groups.reduce((sum, g) => sum + g.records.length, 0);
-      if (countEl) countEl.textContent = `${toArabicDigits(groups.length)} مجموعة · ${toArabicDigits(totalRecords)} سجل`;
+      // السجل ممكن يظهر في المجموعتين، فبنحسبه مرة واحدة في العدّاد ونعلّم عليه السبب
+      const nidIds = new Set();
+      nidGroups.forEach(g => g.records.forEach(c => nidIds.add(c.id)));
+      const nameIds = new Set();
+      nameGroups.forEach(g => g.records.forEach(c => nameIds.add(c.id)));
+      const uniqueIds = new Set([...nidIds, ...nameIds]);
 
-      list.innerHTML = groups.map(g => `
-        <div class="rounded-xl border border-red-100 bg-red-50 p-3 space-y-2">
-          <div class="text-xs font-extrabold text-red-900">الرقم القومي: <span dir="ltr">${g.nid}</span></div>
-          <div class="space-y-2">
-            ${g.records.map((c, idx) => `
+      if (countEl) {
+        countEl.textContent =
+          `بالرقم القومي: ${toArabicDigits(nidGroups.length)} · ` +
+          `بالاسم: ${toArabicDigits(nameGroups.length)} · ` +
+          `السجلات: ${toArabicDigits(uniqueIds.size)}`;
+      }
+
+      const recordRow = (c, idx, crossText) => `
               <div class="flex flex-wrap items-center justify-between gap-2 bg-white rounded-lg border border-gray-200 px-3 py-2">
                 <div class="text-xs space-y-0.5">
                   <div class="font-extrabold text-gray-900 text-sm">
                     ${c.fullName}
                     ${idx === 0 ? `<span class="bg-emerald-100 text-emerald-900 font-extrabold text-[10px] px-2 py-0.5 rounded-full align-middle">الأصلي</span>` : ``}
+                    ${crossText ? `<span class="bg-slate-100 text-slate-700 font-extrabold text-[10px] px-2 py-0.5 rounded-full align-middle whitespace-nowrap">${crossText}</span>` : ``}
                   </div>
                   <div class="text-gray-600 font-bold">الكود: <span dir="ltr">${c.code}</span> · ${c.level}</div>
+                  <div class="text-gray-600 font-bold">الرقم القومي: <span dir="ltr" class="whitespace-nowrap">${c.nationalId || "-"}</span></div>
                   <div class="text-gray-500 font-semibold">تاريخ التسجيل: ${formatRegDate(c.createdAt)} · وقت التسجيل: ${formatRegTime(c.createdAt)}</div>
                 </div>
                 <button type="button" onclick="deleteEntry('${c.id}', '${c.fullName}')" class="bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold px-3 py-2 rounded-lg border border-red-200">
                   حذف
                 </button>
               </div>
-            `).join("")}
+      `;
+
+      const nidSection = nidGroups.length ? `
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-xs md:text-sm font-extrabold text-red-900">🔢 نفس الرقم القومي</h4>
+            <span class="text-[11px] font-bold text-gray-600">عدد المجموعات: ${toArabicDigits(nidGroups.length)}</span>
           </div>
+          ${nidGroups.map(g => `
+            <div class="rounded-xl border border-red-100 bg-red-50 p-3 space-y-2">
+              <div class="text-xs font-extrabold text-red-900">الرقم القومي: <span dir="ltr">${g.key}</span> · ${toArabicDigits(g.records.length)} سجل</div>
+              <div class="space-y-2">
+                ${g.records.map((c, idx) => recordRow(c, idx, nameIds.has(c.id) ? "كمان بالاسم" : "")).join("")}
+              </div>
+            </div>
+          `).join("")}
         </div>
-      `).join("");
+      ` : ``;
+
+      const nameSection = nameGroups.length ? `
+        <div class="space-y-2 ${nidGroups.length ? "pt-1" : ""}">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-xs md:text-sm font-extrabold text-amber-950">🔤 نفس الاسم</h4>
+            <span class="text-[11px] font-bold text-gray-600">عدد المجموعات: ${toArabicDigits(nameGroups.length)}</span>
+          </div>
+          <p class="text-[11px] font-bold text-gray-600">المقارنة بعد تجاهل التشكيل والتطويل، وتوحيد أ/إ/آ ← ا، ى ← ي، ة ← ه، وحذف الترقيم والمسافات الزائدة.</p>
+          ${nameGroups.map(g => `
+            <div class="rounded-xl border border-amber-200 bg-amber-50 p-3 space-y-2">
+              <div class="text-xs font-extrabold text-amber-950">الاسم بعد التطبيع: ${escapeHtml(g.key)} · ${toArabicDigits(g.records.length)} سجل</div>
+              <div class="space-y-2">
+                ${g.records.map((c, idx) => recordRow(c, idx, nidIds.has(c.id) ? "كمان بالرقم القومي" : "")).join("")}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      ` : ``;
+
+      list.innerHTML = nidSection + nameSection;
       panel.classList.remove("hidden");
     };
 
@@ -727,6 +870,252 @@
       }
     };
 
+    // ===== حذف بالرقم القومي: مفتاح national_ids + سجلات contestants_2027 + صفوف lookup_2027 =====
+    // المفتاح أو الكود اللي بيفضل بعد حذف متسابق بيمنع التسجيل تاني أو بيسيب كود وهمي في الجدول العام،
+    // والأداة دي بتوريك كل اللي متعلق بالرقم وتشيله مرة واحدة بعد تأكيد
+    let pendingNidState = null;
+
+    function nationalIdHolders(nid) {
+      const key = normalizeDigits(nid);
+      return allContestants.filter(c => normalizeDigits(c.nationalId) === key);
+    }
+
+    function arabicIndicForm(nid) {
+      return String(nid).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[Number(d)]);
+    }
+
+    function codeOf(record) {
+      return String(record && record.code != null ? record.code : "").trim();
+    }
+
+    // المفتاح ممكن يكون محفوظ بالأرقام العربية-الهندية، فبندور بالشكلين
+    async function findNationalIdKey(nid) {
+      const snap = await getDoc(doc(db, NID_COL, nid));
+      if (snap.exists()) return { docId: nid, snap };
+      const alt = arabicIndicForm(nid);
+      if (alt !== nid) {
+        const altSnap = await getDoc(doc(db, NID_COL, alt));
+        if (altSnap.exists()) return { docId: alt, snap: altSnap };
+      }
+      return { docId: "", snap };
+    }
+
+    window.checkNationalIdKey = async () => {
+      const input = document.getElementById("nid-key-input");
+      const box = document.getElementById("nid-key-result");
+      const btn = document.getElementById("nid-key-check-btn");
+      if (!input || !box) return;
+
+      const nid = normalizeDigits(input.value);
+      pendingNidState = null;
+      box.classList.add("hidden");   // نتيجة قديمة ما تفضلش معروضة لو المدخل غير صالح
+      if (!nid) {
+        showToast("اكتب الرقم القومي الأول", true);
+        return;
+      }
+      if (!/^\d+$/.test(nid)) {
+        showToast("الرقم القومي لازم يكون أرقام فقط", true);
+        return;
+      }
+
+      const originalLabel = btn ? btn.textContent : "";
+      if (btn) { btn.disabled = true; btn.textContent = "جاري الفحص..."; }
+
+      try {
+        const found = await findNationalIdKey(nid);
+        const keyExists = found.snap.exists();
+        const keyDocId = keyExists ? found.docId : "";
+        const keyCode = keyExists ? codeOf(found.snap.data()) : "";
+        const holders = nationalIdHolders(nid);
+        const keyCodeHolder = keyCode ? (allContestants.find(c => codeOf(c) === keyCode) || null) : null;
+        // المفتاح بيشاور على كود متسابق شغال، لكن سجله حامل رقم قومي مختلف
+        const keyLookupIsLive = !!(keyCodeHolder && !holders.some(h => h.id === keyCodeHolder.id));
+
+        // صفوف الجدول العام المرتبطة: كود المفتاح + أكواد السجلات المطابقة
+        const lookupCodes = [];
+        if (keyCode) lookupCodes.push(keyCode);
+        holders.forEach(c => {
+          const k = codeOf(c);
+          if (k && !lookupCodes.includes(k)) lookupCodes.push(k);
+        });
+        const lookupChecks = await Promise.all(lookupCodes.map(async code => {
+          const s = await getDoc(doc(db, LOOKUP_COL, code));
+          return { code, exists: s.exists() };
+        }));
+        const lookupMap = new Map(lookupChecks.map(x => [x.code, x.exists]));
+        const lookupFound = lookupChecks.filter(x => x.exists);
+
+        const lines = [];
+        lines.push(`<div>الرقم القومي: <span dir="ltr" class="whitespace-nowrap">${escapeHtml(nid)}</span></div>`);
+        if (keyDocId && keyDocId !== nid) {
+          lines.push(`<div>محفوظ في الفهرس بالشكل: <span dir="ltr" class="whitespace-nowrap">${escapeHtml(keyDocId)}</span></div>`);
+        }
+        lines.push(keyExists
+          ? `<div>مفتاح national_ids: <span class="text-red-700">موجود</span>` +
+            (keyCode ? ` — مشاور على الكود <span dir="ltr" class="whitespace-nowrap">${escapeHtml(keyCode)}</span>` : ` — من غير كود`) + `</div>`
+          : `<div>مفتاح national_ids: <span class="text-emerald-700">غير موجود</span></div>`);
+        if (keyCode) {
+          lines.push(`<div>صف الجدول العام <span dir="ltr" class="whitespace-nowrap">${escapeHtml(keyCode)}</span>: ` +
+            (lookupMap.get(keyCode) ? `<span class="text-red-700">موجود</span>` : `<span class="text-emerald-700">غير موجود</span>`) + `</div>`);
+          lines.push(keyCodeHolder
+            ? `<div>متسابق بالكود <span dir="ltr" class="whitespace-nowrap">${escapeHtml(keyCode)}</span>: <span class="text-red-700">موجود</span> — ${escapeHtml(keyCodeHolder.fullName)} (${escapeHtml(keyCodeHolder.level || "بدون مستوى")})</div>`
+            : `<div>متسابق بالكود <span dir="ltr" class="whitespace-nowrap">${escapeHtml(keyCode)}</span>: <span class="text-emerald-700">غير موجود</span></div>`);
+        }
+        if (holders.length) {
+          const names = holders.map(c => {
+            const k = codeOf(c);
+            return `${escapeHtml(c.fullName)} (كود ${k ? `<span dir="ltr" class="whitespace-nowrap">${escapeHtml(k)}</span>` : "بدون"}` +
+              `${k && lookupMap.get(k) ? " — له صف في الجدول العام" : ""})`;
+          }).join(" · ");
+          lines.push(`<div>سجلات contestants_2027 بالرقم ده: <span class="text-red-700">${toArabicDigits(holders.length)}</span> — ${names}</div>`);
+        } else {
+          lines.push(`<div>سجلات contestants_2027 بالرقم ده: <span class="text-emerald-700">لا يوجد</span></div>`);
+        }
+
+        const nothingFound = !keyExists && !holders.length && !lookupFound.length;
+        const fullWork = holders.length > 0 || (keyExists && !keyLookupIsLive && lookupFound.length > 0);
+        const keyOnlyWork = keyExists && !fullWork;
+
+        if (nothingFound) {
+          lines.push(`<div class="text-emerald-800">الرقم ده مش مسجل في أي مكان: مفيش مفتاح في الفهرس، ولا سجل متسابق، ولا صف في الجدول العام. الرقم متاح للتسجيل.</div>`);
+          box.className = "rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs md:text-sm font-bold leading-relaxed space-y-2 text-emerald-900";
+        } else {
+          if (keyLookupIsLive) {
+            lines.push(`<div class="text-red-800">تنبيه: الكود <span dir="ltr" class="whitespace-nowrap">${escapeHtml(keyCode)}</span> لسه شغال لمتسابق (${escapeHtml(keyCodeHolder.fullName)})، وسجله حامل رقم قومي مختلف. عشان كده صف الجدول العام بتاعه مش هيتحذف مع المفتاح.</div>`);
+          }
+          if (holders.length) {
+            lines.push(`<div class="text-red-800">هيتحذف ${toArabicDigits(holders.length)} سجل متسابق نهائياً، ومعاهم صفوفهم في الجدول العام.</div>`);
+          }
+          if (fullWork) {
+            const counts = [];
+            if (holders.length) counts.push(`${toArabicDigits(holders.length)} سجل متسابق`);
+            if (lookupFound.length) counts.push(`${toArabicDigits(lookupFound.length)} صف في الجدول العام`);
+            if (keyExists) counts.push("مفتاح الفهرس");
+            lines.push(`<div class="flex flex-wrap items-center gap-2 pt-1">
+              <button type="button" id="nid-delete-all-btn" onclick="deleteNationalIdKey()"
+                class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg">
+                🗑️ حذف كامل
+              </button>
+              <span class="text-[11px] font-semibold text-gray-600">هيتحذف ${counts.join(" + ")} في عملية واحدة بعد تأكيد.</span>
+            </div>`);
+            box.className = holders.length
+              ? "rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-xs md:text-sm font-bold leading-relaxed space-y-2 text-red-900"
+              : "rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs md:text-sm font-bold leading-relaxed space-y-2 text-amber-950";
+          } else if (keyOnlyWork) {
+            lines.push(`<div class="flex flex-wrap items-center gap-2 pt-1">
+              <button type="button" id="nid-delete-key-btn" onclick="deleteNationalIdKeyOnly()"
+                class="bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold px-3 py-2 rounded-lg border border-red-200">
+                🗑️ حذف المفتاح فقط
+              </button>
+              <span class="text-[11px] font-semibold text-gray-600">مفيش سجل متسابق ولا صف جدول عام للكود ده، فالمفتاح هو المتبقي.</span>
+            </div>`);
+            box.className = "rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs md:text-sm font-bold leading-relaxed space-y-2 text-amber-950";
+          }
+        }
+
+        pendingNidState = {
+          nid,
+          keyDocId,
+          keyCode,
+          keyLookupIsLive
+        };
+        box.innerHTML = lines.join("");
+        box.classList.remove("hidden");
+      } catch (err) {
+        showToast("تعذر فحص الرقم القومي: " + err.message, true);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = originalLabel || "🔍 فحص الرقم"; }
+      }
+    };
+
+    // حذف كامل: كل سجل متسابق بالرقم القومي + صفوفه في الجدول العام + مفتاح الفهرس، في batch واحد
+    window.deleteNationalIdKey = async () => {
+      const st = pendingNidState;
+      if (!st) {
+        showToast("افحص الرقم القومي الأول", true);
+        return;
+      }
+      const holders = nationalIdHolders(st.nid);
+      const keyHolder = st.keyCode ? (allContestants.find(c => codeOf(c) === st.keyCode) || null) : null;
+      const keyLookupIsLive = !!(keyHolder && !holders.some(h => h.id === keyHolder.id));
+
+      const lookups = [];
+      holders.forEach(c => {
+        const k = codeOf(c);
+        if (k && !lookups.includes(k)) lookups.push(k);
+      });
+      if (st.keyCode && !keyLookupIsLive && !lookups.includes(st.keyCode)) lookups.push(st.keyCode);
+      const keyId = st.keyDocId || "";
+
+      if (!holders.length && !lookups.length && !keyId) {
+        showToast("مفيش حاجة تتحذف للرقم ده", true);
+        return;
+      }
+
+      const parts = [];
+      if (holders.length) parts.push(`• ${toArabicDigits(holders.length)} سجل متسابق: ${holders.map(c => `${c.fullName} (كود ${c.code || "بدون"})`).join("، ")}`);
+      if (lookups.length) parts.push(`• ${toArabicDigits(lookups.length)} صف في الجدول العام: ${lookups.join("، ")}`);
+      if (keyId) parts.push(`• مفتاح الفهرس national_ids (${keyId})`);
+      if (!confirm(`سيتم حذف كل ما يخص الرقم القومي (${st.nid}):\n${parts.join("\n")}\nالحذف نهائي ومش ممكن الرجوع فيه. هل تريد المتابعة؟`)) return;
+
+      const btn = document.getElementById("nid-delete-all-btn");
+      if (btn) { btn.disabled = true; btn.textContent = "جاري الحذف..."; }
+      try {
+        const batch = writeBatch(db);
+        holders.forEach(c => batch.delete(doc(db, COL_NAME, c.id)));
+        lookups.forEach(code => batch.delete(doc(db, LOOKUP_COL, code)));
+        if (keyId) batch.delete(doc(db, NID_COL, keyId));
+        await batch.commit();
+
+        const done = [];
+        if (holders.length) done.push(`${toArabicDigits(holders.length)} سجل متسابق`);
+        if (lookups.length) done.push(`${toArabicDigits(lookups.length)} صف في الجدول العام (` +
+          lookups.map(code => `<span dir="ltr" class="whitespace-nowrap">${escapeHtml(code)}</span>`).join("، ") + `)`);
+        if (keyId) done.push("مفتاح الفهرس");
+
+        pendingNidState = null;
+        const box = document.getElementById("nid-key-result");
+        if (box) {
+          box.className = "rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs md:text-sm font-bold leading-relaxed space-y-2 text-emerald-900";
+          box.innerHTML = `<div>✅ تم الحذف: ${done.join(" + ")}.</div>` +
+            `<div>الرقم القومي <span dir="ltr" class="whitespace-nowrap">${escapeHtml(st.nid)}</span> بقى متاح للتسجيل.</div>`;
+          box.classList.remove("hidden");
+        }
+        showToast("تم حذف كل ما يخص الرقم القومي");
+        renderAdminList();
+      } catch (err) {
+        showToast("تعذر الحذف: " + err.message, true);
+        if (btn) { btn.disabled = false; btn.textContent = "🗑️ حذف كامل"; }
+      }
+    };
+
+    // حذف المفتاح فقط: للمفتاح اليتيم أو للمفتاح اللي بيشاور على كود متسابق شغال
+    window.deleteNationalIdKeyOnly = async () => {
+      const st = pendingNidState;
+      if (!st || !st.keyDocId) {
+        showToast("افحص الرقم القومي الأول", true);
+        return;
+      }
+      if (nationalIdHolders(st.nid).length) {
+        showToast("مش هينفع: في سجل متسابق بالرقم ده", true);
+        return;
+      }
+      if (!confirm(`سيتم حذف مفتاح الفهرس (${st.keyDocId}) فقط، بدون المساس بأي سجل متسابق أو صف في الجدول العام. هل تريد المتابعة؟`)) return;
+
+      const btn = document.getElementById("nid-delete-key-btn");
+      if (btn) { btn.disabled = true; btn.textContent = "جاري الحذف..."; }
+      try {
+        await deleteDoc(doc(db, NID_COL, st.keyDocId));
+        pendingNidState = null;
+        showToast("تم حذف المفتاح، الرقم القومي بقى متاح للتسجيل");
+        await window.checkNationalIdKey();
+        renderAdminList();
+      } catch (err) {
+        showToast("تعذر حذف المفتاح: " + err.message, true);
+        if (btn) { btn.disabled = false; btn.textContent = "🗑️ حذف المفتاح فقط"; }
+      }
+    };
+
     window.deleteEntry = async (id, name) => {
       if (!confirm(`هل أنت متأكد من حذف بيانات المتسابق: ${name}؟`)) return;
       try {
@@ -753,6 +1142,80 @@
     };
 
     // مزامنة الجدول العام: تعبئة lookup_2027 و national_ids لكل السجلات القديمة على دفعات (٤٠٠ عملية كحد أقصى)
+    // ===== تحديث الإحصائيات =====
+    // يعيد العدّ من السجلات الحقيقية (القائمة محمّلة عند الأدمن) ويكتب المستند العام stats/contestants،
+    // فيرجع العدّاد مطابقاً بعد أي حذف أو تعديل من اللوحة.
+    const STATS_COL = "stats";
+    const STATS_DOC_ID = "contestants";
+    const STATS_LEVEL_KEYS = [
+      ["المستوى المتميز", "mz"],
+      ["المستوى الأول", "l1"],
+      ["المستوى الثاني", "l2"],
+      ["المستوى الثالث", "l3"],
+      ["المستوى الرابع", "l4"],
+      ["المستوى الخامس", "l5"],
+      ["المستوى السادس", "l6"],
+      ["المستوى السابع", "l7"],
+      ["المستوى الثامن", "l8"]
+    ];
+
+    // الجنس من الرقم القومي: الرقم الثالث عشر فردي = ذكر، زوجي = أنثى. غير ذلك = غير معروف
+    function statsGender(rawNid) {
+      const nid = normalizeDigits(rawNid).replace(/\D/g, "");
+      if (nid.length !== 14) return "";
+      return Number(nid.charAt(12)) % 2 === 1 ? "m" : "f";
+    }
+
+    window.recountStats = async () => {
+      if (!allContestants.length) {
+        showToast("لا توجد سجلات لعدّها — انتظر تحميل القائمة", true);
+        return;
+      }
+      const levels = {};
+      STATS_LEVEL_KEYS.forEach(([, k]) => { levels[k] = { m: 0, f: 0 }; });
+      let unknownLevel = 0;
+      let unknownGender = 0;
+
+      allContestants.forEach(c => {
+        const hit = STATS_LEVEL_KEYS.find(([prefix]) => String(c.level || "").startsWith(prefix));
+        if (!hit) { unknownLevel++; return; }
+        const g = statsGender(c.nationalId);
+        if (!g) { unknownGender++; return; }
+        levels[hit[1]][g]++;
+      });
+
+      const total = allContestants.length;
+      const msg =
+        `سيتم إعادة كتابة الإحصائيات من السجلات الحالية:\n` +
+        `الإجمالي: ${total} متسابق\n` +
+        (unknownLevel ? `سجلات بمستوى غير معروف (تُحسب في الإجمالي فقط): ${unknownLevel}\n` : "") +
+        (unknownGender ? `سجلات برقم قومي غير صالح (تُحسب في الإجمالي فقط): ${unknownGender}\n` : "") +
+        `هل تريد المتابعة؟`;
+      if (!confirm(msg)) return;
+
+      const btn = document.getElementById("stats-recount-btn");
+      const label = btn ? btn.textContent : "";
+      if (btn) { btn.disabled = true; btn.textContent = "جاري العدّ..."; }
+      try {
+        await setDoc(doc(db, STATS_COL, STATS_DOC_ID), {
+          total,
+          levels,
+          updatedAt: serverTimestamp()
+        });
+        showToast(`تم تحديث الإحصائيات: ${total} متسابق`);
+      } catch (err) {
+        console.error(err);
+        showToast(
+          err && err.code === "permission-denied"
+            ? "القواعد لا تسمح بالكتابة على مستند الإحصائيات من هذا الحساب"
+            : "تعذر تحديث الإحصائيات: " + (err.message || "خطأ غير معروف"),
+          true
+        );
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = label || "📊 تحديث الإحصائيات"; }
+      }
+    };
+
     window.syncPublicTable = async () => {
       if (!allContestants.length) {
         showToast("لا توجد سجلات لمزامنتها", true);
