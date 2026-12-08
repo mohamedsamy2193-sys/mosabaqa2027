@@ -189,6 +189,31 @@
               </button>
             </div>
           </div>
+
+          <!-- استبعاد المتسابقين من التوزيع — السبب يُحفظ على سجل المتسابق نفسه -->
+          <div class="rounded-xl border-2 border-red-200 bg-white/70 p-3 space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <label for="exclude-reason-select" class="text-xs font-extrabold text-red-900">سبب الاستبعاد</label>
+              <select id="exclude-reason-select" class="rounded-xl border border-gray-300 px-3 py-2 text-xs font-bold bg-white text-gray-900 focus:outline-none focus:border-red-500">
+                <option value="من خارج قرية محلة سبك">من خارج قرية محلة سبك</option>
+                <option value="غير مطابق لشروط السن">غير مطابق لشروط السن</option>
+                <option value="تم تكريمه في نفس المستوى مسبقًا">تم تكريمه في نفس المستوى مسبقًا</option>
+              </select>
+              <button type="button" id="exclude-selected-btn" onclick="excludeSelected()"
+                class="bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold px-3 py-2 rounded-xl shadow-sm transition">
+                🚫 استبعاد المحددين
+              </button>
+              <button type="button" onclick="unexcludeSelected()"
+                class="bg-white hover:bg-gray-100 text-gray-800 border border-gray-300 text-xs font-bold px-3 py-2 rounded-xl transition">
+                ↩️ إلغاء استبعاد المحددين
+              </button>
+            </div>
+            <label class="flex items-center gap-2 text-xs font-bold text-gray-700">
+              <input type="checkbox" id="exclude-clear-schedule" class="w-4 h-4 accent-red-700 rounded" />
+              امسح الموعد الحالي للمستبعدين (غير مفعّل افتراضياً)
+            </label>
+            <p class="text-[11px] font-bold text-gray-500">المستبعد لا يأخذ موعداً في التوزيع (يُتجاهل تلقائياً)، ويظهر في السجل بعلامة حمراء مع السبب. حدده ثم اضغط «إلغاء استبعاد المحددين» لإرجاعه. الاستبعاد يُحفظ على سجل المتسابق نفسه، ويظهر في نتائج البحث وفي استعلام المتسابق بالكود على الموقع.</p>
+          </div>
         </div>
 
         <div id="admin-list" class="space-y-3"></div>
@@ -224,12 +249,15 @@
 
     // حقول الجدول العام: نفس الحقول التي تعرضها خاصية الاستعلام فقط (بدون أي بيانات شخصية)
     function buildLookupRecord(record) {
+      const isEx = record.excluded === true;
       return {
         code: record.code,
         fullName: record.fullName,
         level: record.level,
         examSchedule: record.examSchedule || "",
-        resultScore: record.resultScore || ""
+        resultScore: record.resultScore || "",
+        excluded: isEx,
+        excludeReason: isEx ? (record.excludeReason || "") : ""
       };
     }
     let allContestants = [];
@@ -269,6 +297,7 @@
     }
 
     window.onRowCheckboxChange = (checkbox) => {
+      if (checkbox.disabled) { checkbox.checked = false; return; }
       const id = checkbox.dataset.id;
       if (!id) return;
       if (checkbox.checked) selectedIds.add(id);
@@ -277,7 +306,7 @@
     };
 
     window.toggleSelectAllVisible = (checked) => {
-      getVisibleRowCheckboxes().forEach((cb) => {
+      getVisibleRowCheckboxes().filter(cb => !cb.disabled).forEach((cb) => {
         cb.checked = checked;
         if (checked) selectedIds.add(cb.dataset.id);
         else selectedIds.delete(cb.dataset.id);
@@ -300,10 +329,145 @@
       setTimeout(() => t.classList.add("hidden"), 4500);
     };
 
+    // ===== استبعاد المتسابقين من التوزيع (سبب إلزامي من ثلاثة أسباب) =====
+    const EXCLUDE_REASONS = [
+      "من خارج قرية محلة سبك",
+      "غير مطابق لشروط السن",
+      "تم تكريمه في نفس المستوى مسبقًا"
+    ];
+
+    function isExcluded(c) {
+      return !!(c && c.excluded === true);
+    }
+    window.isExcluded = isExcluded;
+
+    function chunksOf(ids, size) {
+      const out = [];
+      for (let i = 0; i < ids.length; i += size) out.push(ids.slice(i, i + size));
+      return out;
+    }
+
+    window.excludeSelected = async () => {
+      const reasonSel = document.getElementById("exclude-reason-select");
+      const reason = reasonSel ? reasonSel.value : "";
+      if (!EXCLUDE_REASONS.includes(reason)) {
+        showToast("اختر سبب الاستبعاد أولاً", true);
+        return;
+      }
+
+      const ids = Array.from(selectedIds).filter(id => {
+        const c = allContestants.find(x => x.id === id);
+        return c && !isExcluded(c);
+      });
+      if (!ids.length) {
+        showToast("حدد متسابقاً واحداً على الأقل — المستبعدون لا يُحسبون", true);
+        return;
+      }
+
+      const clearBox = document.getElementById("exclude-clear-schedule");
+      const clearSched = !!(clearBox && clearBox.checked);
+      const dated = ids.filter(id => {
+        const c = allContestants.find(x => x.id === id);
+        return c && String(c.examSchedule || "").trim();
+      });
+
+      let msg = `سيتم استبعاد ${toArabicDigits(ids.length)} متسابق من التوزيع.\nالسبب: ${reason}\n`;
+      if (dated.length) {
+        msg += clearSched
+          ? `من بينهم ${toArabicDigits(dated.length)} لديهم موعد بالفعل، وسيتم مسح موعدهم.\n`
+          : `من بينهم ${toArabicDigits(dated.length)} لديهم موعد بالفعل، وسيظل موعدهم كما هو.\n`;
+      }
+      msg += "هل تريد المتابعة؟";
+      if (!confirm(msg)) return;
+
+      const btn = document.getElementById("exclude-selected-btn");
+      const label = btn ? btn.textContent : "";
+      if (btn) { btn.disabled = true; btn.textContent = "جاري الاستبعاد..."; }
+      try {
+        for (const slice of chunksOf(ids, 200)) {
+          const batch = writeBatch(db);
+          slice.forEach(id => {
+            const c = allContestants.find(x => x.id === id);
+            const payload = { excluded: true, excludeReason: reason, excludedAt: serverTimestamp() };
+            if (clearSched) payload.examSchedule = "";
+            batch.update(doc(db, COL_NAME, id), payload);
+            if (c && c.code) {
+              batch.set(doc(db, LOOKUP_COL, c.code), buildLookupRecord({
+                ...c,
+                examSchedule: clearSched ? "" : c.examSchedule,
+                excluded: true,
+                excludeReason: reason
+              }));
+            }
+          });
+          await batch.commit();
+        }
+        ids.forEach(id => selectedIds.delete(id));
+        updateSelectedCounter();
+        showToast(`تم استبعاد ${ids.length} متسابق — السبب: ${reason}`);
+      } catch (err) {
+        showToast("تعذر استبعاد المحددين: " + err.message, true);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = label || "🚫 استبعاد المحددين"; }
+      }
+    };
+
+    window.unexcludeSelected = async () => {
+      const ids = Array.from(selectedIds).filter(id => {
+        const c = allContestants.find(x => x.id === id);
+        return isExcluded(c);
+      });
+      if (!ids.length) {
+        showToast("لا يوجد مستبعدون بين المحددين", true);
+        return;
+      }
+      if (!confirm(`سيتم إلغاء استبعاد ${toArabicDigits(ids.length)} متسابق وإرجاعهم للتوزيع. هل تريد المتابعة؟`)) return;
+      try {
+        for (const slice of chunksOf(ids, 200)) {
+          const batch = writeBatch(db);
+          slice.forEach(id => {
+            const c = allContestants.find(x => x.id === id);
+            batch.update(doc(db, COL_NAME, id), { excluded: false, excludeReason: "", excludedAt: null });
+            if (c && c.code) {
+              batch.set(doc(db, LOOKUP_COL, c.code), buildLookupRecord({ ...c, excluded: false, excludeReason: "" }));
+            }
+          });
+          await batch.commit();
+        }
+        showToast(`تم إلغاء استبعاد ${ids.length} متسابق`);
+      } catch (err) {
+        showToast("تعذر إلغاء الاستبعاد: " + err.message, true);
+      }
+    };
+
+    window.unexcludeOne = async (id) => {
+      const c = allContestants.find(x => x.id === id);
+      if (!c || !isExcluded(c)) return;
+      if (!confirm(`إلغاء استبعاد (${c.fullName})؟\nالسبب المسجل: ${c.excludeReason || "غير مسجل"}`)) return;
+      try {
+        const batch = writeBatch(db);
+        batch.update(doc(db, COL_NAME, id), { excluded: false, excludeReason: "", excludedAt: null });
+        if (c.code) {
+          batch.set(doc(db, LOOKUP_COL, c.code), buildLookupRecord({ ...c, excluded: false, excludeReason: "" }));
+        }
+        await batch.commit();
+        showToast("تم إلغاء الاستبعاد");
+      } catch (err) {
+        showToast("تعذر إلغاء الاستبعاد: " + err.message, true);
+      }
+    };
+
     window.applyScheduleToSelected = async () => {
-      const idsToUpdate = Array.from(selectedIds);
+      const chosen = Array.from(selectedIds);
+      const idsToUpdate = chosen.filter(id => {
+        const c = allContestants.find(x => x.id === id);
+        return !isExcluded(c);
+      });
+      const skippedExcluded = chosen.length - idsToUpdate.length;
       if (!idsToUpdate.length) {
-        showToast("يرجى تحديد متسابق واحد أو أكثر أولاً", true);
+        showToast(skippedExcluded
+          ? "كل المحددين مستبعدون من التوزيع — ألغِ استبعادهم أولاً"
+          : "يرجى تحديد متسابق واحد أو أكثر أولاً", true);
         return;
       }
 
@@ -313,7 +477,10 @@
         return;
       }
 
-      if (!confirm(`سيتم تطبيق الموعد التالي:\n(${scheduleText})\nعلى عدد (${idsToUpdate.length}) متسابق محدد. هل تريد المتابعة؟`)) return;
+      let confirmMsg = `سيتم تطبيق الموعد التالي:\n(${scheduleText})\nعلى عدد (${idsToUpdate.length}) متسابق محدد.`;
+      if (skippedExcluded) confirmMsg += `\nسيتم تجاهل ${toArabicDigits(skippedExcluded)} مستبعد من التوزيع.`;
+      confirmMsg += "\nهل تريد المتابعة؟";
+      if (!confirm(confirmMsg)) return;
 
       const btn = document.getElementById("bulk-apply-btn");
       btn.disabled = true;
@@ -574,13 +741,15 @@
         const waUrl = `https://wa.me/${formatWhatsAppPhone(c.phone || "")}?text=${waMsg}`;
         const sheetUrl = `exam-sheet.html?code=${encodeURIComponent(c.code)}`;
         const isChecked = selectedIds.has(c.id) ? "checked" : "";
+        const ex = isExcluded(c);
 
         return `
-          <div class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-4 space-y-3">
+          <div class="bg-white rounded-2xl shadow-sm border p-4 space-y-3 ${ex ? "border-red-300 ring-1 ring-red-200" : "border-emerald-100"}">
             <div class="flex flex-wrap justify-between items-start gap-2 border-b border-gray-100 pb-2">
               <div class="flex items-start gap-2.5">
                 <input type="checkbox" data-id="${c.id}" ${isChecked} onchange="onRowCheckboxChange(this)"
-                  class="row-select-checkbox mt-1 w-4 h-4 accent-emerald-700 rounded cursor-pointer" />
+                  title="${ex ? "مستبعد: لن يأخذ موعداً في التوزيع" : "تحديد للتوزيع"}"
+                  class="row-select-checkbox mt-1 w-4 h-4 rounded cursor-pointer ${ex ? "accent-red-700" : "accent-emerald-700"}" />
                 <div>
                   <h3 class="font-extrabold text-gray-900 text-base">${c.fullName}</h3>
                   <p class="text-xs font-bold text-emerald-700">${c.level}</p>
@@ -588,6 +757,11 @@
               </div>
               <span class="bg-emerald-100 text-emerald-900 font-extrabold text-xs px-3 py-1 rounded-full" dir="ltr">${c.code}</span>
             </div>
+
+            ${ex ? `<div class="rounded-xl bg-red-50 border-2 border-red-300 px-3 py-2 text-xs font-extrabold text-red-900 flex flex-wrap items-center gap-2">
+              <span>🚫 مستبعد من التوزيع — السبب: ${escapeHtml(c.excludeReason || "غير مسجل")}</span>
+              <button type="button" onclick="unexcludeOne('${c.id}')" class="mr-auto bg-white hover:bg-red-100 text-red-800 border border-red-300 text-xs font-bold px-3 py-1.5 rounded-lg">↩️ إلغاء الاستبعاد</button>
+            </div>` : ""}
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-gray-600">
               <div><strong>الرقم القومي:</strong> ${c.nationalId || "-"}</div>
