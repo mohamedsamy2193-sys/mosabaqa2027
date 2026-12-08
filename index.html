@@ -238,35 +238,62 @@
     #quran-mute:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
     #quran-mute svg{width:18px;height:18px;display:block;color:var(--gold);flex:0 0 18px}
     #quran-mute svg[hidden]{display:none}
-    /* ===== لوحة إحصائيات المسابقة: كارت لكل مستوى، تحت الاستمارة في عمود واحد ===== */
-    .stats-panel{min-width:0;margin-top:20px}
-    .stats-head{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:12px;padding:8px 12px;background:linear-gradient(135deg,#f3d98e,#d9b45e 62%,#c39a3f);color:#0a2118;box-shadow:0 12px 26px -18px rgba(217,180,94,.85)}
-    .stats-head .h-lbl{font-size:12.5px;font-weight:800;line-height:1.45}
-    .stats-head .h-tot{display:flex;align-items:baseline;gap:4px;flex:0 0 auto}
-    .stats-head .h-tot b{font-size:24px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
-    .stats-head .h-tot small{font-size:10.5px;font-weight:800;opacity:.72}
-    .stats-legend{display:flex;gap:12px;margin:7px 2px 0;font-size:10.5px;font-weight:700;color:var(--muted)}
-    .stats-legend i{font-style:normal;display:inline-flex;align-items:center;gap:4px}
-    .stats-legend i:before{content:"";width:6px;height:6px;border-radius:50%;display:inline-block}
-    .stats-legend .lg-m:before{background:#e6c47c}
-    .stats-legend .lg-f:before{background:#e9a0b4}
-    .stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
-    .lvl-card{border:1px solid rgba(244,238,220,.13);border-right:3px solid var(--gold);border-radius:10px;background:linear-gradient(135deg,rgba(244,238,220,.075),rgba(244,238,220,.02));padding:5px 8px 6px;min-width:0;overflow:hidden}
-    .lvl-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
-    .lvl-name{min-width:0;font-size:10px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .lvl-total{flex:0 0 auto;font-size:16px;font-weight:800;color:var(--gold);line-height:1.2;font-variant-numeric:tabular-nums}
-    .lvl-split{display:flex;gap:4px;margin-top:3px}
-    .lvl-split span{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:3px;font-size:10.5px;font-weight:800;line-height:1.5;border-radius:6px;padding:1px 2px;font-variant-numeric:tabular-nums}
-    .lvl-split span:before{content:"";width:5px;height:5px;border-radius:50%;flex:0 0 5px;display:inline-block}
-    .lvl-split .m{background:rgba(230,196,124,.14);color:#e6c47c}
-    .lvl-split .m:before{background:#e6c47c}
-    .lvl-split .f{background:rgba(233,160,180,.14);color:#e9a0b4}
-    .lvl-split .f:before{background:#e9a0b4}
-    .lvl-card.zero{opacity:.5}
+    /* ملاحظة الاستبعاد داخل نتيجة الاستعلام */
+    #inquiry-result .exclude-note{display:block;border:2px solid #b4544f;border-radius:14px;background:linear-gradient(180deg,#3a1715,#2a0f0e);padding:11px 13px;margin:2px 0 2px}
+    #inquiry-result .exclude-note b{display:block;font-size:13.5px;font-weight:800;color:#ffd9c9;line-height:1.5}
+    #inquiry-result .exclude-note span{display:block;font-size:12.5px;font-weight:800;color:#ffc7b8;margin-top:3px;line-height:1.6}
+    #inquiry-result .exclude-note small{display:block;font-size:11px;font-weight:700;color:rgba(255,217,201,.78);margin-top:5px;line-height:1.7}
+    /* ===== لوحة إحصائيات المسابقة (إنفوجرافيك): ملخّص أرقام + شريط لكل مستوى ===== */
+    .stats-panel{min-width:0;margin-top:22px}
+    .stats-box{border:1px solid rgba(217,180,94,.30);border-radius:18px;background:linear-gradient(168deg,#0d3a26,#0a2118 62%,#06170f);padding:12px 11px 13px;box-shadow:0 18px 40px -28px #000,inset 0 1px 0 rgba(244,238,220,.05)}
+    .stats-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:10px}
+    .stats-head .h-txt{min-width:0}
+    .stats-head .h-lbl{display:block;font-size:13.5px;font-weight:800;color:var(--gold);line-height:1.35}
+    .stats-head .h-sub{display:block;font-size:9.5px;font-weight:700;color:var(--muted);margin-top:1px;line-height:1.5}
+    .h-legend{flex:0 0 auto;display:flex;gap:8px;font-size:9.5px;font-weight:800;color:var(--muted);padding-top:2px}
+    .h-legend i{font-style:normal;display:inline-flex;align-items:center;gap:3px}
+    .h-legend i:before{content:"";width:6px;height:6px;border-radius:50%;display:inline-block}
+    .h-legend .lg-m:before{background:#e6c47c}
+    .h-legend .lg-f:before{background:#e9a0b4}
+    .stats-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:11px}
+    .sum-tile{min-width:0;text-align:center;border-radius:11px;padding:7px 3px 8px;background:linear-gradient(160deg,rgba(244,238,220,.10),rgba(244,238,220,.03));border:1px solid rgba(244,238,220,.12)}
+    .sum-tile b{display:block;font-size:18px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--cream)}
+    .sum-tile small{display:block;font-size:9px;font-weight:800;line-height:1.4;margin-top:1px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .sum-tile.t-total{background:linear-gradient(160deg,#f3d98e,#d9b45e 70%,#c39a3f);border-color:#f3d98e;box-shadow:0 10px 20px -14px rgba(217,180,94,.9)}
+    .sum-tile.t-total b{color:#0a2118;font-size:20px}
+    .sum-tile.t-total small{color:rgba(10,33,24,.72)}
+    .sum-tile.t-m{border-color:rgba(230,196,124,.38)}
+    .sum-tile.t-m b{color:#e6c47c}
+    .sum-tile.t-f{border-color:rgba(233,160,180,.38)}
+    .sum-tile.t-f b{color:#e9a0b4}
+    .stats-bars{display:flex;flex-direction:column;gap:6px}
+    .bar-row{min-width:0;border-radius:11px;padding:6px 8px 7px;background:linear-gradient(135deg,rgba(244,238,220,.07),rgba(244,238,220,.02));border:1px solid rgba(244,238,220,.10);border-right:3px solid var(--gold)}
+    .bar-top{display:flex;align-items:center;gap:5px;min-width:0}
+    .bar-name{flex:1 1 auto;min-width:0;font-size:11.5px;font-weight:800;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .bar-split{flex:0 0 auto;display:flex;gap:3px}
+    .bar-split i{font-style:normal;display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:800;line-height:1.6;padding:0 5px;border-radius:6px;font-variant-numeric:tabular-nums}
+    .bar-split i:before{content:"";width:5px;height:5px;border-radius:50%;flex:0 0 5px;display:inline-block}
+    .bar-split .m{background:rgba(230,196,124,.15);color:#e6c47c}
+    .bar-split .m:before{background:#e6c47c}
+    .bar-split .f{background:rgba(233,160,180,.15);color:#e9a0b4}
+    .bar-split .f:before{background:#e9a0b4}
+    .bar-end{flex:0 0 auto;display:flex;align-items:baseline;gap:3px}
+    .bar-end b{font-size:14px;font-weight:800;line-height:1.1;color:var(--gold);font-variant-numeric:tabular-nums}
+    .bar-end small{font-size:9.5px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+    .bar-track{display:flex;height:8px;margin-top:5px;border-radius:999px;background:rgba(244,238,220,.09);overflow:hidden}
+    .bar-seg{display:block;height:100%;min-width:0}
+    .bar-seg.m{background:linear-gradient(180deg,#f0d495,#d9b45e)}
+    .bar-seg.f{background:linear-gradient(180deg,#f0b4c6,#e09aae);box-shadow:inset -2px 0 0 rgba(6,23,15,.45)}
+    .bar-row.zero{opacity:.5}
     @media(min-width:520px){
-      .lvl-name{font-size:10.5px}
-      .lvl-total{font-size:17px}
-      .lvl-split span{font-size:11px}
+      .stats-box{padding:14px 13px 15px}
+      .sum-tile b{font-size:20px}
+      .sum-tile.t-total b{font-size:23px}
+      .sum-tile small{font-size:10px}
+      .bar-name{font-size:12.5px}
+      .bar-split i{font-size:10.5px}
+      .bar-end b{font-size:15px}
+      .bar-track{height:9px}
     }
   </style>
 </head>
@@ -523,12 +550,17 @@
 
       <!-- لوحة الإحصائيات: تحت الاستمارة، ولا تظهر إطلاقاً إلا إذا كان مستند العدّاد العام موجوداً ومقروءاً -->
       <div id="stats-card" class="stats-panel" hidden>
-        <div class="stats-head">
-          <span class="h-lbl">المسجلون حتى الآن</span>
-          <span class="h-tot"><b id="stats-total">0</b><small>متسابق</small></span>
+        <div class="stats-box">
+          <div class="stats-head">
+            <div class="h-txt">
+              <span class="h-lbl">إحصائيات المسابقة</span>
+              <span class="h-sub">أرقام محدّثة من قاعدة بيانات التسجيل</span>
+            </div>
+            <span class="h-legend"><i class="lg-m">ذكور</i><i class="lg-f">إناث</i></span>
+          </div>
+          <div class="stats-sum" id="stats-sum"></div>
+          <div class="stats-bars" id="stats-grid"></div>
         </div>
-        <div class="stats-legend"><i class="lg-m">ذكر</i><i class="lg-f">أنثى</i></div>
-        <div class="stats-grid" id="stats-grid"></div>
       </div>
     </div>
   </div>
@@ -714,8 +746,8 @@
     function renderStatsCard() {
       const cardEl = document.getElementById("stats-card");
       const grid = document.getElementById("stats-grid");
-      const totalEl = document.getElementById("stats-total");
-      if (!cardEl || !grid || !totalEl || !statsData) return;
+      const sumEl = document.getElementById("stats-sum");
+      if (!cardEl || !grid || !sumEl || !statsData) return;
       const levels = statsData.levels || {};
       const rows = LEVEL_STATS.map(l => {
         const v = (levels[l.key] && typeof levels[l.key] === "object") ? levels[l.key] : {};
@@ -723,16 +755,42 @@
         return { short: l.short, m, f, t: m + f };
       });
       const classified = rows.reduce((sum, r) => sum + r.t, 0);
-      grid.innerHTML = rows.map(r => `
-        <article class="lvl-card${r.t ? "" : " zero"}">
-          <div class="lvl-top">
-            <span class="lvl-name">${r.short}</span>
-            <b class="lvl-total">${fmtStat(r.t)}</b>
+      const males = rows.reduce((sum, r) => sum + r.m, 0);
+      const females = rows.reduce((sum, r) => sum + r.f, 0);
+      const total = statsNum(statsData.total);
+
+      sumEl.innerHTML = `
+        <div class="sum-tile t-total"><b id="stats-total">${fmtStat(total)}</b><small>الإجمالي</small></div>
+        <div class="sum-tile t-m"><b>${fmtStat(males)}</b><small>ذكور</small></div>
+        <div class="sum-tile t-f"><b>${fmtStat(females)}</b><small>إناث</small></div>`;
+
+      // النسب من الإجمالي. لو كل السجلات مصنّفة نوزّع فرق التقريب (أكبر باقي) عشان المجموع يطلع ١٠٠٪
+      const raw = rows.map(r => (total > 0 ? (r.t / total) * 100 : 0));
+      const pcts = raw.map(p => Math.round(p));
+      if (total > 0 && classified === total) {
+        const diff = 100 - pcts.reduce((a, b) => a + b, 0);
+        if (diff !== 0) {
+          const order = raw.map((p, i) => ({ i, frac: p - Math.floor(p) }))
+            .sort((a, b) => (diff > 0 ? b.frac - a.frac : a.frac - b.frac));
+          for (let k = 0; k < Math.abs(diff); k++) pcts[order[k % order.length].i] += diff > 0 ? 1 : -1;
+        }
+      }
+
+      grid.innerHTML = rows.map((r, i) => {
+        const pct = pcts[i];
+        const wm = r.t > 0 ? (r.m / r.t) * 100 : 0;
+        const wf = r.t > 0 ? 100 - wm : 0;
+        return `
+        <article class="bar-row${r.t ? "" : " zero"}">
+          <div class="bar-top">
+            <span class="bar-name">المستوى ${r.short}</span>
+            <span class="bar-split"><i class="m">${fmtStat(r.m)}</i><i class="f">${fmtStat(r.f)}</i></span>
+            <span class="bar-end"><b>${fmtStat(r.t)}</b><small>${pct}%</small></span>
           </div>
-          <div class="lvl-split"><span class="m">${fmtStat(r.m)}</span><span class="f">${fmtStat(r.f)}</span></div>
-        </article>`).join("");
+          <div class="bar-track"><span class="bar-seg m" style="width:${wm.toFixed(1)}%"></span><span class="bar-seg f" style="width:${wf.toFixed(1)}%"></span></div>
+        </article>`;
+      }).join("");
       grid.hidden = classified === 0;
-      totalEl.textContent = fmtStat(statsData.total);
       cardEl.hidden = false;
     }
 
@@ -1314,8 +1372,30 @@
           return;
         }
         const d = snap.data();
+        const isExcluded = d.excluded === true;
+        const excludeReason = String(d.excludeReason || "").trim()
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
         const examReady = hasScheduledExam(d.examSchedule);
         const sheetUrl = `exam-sheet.html?code=${encodeURIComponent(d.code)}`;
+
+        // المستبعد: يرى اسمه وكوده ومستواه وسبب الاستبعاد فقط — بدون موعد ولا مكان ولا نتيجة
+        if (isExcluded) {
+          box.innerHTML = `
+            <div class="bg-emerald-50 border-2 border-emerald-600 rounded-2xl p-5 space-y-4 anim-fade-up">
+              <div class="flex justify-between items-center border-b border-emerald-200 pb-2">
+                <span class="font-extrabold text-emerald-950 text-lg">${d.fullName}</span>
+                <span class="bg-emerald-700 text-white text-xs font-bold px-3 py-1 rounded-full" dir="ltr">${d.code}</span>
+              </div>
+              <p class="text-sm font-bold text-emerald-800">المستوى: ${d.level}</p>
+              <div class="exclude-note">
+                <b>تم استبعادك تلقائيًا من اللجنة المنظمة للمسابقة</b>
+                ${excludeReason ? `<span>السبب: ${excludeReason}</span>` : ""}
+                <small>لو في خطأ في بياناتك، كلّم لجنة الزكاة بمحلة سبك لمراجعة حالتك.</small>
+              </div>
+            </div>
+          `;
+          return;
+        }
 
         box.innerHTML = `
           <div class="bg-emerald-50 border-2 border-emerald-600 rounded-2xl p-5 space-y-4 anim-fade-up">
