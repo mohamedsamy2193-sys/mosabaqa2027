@@ -535,6 +535,35 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     const LOOKUP_COL = "lookup_2027";
     const VERIFY_BASE = "https://mohamedsamy2193-sys.github.io/mosabaqa2027/exam-sheet.html";
 
+    /* ===== المسمّى المعتمد لكل مستوى (مصدر واحد) =====
+       نفس جدول CANONICAL_LEVELS الموجود في admin.html — لو اتغيّر هناك يتغيّر هنا.
+       الاستمارة تطبع المسمّى المعتمد مهما كانت الصيغة القديمة المخزّنة في سجل المتسابق
+       (زي «٢٠٠ جزء حتي سورة الأنفال»)، فلا يطلع متسابق باستمارة بصيغة ومتسابق بصيغة تانية. */
+    const CANONICAL_LEVELS = [
+      { short: "المستوى المتميز", birth: "٢٠٠٤", exam: "شفوي وتحريري", syllabus: "القرآن الكريم كاملاً مع أحكام التجويد والتلاوة" },
+      { short: "المستوى الأول", birth: "٢٠٠٦", exam: "شفوي وتحريري", syllabus: "القرآن الكريم كاملاً" },
+      { short: "المستوى الثاني", birth: "٢٠٠٨", exam: "شفوي فقط", syllabus: "٢٥ جزءاً حتى نهاية سورة المائدة" },
+      { short: "المستوى الثالث", birth: "٢٠١٠", exam: "شفوي فقط", syllabus: "٢٠ جزءاً حتى نهاية سورة يونس" },
+      { short: "المستوى الرابع", birth: "٢٠١٢", exam: "شفوي فقط", syllabus: "نصف القرآن الكريم حتى نهاية سورة الكهف" },
+      { short: "المستوى الخامس", birth: "٢٠١٤", exam: "شفوي فقط", syllabus: "١٠ أجزاء حتى نهاية سورة الروم" },
+      { short: "المستوى السادس", birth: "٢٠١٥", exam: "شفوي فقط", syllabus: "ربع القرآن الكريم حتى نهاية سورة يس" },
+      { short: "المستوى السابع", birth: "٢٠١٦", exam: "شفوي فقط", syllabus: "٥ أجزاء حتى نهاية سورة الأحقاف" },
+      { short: "المستوى الثامن", birth: "٢٠١٧", exam: "شفوي فقط", syllabus: "٣ أجزاء حتى نهاية سورة المجادلة" }
+    ];
+
+    // نص المستوى المعتمد — نفس صيغة قائمة «كل المستويات» في لوحة الإدارة
+    function levelLabel(l) {
+      return `${l.short} — مواليد ${l.birth} (${l.exam} • ${l.syllabus})`;
+    }
+
+    // يرجّع المسمّى المعتمد اعتماداً على اسم المستوى فقط، ويتجاهل أي صيغة قديمة لمقدار الحفظ
+    function canonicalLevel(stored) {
+      const s = String(stored == null ? "" : stored).trim();
+      if (!s) return "";
+      const hit = CANONICAL_LEVELS.find(l => s.includes(l.short));
+      return hit ? levelLabel(hit) : s;
+    }
+
     const arabicOrdinals = [
       "الأول", "الثاني", "الثالث", "الرابع", "الخامس",
       "السادس", "السابع", "الثامن", "التاسع", "العاشر"
@@ -632,7 +661,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         const sched = splitSchedule(d.examSchedule);
 
         document.getElementById("sh-name").textContent = d.fullName || "-";
-        document.getElementById("sh-level").textContent = d.level || "-";
+        document.getElementById("sh-level").textContent = canonicalLevel(d.level) || "-";
         document.getElementById("sh-code").textContent = d.code || code;
         document.getElementById("sh-when").textContent = sched.when;
         document.getElementById("sh-place").textContent = sched.place;
