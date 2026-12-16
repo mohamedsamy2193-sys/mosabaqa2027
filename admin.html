@@ -10,6 +10,45 @@
     body { font-family: 'Cairo', sans-serif; background-color: #f4f7f5; color: #1e293b; }
     .emerald-grad { background: linear-gradient(135deg, #064e3b 0%, #047857 100%); }
   </style>
+
+  <style>
+    .admin-tabs { max-width: 56rem; margin: 0 auto; padding: .75rem 1rem 0; }
+    .admin-tabs[hidden] { display: none !important; }
+    .admin-tab-strip { display: flex; gap: .4rem; border-bottom: 1px solid #d1d5db; }
+    .admin-tab-button { appearance: none; border: 1px solid #d1d5db; border-bottom: 0; border-radius: .65rem .65rem 0 0; padding: .45rem 1rem; background: #fff; color: #334155; font: inherit; font-size: .875rem; font-weight: 700; cursor: pointer; }
+    .admin-tab-button[aria-selected="true"] { background: #047857; border-color: #047857; color: #fff; }
+    #review-tab-content[hidden] { display: none !important; }
+    #section-admin.review-tab-active > #admin-login-box { display: none !important; }
+    #admin-dashboard.review-tab-active > :not(#review-tab-content) { display: none !important; }
+  </style>
+  <script>
+    (function () {
+      function setAdminTab(tabName) {
+        const strip = document.getElementById("admin-tabs");
+        const section = document.getElementById("section-admin");
+        const dashboard = document.getElementById("admin-dashboard");
+        const review = document.getElementById("review-tab-content");
+        if (!strip || !section || !dashboard || !review) return false;
+        const reviewActive = tabName === "review";
+        section.classList.toggle("review-tab-active", reviewActive);
+        dashboard.classList.toggle("review-tab-active", reviewActive);
+        review.hidden = !reviewActive;
+        strip.querySelectorAll("[data-admin-tab]").forEach(function (button) {
+          button.setAttribute("aria-selected", String(button.dataset.adminTab === tabName));
+        });
+        return true;
+      }
+      window.setAdminTab = setAdminTab;
+      document.addEventListener("click", function (event) {
+        const button = event.target.closest && event.target.closest("[data-admin-tab]");
+        if (button) setAdminTab(button.dataset.adminTab);
+      });
+      document.addEventListener("DOMContentLoaded", function () {
+        setAdminTab("main");
+      }, { once: true });
+      if (document.readyState !== "loading") setAdminTab("main");
+    })();
+  </script>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -25,6 +64,13 @@
       </p>
     </div>
   </header>
+  <nav id="admin-tabs" class="admin-tabs" role="tablist" aria-label="أقسام لوحة الإدارة" hidden>
+    <div class="admin-tab-strip">
+      <button type="button" class="admin-tab-button" role="tab" data-admin-tab="main" aria-selected="true" aria-controls="section-admin">الرئيسية</button>
+      <button type="button" class="admin-tab-button" role="tab" data-admin-tab="review" aria-selected="false" aria-controls="review-tab-content">المراجعة</button>
+    </div>
+  </nav>
+
 
   <!-- المحتوى الرئيسي -->
   <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6">
@@ -116,7 +162,8 @@
         </section>
 
         <!-- قسم المراجعة بعد غلق التسجيل: فحص الشروط + اعتماد/استبعاد من نفس الشاشة -->
-        <section id="review-panel" class="bg-white rounded-2xl shadow-md border-2 border-emerald-300 p-4 space-y-3">
+        <div id="review-tab-content" hidden>
+<section id="review-panel" class="bg-white rounded-2xl shadow-md border-2 border-emerald-300 p-4 space-y-3">
           <div class="flex flex-wrap items-start justify-between gap-2 border-b border-gray-100 pb-2">
             <div class="max-w-xl">
               <h3 class="text-sm md:text-base font-extrabold text-emerald-900">🔎 قسم المراجعة — فحص الشروط بعد غلق التسجيل</h3>
@@ -187,6 +234,7 @@
             السكن: استمارة التسجيل لا تسأل عن العنوان، فالعنوان يُقرأ من شهادة الميلاد (زر 🪪 في كل سجل). لو السجل فيه حقل عنوان مسجل من نسخة قديمة وما ذكرش «محلة سبك»، بيظهر تنبيه تلقائي. اعتماد السجل معناه إنك راجعته — ومنه عنوان الشهادة — وقبلته.
           </p>
         </section>
+        </div>
 
         <!-- أداة توزيع المواعيد للمتسابقين المحددين (تحديد مفتوح بأي عدد) -->
         <div class="bg-amber-50/80 rounded-2xl shadow-sm border-2 border-amber-300 p-4 space-y-3">
@@ -749,6 +797,9 @@
       if (user) {
         document.getElementById("admin-login-box").classList.add("hidden");
         document.getElementById("admin-dashboard").classList.remove("hidden");
+        if (window.setAdminTab) window.setAdminTab("main");
+        const adminTabs = document.getElementById("admin-tabs");
+        if (adminTabs) adminTabs.hidden = false;
         startAdminListener();
       } else {
         if (unsubscribeList) {
@@ -758,6 +809,9 @@
         allContestants = [];
         selectedIds.clear();
         updateSelectedCounter();
+        if (window.setAdminTab) window.setAdminTab("main");
+        const adminTabs = document.getElementById("admin-tabs");
+        if (adminTabs) adminTabs.hidden = true;
         document.getElementById("admin-dashboard").classList.add("hidden");
         document.getElementById("admin-login-box").classList.remove("hidden");
       }
