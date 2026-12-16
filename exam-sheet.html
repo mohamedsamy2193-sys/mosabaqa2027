@@ -362,7 +362,7 @@
     }
 
     /* ---------- الطباعة ---------- */
-    @page { size: A4; margin: 12mm; }
+    @page { size: A4 portrait; margin: 8mm; }
 
     @media print {
       html, body {
@@ -374,7 +374,8 @@
 
       .sheet {
         width: auto;
-        height: 271mm;
+        /* الارتفاع بيطلع من المحتوى نفسه — ارتفاع ثابت 271 مم كان بيعدّي مساحة A4 فيتقطّع لصفحتين */
+        height: auto;
         min-height: 0;
         margin: 0;
         /* هامش جانبي صغير جوّه الورقة: من غير كده الطابعة/الـ PDF بتقص الخط الأيمن */
@@ -392,12 +393,16 @@
         print-color-adjust: exact;
       }
 
-      .sheet, .doc-head, section, .grades, .sign, tr, .sign-box, .notes, .qr, .doc-foot {
+      .doc-head, section, .grades, .sign, tr, .sign-box, .notes, .qr, .doc-foot {
         break-inside: avoid;
         page-break-inside: avoid;
       }
       thead { display: table-header-group; }
       h1, h2 { break-after: avoid; page-break-after: avoid; }
+
+      /* صفوف الدرجات أقصر شوية في الطباعة (٩ مم بدل ٩٫٥) عشان يفضل هامش أمان أسفل الصفحة
+         حتى لو الطابعة حسبت هوامش أكبر من ٨ مم، فالاستمارة تفضل في صفحة واحدة */
+      .grades table tbody td { height: 9mm; min-height: 9mm; }
 
       /* التظليلات الخفيفة تطبع، والنص يفضل غامق */
       .fields th, .grades table thead th, .grades table tfoot td { background: var(--tint-2) !important; }
@@ -533,7 +538,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
     const LOOKUP_COL = "lookup_2027";
-    const VERIFY_BASE = "https://mohamedsamy2193-sys.github.io/mosabaqa2027/exam-sheet.html";
+    // صفحة «الاستعلام بالكود» — رمز التحقق بيفتح بيانات المتسابق عليها مباشرة
+    const VERIFY_BASE = "https://mohamedsamy2193-sys.github.io/mosabaqa2027/index.html";
 
     /* ===== المسمّى المعتمد لكل مستوى (مصدر واحد) =====
        نفس جدول CANONICAL_LEVELS الموجود في admin.html — لو اتغيّر هناك يتغيّر هنا.
@@ -599,7 +605,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       return { when: s, place: "-" };
     }
 
-    // رمز التحقق: نفس رابط الاستمارة بالكود — من غير أي بيانات شخصية
+    // رمز التحقق: رابط صفحة الاستعلام بالكود — بيفتح بيانات المتسابق على الموقع، ومن غير أي بيانات شخصية في الرابط
     function renderVerificationQr(code) {
       const box = document.getElementById("qr-box");
       if (!box || typeof qrcode !== "function") return;

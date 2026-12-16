@@ -1434,6 +1434,35 @@
         box.innerHTML = `<div class="bg-red-50 border border-red-200 text-red-800 rounded-xl p-4 text-center font-bold">تعذر الاستعلام: ${err.message}</div>`;
       }
     };
+
+    // ===== فتح الاستعلام تلقائياً من الرابط =====
+    // ده الرابط اللي جوّه رمز التحقق في استمارة الاختبار المطبوعة: index.html?code=MS-2027-0000
+    // بيفتح صفحة «الاستعلام بالكود» ويجيب بيانات المتسابق على طول، من غير كتابة الكود.
+    async function runInquiryFromUrl() {
+      const params = new URLSearchParams(location.search);
+      if (!params.has("code")) return;
+
+      const search = location.search;
+      const raw = (params.get("code") || "").trim().toUpperCase();
+
+      if (typeof window.showView === "function") window.showView("inquiry");
+      // نحافظ على ?code= في شريط العنوان عشان إعادة تحميل الصفحة تفضل شغالة
+      try { history.replaceState(null, "", location.pathname + search + "#inquiry"); } catch (e) {}
+
+      const box = document.getElementById("inquiry-result");
+      if (!raw) {
+        box.classList.remove("hidden");
+        box.innerHTML = `<div class="bg-red-50 border border-red-200 text-red-800 rounded-xl p-4 text-center font-bold">الرابط مفيهوش كود متسابق. اكتب الكود في الخانة اللي فوق بالشكل <span dir="ltr">MS-2027-XXXX</span> واستعلم تاني.</div>`;
+        return;
+      }
+
+      const input = document.getElementById("search-code");
+      if (input) input.value = raw;
+      await window.searchByCode();
+    }
+
+    if (document.readyState === "complete") runInquiryFromUrl();
+    else window.addEventListener("load", runInquiryFromUrl);
   </script>
 
   <script>
