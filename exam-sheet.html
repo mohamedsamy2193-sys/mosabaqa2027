@@ -538,8 +538,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
     const LOOKUP_COL = "lookup_2027";
-    // صفحة «الاستعلام بالكود» — رمز التحقق بيفتح بيانات المتسابق عليها مباشرة
-    const VERIFY_BASE = "https://mohamedsamy2193-sys.github.io/mosabaqa2027/index.html";
+    // صفحة «بطاقة المتسابق» المستقلة — رمز التحقق بيفتح البطاقة على طول
+    const VERIFY_BASE = "https://mohamedsamy2193-sys.github.io/mosabaqa2027/card.html";
 
     /* ===== المسمّى المعتمد لكل مستوى (مصدر واحد) =====
        نفس جدول CANONICAL_LEVELS الموجود في admin.html — لو اتغيّر هناك يتغيّر هنا.

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>بطاقة المتسابق — مسابقة لجنة الزكاة بمحلة سبك ٢٠٢٧</title>
+<link rel="icon" href="logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{--bg:#0a2118;--gold:#d9b45e;--cream:#f4eedc;--muted:rgba(244,238,220,.68);--line:rgba(244,238,220,.16)}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Cairo',system-ui,'Segoe UI',Tahoma,Arial,sans-serif;
+    background:radial-gradient(900px 420px at 82% 0%,rgba(217,180,94,.15),transparent 62%),linear-gradient(160deg,#0a2118 0%,#0f3323 58%,#06170f 100%);
+    background-color:var(--bg);
+    color:var(--cream);
+    min-height:100vh;
+    -webkit-text-size-adjust:100%;
+  }
+  /* الصفحة كلها: البطاقة في النص، ورابط رجوع صغير تحت */
+  .page{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px 16px 28px;overflow-x:clip}
+  .slot{width:100%;max-width:400px;min-width:0;margin:0 auto}
+
+  /* ===== بطاقة المتسابق (التصميم المعتمد) ===== */
+  .ccard{direction:rtl;background:linear-gradient(180deg,#06170f,#0a2118);border:2px solid var(--gold);border-radius:16px;box-shadow:0 0 0 4px rgba(217,180,94,.18),0 18px 40px -22px rgba(0,0,0,.7);overflow:hidden}
+  .ccard-head{display:flex;align-items:center;justify-content:center;gap:9px;padding:6px 11px;border-bottom:2px solid var(--gold);background:linear-gradient(180deg,#06170f,#0a2118)}
+  .ccard-head img{width:32px;height:32px;border-radius:50%;object-fit:contain;background:#fff;padding:2px;box-shadow:0 0 0 2px var(--gold);flex:0 0 32px}
+  .ccard-head .t{min-width:0;text-align:center}
+  .ccard-head b{display:block;font-size:15px;font-weight:800;line-height:1.35;color:var(--gold);white-space:nowrap}
+  .ccard-head small{display:block;font-size:11px;font-weight:700;line-height:1.25;color:var(--muted);margin-top:1px}
+  .ccard-band{background:linear-gradient(90deg,#f3d98e,#d9b45e 55%,#bc9133);color:#0d3a26;text-align:center;font-size:11.5px;font-weight:800;padding:11px 10px;letter-spacing:.2px;line-height:1.4}
+  .ccard-row{display:grid;grid-template-columns:30% 70%;border-top:1px solid rgba(13,58,38,.16)}
+  .ccard-row:first-child{border-top:0}
+  .ccard-row .k{background:#efe4c4;color:#0d3a26;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:5px 6px;line-height:1.4;text-align:center}
+  .ccard-row .v{background:#fffdf5;color:#0d3a26;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:flex-start;padding:5px 11px;line-height:1.4;min-height:30px;word-break:break-word;overflow-wrap:anywhere;text-align:right}
+  .ccard-row .v .num{unicode-bidi:isolate;letter-spacing:.5px}
+  .ccard-row.lvl .k{background:#f9ecc9}
+  .ccard-row.lvl .v{background:#f9ecc9;font-size:10.5px;line-height:1.7;padding:5px 11px}
+  .ccard-row .v.na{font-size:11px;font-weight:700;color:#8a7a4e}
+  .ccard-foot{background:#f2e7cb;color:#6b7f6f;font-size:9.5px;font-weight:700;text-align:center;padding:6px 10px;border-top:1px solid rgba(13,58,38,.16);line-height:1.6}
+
+  /* ===== رسالة قصيرة: كود ناقص أو غير موجود ===== */
+  .msg{background:rgba(6,23,15,.72);border:1px solid rgba(217,180,94,.42);border-radius:14px;padding:22px 18px;text-align:center;box-shadow:0 18px 40px -26px #000}
+  .msg b{display:block;font-size:17px;font-weight:800;color:var(--gold);line-height:1.6}
+  .msg span{display:block;margin-top:8px;font-size:13.5px;font-weight:600;color:var(--muted);line-height:1.9}
+  .msg .code{display:inline-block;margin-top:10px;font-size:14px;font-weight:800;color:var(--cream);letter-spacing:1px;unicode-bidi:isolate}
+
+  .loading{text-align:center;font-size:13.5px;font-weight:700;color:var(--muted);padding:26px 0}
+
+  /* رابط الرجوع للموقع — صغير وواضح */
+  .back{font-size:12.5px;font-weight:700;color:var(--muted);text-decoration:none;border-bottom:1px solid rgba(244,238,220,.28);padding-bottom:2px;transition:color .2s ease,border-color .2s ease}
+  .back:hover,.back:focus-visible{color:var(--gold);border-color:var(--gold)}
+
+  @media(max-width:360px){
+    .ccard-head b{font-size:12px;white-space:normal}
+    .ccard-head small{font-size:10px}
+    .ccard-head img{width:26px;height:26px;flex:0 0 26px}
+    .ccard-row .k{font-size:11px;padding:5px 4px}
+    .ccard-row .v{font-size:12px;padding:5px 9px}
+    .ccard-row.lvl .v{font-size:10px}
+    .ccard-band{font-size:11px}
+  }
+
+  /* ===== الطباعة: البطاقة لوحدها في صفحة واحدة ===== */
+  @media print{
+    @page{size:A4;margin:14mm}
+    body{background:#fff!important;color:#0a2118;min-height:0}
+    .page{min-height:0;display:block;padding:0}
+    .slot{max-width:120mm;margin:0 auto}
+    .back,.loading{display:none!important}
+    .ccard{box-shadow:none;break-inside:avoid;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .msg{background:#fff;color:#0a2118;box-shadow:none;border-color:#0a2118}
+    .msg b{color:#0a2118}
+    .msg span{color:#3c4a41}
+    .msg .code{color:#0a2118}
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="slot" id="slot">
+    <p class="loading">جاري تحميل البطاقة…</p>
+  </div>
+  <a class="back" href="index.html">الرجوع إلى موقع المسابقة</a>
+</main>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+  import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDNeDaIjSi6YQNONboi7V3JCjB4TUu6TOw",
+    authDomain: "mosabaqa2027.firebaseapp.com",
+    projectId: "mosabaqa2027",
+    storageBucket: "mosabaqa2027.firebasestorage.app",
+    messagingSenderId: "884137513531",
+    appId: "1:884137513531:web:97de536633d2d0d573021e",
+    measurementId: "G-VYHNCCTEL8"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  // قراءة فقط من الجدول العام: نفس المستند اللي بيقرأه الاستعلام في الموقع — مفيش أي كتابة
+  const LOOKUP_COL = "lookup_2027";
+  const CODE_RE = /^MS-2027-[0-9]{4}$/;
+
+  /* ===== المسمّى المعتمد لكل مستوى (نفس جدول الاستمارة) =====
+     البطاقة تطبع المسمّى المعتمد مهما كانت الصيغة القديمة المخزّنة في سجل المتسابق. */
+  const CANONICAL_LEVELS = [
+    { short: "المستوى المتميز", birth: "٢٠٠٤", exam: "شفوي وتحريري", syllabus: "القرآن الكريم كاملاً مع أحكام التجويد والتلاوة" },
+    { short: "المستوى الأول", birth: "٢٠٠٦", exam: "شفوي وتحريري", syllabus: "القرآن الكريم كاملاً" },
+    { short: "المستوى الثاني", birth: "٢٠٠٨", exam: "شفوي فقط", syllabus: "٢٥ جزءاً حتى نهاية سورة المائدة" },
+    { short: "المستوى الثالث", birth: "٢٠١٠", exam: "شفوي فقط", syllabus: "٢٠ جزءاً حتى نهاية سورة يونس" },
+    { short: "المستوى الرابع", birth: "٢٠١٢", exam: "شفوي فقط", syllabus: "نصف القرآن الكريم حتى نهاية سورة الكهف" },
+    { short: "المستوى الخامس", birth: "٢٠١٤", exam: "شفوي فقط", syllabus: "١٠ أجزاء حتى نهاية سورة الروم" },
+    { short: "المستوى السادس", birth: "٢٠١٥", exam: "شفوي فقط", syllabus: "ربع القرآن الكريم حتى نهاية سورة يس" },
+    { short: "المستوى السابع", birth: "٢٠١٦", exam: "شفوي فقط", syllabus: "٥ أجزاء حتى نهاية سورة الأحقاف" },
+    { short: "المستوى الثامن", birth: "٢٠١٧", exam: "شفوي فقط", syllabus: "٣ أجزاء حتى نهاية سورة المجادلة" }
+  ];
+
+  function levelLabel(l) {
+    return `${l.short} — مواليد ${l.birth} (${l.exam} • ${l.syllabus})`;
+  }
+
+  function canonicalLevel(stored) {
+    const s = String(stored == null ? "" : stored).trim();
+    if (!s) return "";
+    const hit = CANONICAL_LEVELS.find(l => s.includes(l.short));
+    return hit ? levelLabel(hit) : s;
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  // الأرقام العربية الهندية ← أرقام إنجليزية، وتنضيف المسافات
+  function normalizeCode(raw) {
+    return String(raw == null ? "" : raw)
+      .replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660))
+      .replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 0x06F0))
+      .replace(/\s+/g, "")
+      .trim()
+      .toUpperCase();
+  }
+
+  // الرقم القومي والتليفون لسه مش موجودين في المستند العام؛ لو اتضافوا بأي اسم من الأسماء دي هيظهروا تلقائياً
+  const NID_KEYS = ["nationalId", "nationalID", "national_id", "nid", "nationalNumber", "national_number"];
+  const PHONE_KEYS = ["phone", "phoneNumber", "phone_number", "mobile", "mobileNumber", "mobile_number", "tel", "telephone"];
+
+  function firstValue(d, keys) {
+    for (const k of keys) {
+      const v = d[k];
+      if (v != null && String(v).trim() !== "") return String(v).trim();
+    }
+    return "";
+  }
+
+  const NOT_AVAILABLE = "غير متاح حالياً";
+
+  function numCell(value) {
+    if (!value) return `<div class="v na">${NOT_AVAILABLE}</div>`;
+    return `<div class="v"><span class="num" dir="ltr">${esc(value)}</span></div>`;
+  }
+
+  function cardHTML(d) {
+    const name = String(d.fullName || "").trim();
+    const level = canonicalLevel(d.level);
+    return `
+      <article class="ccard">
+        <div class="ccard-head">
+          <img src="logo.png" alt="شعار لجنة الزكاة بمحلة سبك" onerror="this.style.display='none'" />
+          <div class="t">
+            <b>مسابقة لجنة الزكاة في حفظ القرآن الكريم</b>
+            <small>محلة سبك · ١٤٤٨ هـ - ٢٠٢٧ م</small>
+          </div>
+        </div>
+        <div class="ccard-band">بطاقة المتسابق</div>
+        <div class="ccard-rows">
+          <div class="ccard-row"><div class="k">اسم المتسابق</div><div class="v">${name ? esc(name) : NOT_AVAILABLE}</div></div>
+          <div class="ccard-row"><div class="k">الرقم القومي</div>${numCell(firstValue(d, NID_KEYS))}</div>
+          <div class="ccard-row"><div class="k">رقم التليفون</div>${numCell(firstValue(d, PHONE_KEYS))}</div>
+          <div class="ccard-row lvl"><div class="k">المستوى</div><div class="v">${level ? esc(level) : NOT_AVAILABLE}</div></div>
+        </div>
+        <div class="ccard-foot">لجنة الزكاة بمحلة سبك — المشهرة برقم (٤٦٨) لسنة ١٩٩٦</div>
+      </article>`;
+  }
+
+  function showMessage(title, hint, code) {
+    slot.innerHTML = `
+      <div class="msg">
+        <b>${esc(title)}</b>
+        ${hint ? `<span>${esc(hint)}</span>` : ""}
+        ${code ? `<span class="code" dir="ltr">${esc(code)}</span>` : ""}
+      </div>`;
+  }
+
+  const slot = document.getElementById("slot");
+
+  async function boot() {
+    const params = new URLSearchParams(location.search);
+    const code = normalizeCode(params.get("code"));
+
+    // مفيش كود في الرابط
+    if (!code) {
+      showMessage("لا يوجد كود متسابق في الرابط", "افتح البطاقة من رمز الاستجابة السريعة المطبوع على استمارة الاختبار، أو من الاستعلام بالكود في موقع المسابقة.");
+      return;
+    }
+
+    // الكود شكله غلط
+    if (!CODE_RE.test(code)) {
+      showMessage("لا يوجد متسابق بهذا الكود", "تأكد من الكود المكتوب، أو استعلم من موقع المسابقة.", code);
+      return;
+    }
+
+    try {
+      const snap = await getDoc(doc(db, LOOKUP_COL, code));
+
+      if (!snap.exists()) {
+        showMessage("لا يوجد متسابق بهذا الكود", "تأكد من الكود المكتوب، أو استعلم من موقع المسابقة.", code);
+        return;
+      }
+
+      const d = snap.data();
+
+      // المتسابق المستبعد: مفيش بطاقة، بس تنبيه واضح
+      if (d.excluded === true) {
+        const reason = String(d.excludeReason || "").trim();
+        showMessage("المتسابق مستبعد من المسابقة", reason ? `السبب: ${reason}` : "للمراجعة، تواصل مع لجنة الزكاة بمحلة سبك.", code);
+        return;
+      }
+
+      slot.innerHTML = cardHTML(d);
+    } catch (err) {
+      showMessage("تعذر تحميل بيانات المتسابق", "تأكد من الاتصال بالإنترنت وحاول مرة أخرى.", code);
+    }
+  }
+
+  boot();
+</script>
+</body>
+</html>

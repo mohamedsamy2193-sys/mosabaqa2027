@@ -102,6 +102,9 @@
             <button type="button" id="sync-btn" onclick="syncPublicTable()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow-sm">
               🔄 مزامنة الجدول العام
             </button>
+            <button type="button" id="backfill-card-btn" onclick="backfillCardLookup()" class="bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow-sm">
+              🆔 تحديث بيانات البطاقة للسجلات القديمة
+            </button>
             <button type="button" id="backfill-nid-btn" onclick="backfillNationalIds()" class="bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow-sm">
               🩺 ترميم فهرس الأرقام القومية
             </button>
@@ -116,6 +119,9 @@
 
         <!-- نتيجة ترميم فهرس الأرقام القومية -->
         <div id="nid-backfill-result" class="hidden bg-white rounded-2xl shadow-sm border border-emerald-200 px-4 py-3 text-xs md:text-sm font-bold text-emerald-900 leading-relaxed"></div>
+
+        <!-- نتيجة تحديث بيانات البطاقة للسجلات القديمة -->
+        <div id="card-backfill-result" class="hidden bg-white rounded-2xl shadow-sm border border-emerald-200 px-4 py-3 text-xs md:text-sm font-bold text-emerald-900 leading-relaxed whitespace-pre-line"></div>
 
         <!-- فحص وحذف مفتاح الرقم القومي في فهرس national_ids -->
         <section id="nid-key-panel" class="bg-white rounded-2xl shadow-md border border-emerald-100 p-4 space-y-3">
@@ -433,7 +439,7 @@
       return entry ? levelLabel(entry) : raw;
     }
 
-    // حقول الجدول العام: نفس الحقول التي تعرضها خاصية الاستعلام فقط (بدون أي بيانات شخصية)
+    // حقول الجدول العام: نفس الحقول التي تعرضها خاصية الاستعلام + الرقم القومي والهاتف لبطاقة المتسابق
     function buildLookupRecord(record) {
       const isEx = record.excluded === true;
       return {
@@ -442,6 +448,8 @@
         level: canonicalLevel(record.level),
         examSchedule: record.examSchedule || "",
         resultScore: record.resultScore || "",
+        nationalId: String(record.nationalId == null ? "" : record.nationalId).trim(),
+        phone: String(record.phone == null ? "" : record.phone).trim(),
         excluded: isEx,
         excludeReason: isEx ? (record.excludeReason || "") : ""
       };
@@ -1617,6 +1625,134 @@
         showToast(`تعذر إكمال المزامنة: ${err.message} — تمت مزامنة ${synced} قبل التوقف`, true);
       } finally {
         if (btn) { btn.disabled = false; btn.textContent = originalLabel || "🔄 مزامنة الجدول العام"; }
+      }
+    };
+
+    // تحديث بيانات البطاقة للسجلات القديمة: يكتب الرقم القومي والهاتف فقط في صف الجدول العام lookup_2027
+    // لكل متسابق، ولا يلمس أي حقل آخر ولا ينشئ صفاً غير موجود ولا يحذف شيئاً.
+    // آمن للتشغيل أكثر من مرة: الحقل الموجود بالقيمة نفسها لا يُكتب تاني، فالتشغيل الثاني لا يغيّر شيئاً.
+    window.backfillCardLookup = async () => {
+      if (!allContestants.length) {
+        showToast("لا توجد سجلات لتحديثها — انتظر تحميل القائمة", true);
+        return;
+      }
+
+      // كود واحد = صف واحد في الجدول العام؛ لو الكود مكرر نأخذ أول قيمة موجودة لكل حقل
+      const targets = new Map();
+      let noCode = 0;
+      let noData = 0;
+      allContestants.forEach(c => {
+        const code = String(c.code || "").trim();
+        if (!code) { noCode += 1; return; }
+        const nationalId = String(c.nationalId == null ? "" : c.nationalId).trim();
+        const phone = String(c.phone == null ? "" : c.phone).trim();
+        if (!nationalId && !phone) { noData += 1; return; }
+        const prev = targets.get(code);
+        if (!prev) targets.set(code, { code, nationalId, phone });
+        else {
+          if (!prev.nationalId) prev.nationalId = nationalId;
+          if (!prev.phone) prev.phone = phone;
+        }
+      });
+
+      if (!targets.size) {
+        showToast("مفيش سجل فيه رقم قومي أو هاتف لتحديث البطاقة بيه", true);
+        return;
+      }
+
+      if (!confirm(
+        `هيتم تحديث بيانات البطاقة في الجدول العام (lookup_2027) لعدد ${toArabicDigits(targets.size)} متسابق:\n` +
+        `• يُضاف الرقم القومي والهاتف فقط، وأي حقل تاني في الصف يفضل زي ما هو.\n` +
+        `• الصفوف اللي فيها البيانات بالفعل مش هتتكتب تاني.\n` +
+        `• لا يتم حذف أي صف ولا إنشاء صفوف جديدة.\n` +
+        `هل تريد المتابعة؟`
+      )) return;
+
+      const btn = document.getElementById("backfill-card-btn");
+      const box = document.getElementById("card-backfill-result");
+      const originalLabel = btn ? btn.textContent : "";
+      if (btn) { btn.disabled = true; btn.textContent = "جاري التحديث..."; }
+      if (box) { box.classList.add("hidden"); box.textContent = ""; box.style.color = ""; }
+
+      let updated = 0;
+      let unchanged = 0;
+      let missingRows = 0;
+      const failures = [];
+      const list = Array.from(targets.values());
+      const chunkSize = 50;
+
+      try {
+        for (let i = 0; i < list.length; i += chunkSize) {
+          const slice = list.slice(i, i + chunkSize);
+          const patches = [];
+
+          // نقرأ صف الجدول العام أولاً: نعدّل الصفوف الموجودة فقط، وما نكتبش حقل موجود بالقيمة نفسها
+          const checks = await Promise.all(slice.map(async item => {
+            try {
+              const snap = await getDoc(doc(db, LOOKUP_COL, item.code));
+              return { item, snap, error: null };
+            } catch (err) {
+              return { item, snap: null, error: err };
+            }
+          }));
+
+          checks.forEach(({ item, snap, error }) => {
+            if (error) { failures.push({ code: item.code, reason: error.message || "خطأ في القراءة" }); return; }
+            if (!snap || !snap.exists()) { missingRows += 1; return; }
+            const data = snap.data() || {};
+            const patch = {};
+            const currentNid = String(data.nationalId == null ? "" : data.nationalId).trim();
+            const currentPhone = String(data.phone == null ? "" : data.phone).trim();
+            if (item.nationalId && currentNid !== item.nationalId) patch.nationalId = item.nationalId;
+            if (item.phone && currentPhone !== item.phone) patch.phone = item.phone;
+            if (!Object.keys(patch).length) { unchanged += 1; return; }
+            patches.push({ code: item.code, patch });
+          });
+
+          for (let j = 0; j < patches.length; j += 400) {
+            const group = patches.slice(j, j + 400);
+            try {
+              const batch = writeBatch(db);
+              group.forEach(({ code, patch }) => batch.set(doc(db, LOOKUP_COL, code), patch, { merge: true }));
+              await batch.commit();
+              updated += group.length;
+            } catch (err) {
+              group.forEach(({ code }) => failures.push({ code, reason: err.message || "خطأ في الكتابة" }));
+            }
+          }
+
+          if (btn) btn.textContent = `جاري التحديث... (${toArabicDigits(Math.min(i + chunkSize, list.length))} / ${toArabicDigits(list.length)})`;
+        }
+
+        const parts = [
+          `تم تحديث ${toArabicDigits(updated)} بطاقة`,
+          `${toArabicDigits(unchanged)} بطاقة كانت محدَّثة بالفعل (لم تُكتب)`
+        ];
+        if (missingRows) parts.push(`${toArabicDigits(missingRows)} سجل ملهوش صف في الجدول العام (لم يُنشأ)`);
+        if (noData) parts.push(`${toArabicDigits(noData)} سجل بدون رقم قومي أو هاتف (اتخطى)`);
+        if (noCode) parts.push(`${toArabicDigits(noCode)} سجل بدون كود (اتخطى)`);
+        let summary = parts.join(" · ") + ".";
+        if (failures.length) {
+          const sample = failures.slice(0, 5).map(f => `${f.code}: ${f.reason}`).join(" | ");
+          summary += `\nفشل ${toArabicDigits(failures.length)} سجل: ${sample}${failures.length > 5 ? " …" : ""}`;
+        }
+
+        if (box) {
+          box.textContent = summary;
+          box.classList.remove("hidden");
+          if (failures.length) box.style.color = "#991b1b";
+        }
+        showToast(
+          failures.length
+            ? `تم تحديث ${toArabicDigits(updated)} بطاقة، وفشل ${toArabicDigits(failures.length)} — راجع التفاصيل`
+            : `تم تحديث بيانات البطاقة لعدد ${toArabicDigits(updated)} متسابق`,
+          failures.length > 0
+        );
+      } catch (err) {
+        console.error(err);
+        showToast(`تعذر إكمال تحديث البطاقة: ${err.message || "خطأ غير معروف"} — تم تحديث ${toArabicDigits(updated)} قبل التوقف`, true);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = originalLabel || "🆔 تحديث بيانات البطاقة للسجلات القديمة"; }
       }
     };
 
