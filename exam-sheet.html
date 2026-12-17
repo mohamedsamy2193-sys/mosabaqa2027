@@ -451,6 +451,12 @@
             <td id="sh-code" class="val-ltr" colspan="3">-</td>
           </tr>
           <tr>
+            <th>الرقم القومي</th>
+            <td id="sh-nid" class="val-ltr">-</td>
+            <th>رقم التليفون</th>
+            <td id="sh-phone" class="val-ltr">-</td>
+          </tr>
+          <tr>
             <th>المستوى</th>
             <td id="sh-level" colspan="3">-</td>
           </tr>
@@ -467,7 +473,7 @@
     </section>
 
     <section class="grades">
-      <h2>ثانياً: درجات الاختبار (١٠ أسئلة — كل سؤال ١٠٠ درجة)</h2>
+      <h2>ثانياً: درجات الاختبار (١٠ أسئلة — كل سؤال ١٠ درجات)</h2>
       <table>
         <thead>
           <tr>
@@ -481,8 +487,8 @@
         <tfoot>
           <tr>
             <td colspan="2">المجموع الكلي للدرجات</td>
-            <td>١٠٠٠</td>
-            <td>................ / ١٠٠٠</td>
+            <td>١٠٠</td>
+            <td>................ / ١٠٠</td>
           </tr>
         </tfoot>
       </table>
@@ -581,7 +587,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         <tr>
           <td>${idx + 1}</td>
           <td class="q">السؤال ${ord}</td>
-          <td>١٠٠</td>
+          <td>١٠</td>
           <td>......................</td>
         </tr>
       `).join("");
@@ -634,6 +640,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
     buildQuestionsRows();
 
+    // الرقم القومي والتليفون: بنقرأهم بأي اسم من الأسماء المحتملة لحد ما يتثبت الاسم النهائي في المستند
+    function firstValue(obj, keys) {
+      for (const k of keys) {
+        const v = obj && obj[k];
+        if (typeof v === "string" && v.trim()) return v.trim();
+        if (typeof v === "number" && v) return String(v);
+      }
+      return "";
+    }
+
     async function loadSheet() {
       const params = new URLSearchParams(window.location.search);
       const code = (params.get("code") || "").trim().toUpperCase();
@@ -667,6 +683,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         const sched = splitSchedule(d.examSchedule);
 
         document.getElementById("sh-name").textContent = d.fullName || "-";
+        document.getElementById("sh-nid").textContent = firstValue(d, ["nationalId","nationalID","national_id","nid","nationalNumber","national_number"]) || "-";
+        document.getElementById("sh-phone").textContent = firstValue(d, ["phone","phoneNumber","phone_number","mobile","mobileNumber","mobile_number","tel","telephone"]) || "-";
         document.getElementById("sh-level").textContent = canonicalLevel(d.level) || "-";
         document.getElementById("sh-code").textContent = d.code || code;
         document.getElementById("sh-when").textContent = sched.when;
