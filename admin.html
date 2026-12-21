@@ -49,6 +49,29 @@
       if (document.readyState !== "loading") setAdminTab("main");
     })();
   </script>
+
+  <style>
+    #stats-panel .st-tile{border-radius:12px;padding:9px 6px;text-align:center;border:1px solid #e5e7eb;background:#f9fafb}
+    #stats-panel .st-tile b{display:block;font-size:20px;font-weight:800;color:#064e3b;font-variant-numeric:tabular-nums;line-height:1.2}
+    #stats-panel .st-tile small{display:block;font-size:11px;font-weight:800;color:#6b7280;margin-top:2px}
+    #stats-panel .st-tile.total{background:linear-gradient(160deg,#f3d98e,#d9b45e 70%,#c39a3f);border-color:#e6c47c}
+    #stats-panel .st-tile.total b{color:#0a2118}
+    #stats-panel .st-tile.total small{color:rgba(10,33,24,.72)}
+    #stats-panel .st-row{border:1px solid #e5e7eb;border-radius:12px;padding:8px 10px;background:#fcfdfc}
+    #stats-panel .st-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    #stats-panel .st-name{font-size:12.5px;font-weight:800;color:#064e3b}
+    #stats-panel .st-nums{font-size:11.5px;font-weight:800;color:#6b7280;font-variant-numeric:tabular-nums;display:flex;gap:8px;align-items:center}
+    #stats-panel .st-nums .m{color:#b45309}
+    #stats-panel .st-nums .f{color:#be185d}
+    #stats-panel .st-total{color:#0f766e}
+    #stats-panel .st-track{display:flex;height:8px;border-radius:999px;background:#e5e7eb;overflow:hidden;margin-top:7px}
+    #stats-panel .st-seg{height:100%}
+    #stats-panel .st-seg.m{background:linear-gradient(180deg,#f0d495,#d9b45e)}
+    #stats-panel .st-seg.f{background:linear-gradient(180deg,#f0b4c6,#e09aae)}
+    #stats-panel .lg-m,#stats-panel .lg-f{display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:4px;vertical-align:middle}
+    #stats-panel .lg-m{background:#d9b45e}
+    #stats-panel .lg-f{background:#e09aae}
+  </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -122,6 +145,21 @@
 
         <!-- نتيجة تحديث بيانات البطاقة للسجلات القديمة -->
         <div id="card-backfill-result" class="hidden bg-white rounded-2xl shadow-sm border border-emerald-200 px-4 py-3 text-xs md:text-sm font-bold text-emerald-900 leading-relaxed whitespace-pre-line"></div>
+
+        <!-- ===== إحصائيات المسابقة ===== -->
+        <section id="stats-panel" class="bg-white rounded-2xl shadow-md border border-emerald-100 p-4 space-y-3">
+          <div class="border-b border-gray-100 pb-2 flex items-start justify-between gap-3">
+            <div>
+              <h3 class="text-sm md:text-base font-extrabold text-emerald-900">📊 إحصائيات المسابقة</h3>
+              <p class="text-xs text-gray-600">أرقام محدّثة من قاعدة بيانات التسجيل</p>
+            </div>
+            <div class="text-[11px] font-bold text-gray-500 whitespace-nowrap">
+              <span><i class="lg-m"></i>ذكور</span> <span class="mx-1">·</span> <span><i class="lg-f"></i>إناث</span>
+            </div>
+          </div>
+          <div id="stats-sum" class="grid grid-cols-3 gap-2"></div>
+          <div id="stats-grid" class="space-y-2"></div>
+        </section>
 
         <!-- فحص وحذف مفتاح الرقم القومي في فهرس national_ids -->
         <section id="nid-key-panel" class="bg-white rounded-2xl shadow-md border border-emerald-100 p-4 space-y-3">
@@ -809,6 +847,7 @@
         const adminTabs = document.getElementById("admin-tabs");
         if (adminTabs) adminTabs.hidden = false;
         startAdminListener();
+        loadStatsPanel();
       } else {
         if (unsubscribeList) {
           unsubscribeList();
@@ -1541,6 +1580,53 @@
       return Number(nid.charAt(12)) % 2 === 1 ? "m" : "f";
     }
 
+
+    // ===== عرض الإحصائيات في اللوحة (مقروءة من stats/contestants) =====
+    async function loadStatsPanel() {
+      const sumEl = document.getElementById("stats-sum");
+      const grid = document.getElementById("stats-grid");
+      if (!sumEl || !grid) return;
+      try {
+        const snap = await getDoc(doc(db, STATS_COL, STATS_DOC_ID));
+        if (!snap.exists()) {
+          sumEl.innerHTML = '<div class="col-span-3 text-xs font-bold text-gray-500">لا توجد إحصائيات محفوظة بعد — اضغط «تحديث الإحصائيات».</div>';
+          grid.innerHTML = "";
+          return;
+        }
+        const d = snap.data() || {};
+        const levels = d.levels || {};
+        const num = v => { const n = Number(v); return isFinite(n) ? n : 0; };
+        const fmt = n => n.toLocaleString("en-US");
+        let m = 0, f = 0;
+        STATS_LEVEL_KEYS.forEach(([, k]) => { const v = levels[k] || {}; m += num(v.m); f += num(v.f); });
+        const total = num(d.total) || (m + f);
+        sumEl.innerHTML = `
+          <div class="st-tile total"><b>${fmt(total)}</b><small>الإجمالي</small></div>
+          <div class="st-tile"><b>${fmt(m)}</b><small>ذكور</small></div>
+          <div class="st-tile"><b>${fmt(f)}</b><small>إناث</small></div>`;
+        const maxRow = Math.max(1, ...STATS_LEVEL_KEYS.map(([, k]) => {
+          const v = levels[k] || {}; return num(v.m) + num(v.f);
+        }));
+        grid.innerHTML = STATS_LEVEL_KEYS.map(([label, k]) => {
+          const v = levels[k] || {};
+          const mm = num(v.m), ff = num(v.f), rowTotal = mm + ff;
+          const wm = (mm / maxRow) * 100, wf = (ff / maxRow) * 100;
+          return `<div class="st-row">
+            <div class="st-top">
+              <span class="st-name">${label}</span>
+              <span class="st-nums"><span class="m">ذكور ${fmt(mm)}</span><span class="f">إناث ${fmt(ff)}</span><span class="st-total">${fmt(rowTotal)}</span></span>
+            </div>
+            <div class="st-track"><span class="st-seg m" style="width:${wm}%"></span><span class="st-seg f" style="width:${wf}%"></span></div>
+          </div>`;
+        }).join("");
+      } catch (err) {
+        console.error(err);
+        sumEl.innerHTML = '<div class="col-span-3 text-xs font-bold text-red-600">تعذر تحميل الإحصائيات.</div>';
+        grid.innerHTML = "";
+      }
+    }
+    window.loadStatsPanel = loadStatsPanel;
+
     window.recountStats = async () => {
       if (!allContestants.length) {
         showToast("لا توجد سجلات لعدّها — انتظر تحميل القائمة", true);
@@ -1578,6 +1664,7 @@
           updatedAt: serverTimestamp()
         });
         showToast(`تم تحديث الإحصائيات: ${total} متسابق`);
+        loadStatsPanel();
       } catch (err) {
         console.error(err);
         showToast(
